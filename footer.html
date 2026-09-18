@@ -24,22 +24,30 @@
                 <div class="contact-item">
                     <a href="../legal/politica_cookies" target="_blank">Política de cookies</a>
                 </div>
+                <div class="contact-item">
+                    <a href="https://cerrajerochamberi.com" target="_blank" rel="noopener">Cerrajero Chamberí</a>
+                </div>
+
             </div>
             <div class="col-lg-6 order-lg-2 order-1">
                 <h3 class="text-center footer-title">Envía un mensaje</h3>
-                <form name="contact" method="POST" data-netlify="true" class="contact-form">
-                    <p>
-                        <input type="text" name="name" placeholder="Nombre" />
-                    </p>
-                    <p>
-                        <input type="email" name="email" placeholder="Correo electrónico" />
-                    </p>
-                    <p>
-                        <textarea name="message" placeholder="Mensaje"></textarea>
-                    </p>
-                    <p>
-                        <button type="submit">Enviar</button>
-                    </p>
+                <form action="https://formsubmit.co/info@tucerrajerolocal.com" method="POST"
+                    class="contact-form needs-validation" novalidate>
+                    <div class="mb-3">
+                        <input type="text" name="name" placeholder="Nombre" required
+                            class="form-control contact-input" />
+                    </div>
+                    <div class="mb-3">
+                        <input type="email" name="email" placeholder="Correo electrónico" required
+                            class="form-control contact-input" />
+                    </div>
+                    <input type="hidden" name="_next" value="https://tucerrajerolocal.com/gracias">
+                    <input type="hidden" name="_subject" value="Nuevo mensaje desde tucerrajerolocal.com">
+                    <div class="mb-3">
+                        <textarea name="message" placeholder="Mensaje" rows="4" required
+                            class="form-control contact-textarea"></textarea>
+                    </div>
+                    <button type="submit" class="contact-submit btn w-100">Enviar</button>
                 </form>
             </div>
         </div>
