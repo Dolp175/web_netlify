@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+---
+<div class:list={['contact-actions', { 'contact-actions--compact': compact }]}>
+  <a class="contact-button call-button" href={business.phoneHref} aria-label={`Llamar al ${business.phone}`}>
+    <Icon name="phone" />
+    <span>{!compact && <span class="button-caption">Llama directamente</span>}<span class="button-phone">{business.phone}</span></span>
+  </a>
+  <a class="contact-button whatsapp-button" href={business.whatsappHref}>
+    <Icon name="whatsapp" />
+    <span>{!compact && <span class="button-caption">Escríbenos por</span>}<span class="button-label">WhatsApp</span></span>
+  </a>
+</div>

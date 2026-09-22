@@ -1,0 +1,23 @@
+---
+import MainNavigation from './MainNavigation.astro';
+import ContactActions from './ContactActions.astro';
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+---
+<header class="site-header">
+  <div class="header-strip">
+    <div class="page-width strip-content">
+      <span>Cerrajería local · Madrid</span>
+      <span><Icon name="clock" />Todos los días <strong>7:00–24:00</strong></span>
+    </div>
+  </div>
+  <div class="page-width header-main">
+    <a href="/" class="brand" aria-label={`${business.name} — Inicio`}>
+      <span class="brand-symbol"><Icon name="key" /></span>
+      <span>Tu Cerrajero <strong>Local<span>.</span></strong></span>
+    </a>
+    <span class="header-promise">Sin intermediarios.<br /><strong>Presupuesto previo.</strong></span>
+    <ContactActions compact />
+  </div>
+  <MainNavigation />
+</header>

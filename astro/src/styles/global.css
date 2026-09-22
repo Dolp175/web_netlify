@@ -1,1 +1,120 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: Arial, Helvetica, sans-serif;
+  --color-ink: #10243e;
+  --color-paper: #f3f6fa;
+  --color-accent: #2368df;
+}
+:root { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-paper); }
+body { margin: 0; }
+/* Shared icon scale; optical correction for the inset WhatsApp silhouette. */
+.icon { display: block; width: var(--icon-size, 20px); height: var(--icon-size, 20px); flex-shrink: 0; }
+.icon--whatsapp { transform: scale(1.1); transform-origin: center; }
+a, summary { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #438bff; outline-offset: 4px; }
+.page-width { width: min(100% - 2rem, 1180px); margin-inline: auto; }
+.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 30; background: white; padding: .75rem 1rem; }
+.skip-link:focus { top: 1rem; }
+.site-header { background: white; position: relative; z-index: 10; }
+.header-strip { background: #edf2f8; color: #354b65; border-bottom: 1px solid #e0e7f0; font-size: .67rem; }
+.strip-content { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-height: 28px; }
+.strip-content > span:last-child { display: flex; gap: .3rem; align-items: center; }
+.strip-content .icon { --icon-size: 12px; }
+.header-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-block: .7rem; }
+.brand { display: flex; gap: .65rem; align-items: center; font-size: 1.02rem; line-height: 1.05; letter-spacing: -.035em; font-weight: 700; }
+.brand-symbol { display: grid; place-items: center; background: #2368df; color: white; width: 34px; height: 38px; border-radius: 3px; }
+.brand-symbol .icon { --icon-size: 24px; }
+.brand strong { display: block; font-size: 1.4rem; }
+.brand strong span { color: #2368df; }
+.header-promise { font-size: .7rem; color: #52647b; line-height: 1.6; text-align: right; }
+.header-promise strong { color: #10243e; font-weight: 600; }
+.contact-actions { display: grid; grid-template-columns: 1.15fr 1fr; gap: .65rem; }
+.contact-button { display: flex; justify-content: center; align-items: center; gap: .65rem; min-height: 62px; padding: .75rem; border: 1px solid transparent; border-radius: 6px; transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.contact-button .icon { --icon-size: 20px; }
+.contact-button > span { min-width: 0; }
+.call-button { color: white; background: #2368df; border-color: #4383ed; box-shadow: inset 0 1px 0 #ffffff18, 0 3px 8px #07172d20; }
+.call-button:hover { background: #1958c3; }
+.whatsapp-button { color: #fff; background: #147546; border-color: #248653; }
+.whatsapp-button:hover { background: #0d6038; }
+.button-caption { display: block; font-size: .68rem; margin-bottom: .25rem; line-height: 1.25; }
+.button-phone, .button-label { display: block; font-size: 1rem; font-weight: 700; white-space: nowrap; line-height: 1.2; }
+.contact-actions--compact { display: none; }
+.contact-actions--compact .contact-button { min-height: 42px; padding: .6rem .75rem; }
+.contact-actions--compact .whatsapp-button { color: #12643d; background: #f0f8f3; border-color: #d1e7d9; }
+.contact-actions--compact .whatsapp-button:hover { background: #dfefe5; }
+.main-navigation { border-top: 1px solid #e5eaf1; border-bottom: 1px solid #dce3ed; }
+.navigation-inner { display: flex; justify-content: space-between; position: relative; }
+.navigation-inner > a, .navigation-group > summary { display: flex; align-items: center; justify-content: center; gap: .2rem; min-height: 44px; font-size: .72rem; font-weight: 600; cursor: pointer; list-style: none; }
+.navigation-group > summary .icon { --icon-size: 12px; }
+.navigation-group > summary::-webkit-details-marker { display: none; }
+.navigation-group[open] > summary, .navigation-inner > a:hover, .navigation-group > summary:hover { color: #2368df; }
+.navigation-group[open] > summary svg { transform: rotate(180deg); }
+.navigation-dropdown { position: absolute; inset: calc(100% + 1px) 0 auto; padding: 1rem; background: white; border: 1px solid #dce3ed; border-top: 3px solid #2368df; box-shadow: 0 14px 25px #10243e20; max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; }
+.navigation-dropdown p { font-size: .7rem; color: #61728a; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5rem; }
+.navigation-dropdown ul { display: grid; gap: .1rem; }
+.navigation-dropdown a { display: block; padding: .75rem .5rem; font-size: .85rem; border-radius: 3px; }
+.navigation-dropdown a:hover { background: #edf3fc; color: #174fad; }
+.hero { background: #10243e; color: white; border-bottom: 3px solid #2368df; }
+.hero-grid { display: grid; gap: 1.2rem; padding-block: 1.5rem; }
+.hero-copy { min-width: 0; }
+.eyebrow { display: flex; align-items: center; gap: .55rem; font-size: .64rem; font-weight: 700; letter-spacing: .13em; color: #b3c5db; margin-bottom: .75rem; }
+.eyebrow > span { width: 20px; height: 3px; background: #508ff1; }
+.hero h1 { font-size: clamp(2.55rem, 10.5vw, 4.5rem); line-height: 1.04; font-weight: 700; letter-spacing: -.045em; }
+.hero h1 > span { display: block; color: #74a8ff; }
+.hero-description { margin-top: .9rem; color: #c8d4e4; font-size: .94rem; line-height: 1.6; max-width: 34rem; text-wrap: pretty; }
+.hero-contact { margin-top: 1.15rem; scroll-margin-top: 1rem; }
+.value-note { display: flex; gap: .65rem; align-items: flex-start; margin-top: 1rem; font-size: .8rem; line-height: 1.55; }
+.value-check { display: grid; place-items: center; color: #8ab6ff; width: 20px; height: 20px; margin-top: .12rem; flex-shrink: 0; }
+.value-note strong { font-weight: 600; }
+.value-note p > span { display: block; color: #aabdd4; font-size: .73rem; margin-top: .15rem; }
+.hero-support { min-width: 0; }
+.door-drawing { display: none; }
+.opening-hours { display: flex; gap: .85rem; align-items: center; padding-top: 1rem; border-top: 1px solid #30465f; scroll-margin-top: 1rem; }
+.hours-icon { display: grid; place-items: center; color: #8ab6ff; }
+.hours-label { font-size: .58rem; font-weight: 700; letter-spacing: .1em; color: #b3c5db; }
+.opening-hours strong { font-size: 1.3rem; letter-spacing: -.025em; margin-left: .6rem; }
+.hours-note { display: block; font-size: .7rem; color: #aabdd4; margin-top: .15rem; }
+@media (max-width: 359px) {
+  .strip-content > span:first-child { font-size: .6rem; }
+  .strip-content svg { display: none; }
+  .contact-button { gap: .4rem; padding-inline: .5rem; }
+  .button-phone, .button-label { font-size: .88rem; }
+}
+@media (min-width: 640px) {
+  .page-width { width: min(100% - 3rem, 1180px); }
+  .header-strip { font-size: .75rem; }
+  .header-promise { display: none; }
+  .contact-actions--compact { display: grid; width: auto; }
+  .contact-actions--compact .contact-button { padding-inline: 1rem; }
+  .navigation-inner { justify-content: flex-start; gap: 2rem; }
+  .navigation-inner > a, .navigation-group > summary { font-size: .82rem; gap: .4rem; min-height: 44px; }
+  .navigation-dropdown ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-grid { padding-block: 2.5rem; }
+  .hero-contact { max-width: 520px; }
+  .button-phone { font-size: 1.3rem; }
+  .contact-actions--compact .button-phone { font-size: 1rem; }
+}
+@media (min-width: 960px) {
+  .header-main { padding-block: .75rem; }
+  .brand { font-size: 1.05rem; }
+  .brand strong { font-size: 1.5rem; }
+  .header-promise { display: block; margin-left: auto; margin-right: 1.5rem; font-size: .78rem; }
+  .navigation-inner { gap: 2.75rem; }
+  .navigation-dropdown ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero { background-image: radial-gradient(ellipse at 82% 45%, #1d365380, transparent 62%); }
+  .hero-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3.25rem; align-items: center; padding-block: 2.75rem; }
+  .hero h1 { font-size: clamp(3.75rem, 5.2vw, 4.7rem); }
+  .hero-description { font-size: 1rem; margin-top: 1.2rem; max-width: 32rem; }
+  .hero-contact { margin-top: 1.5rem; }
+  .contact-button { min-height: 68px; padding-inline: 1.2rem; }
+  .button-label { font-size: 1.15rem; }
+  .contact-actions--compact .button-label { font-size: 1rem; }
+  .value-note { margin-top: 1.2rem; }
+  .door-drawing { display: block; position: relative; max-width: 320px; margin-inline: auto; }
+  .door-drawing svg { width: 100%; height: auto; }
+  .opening-hours { justify-content: center; padding-top: .85rem; margin-top: .5rem; }
+  .hours-icon { width: 40px; height: 40px; border: 1px solid #30465f; border-radius: 4px; }
+  .opening-hours strong { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .contact-button { transition: none; } }

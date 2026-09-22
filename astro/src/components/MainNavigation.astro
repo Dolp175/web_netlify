@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+import { navigationGroups } from '../data/navigation';
+---
+<nav aria-label="Navegación principal" class="main-navigation">
+  <div class="page-width navigation-inner">
+    {navigationGroups.map(group => (
+      <details class="navigation-group" name="main-navigation">
+        <summary>{group.label}<Icon name="chevron" /></summary>
+        <div class="navigation-dropdown">
+          <p>{group.label}</p>
+          <ul>{group.links.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+        </div>
+      </details>
+    ))}
+    <a href="https://tucerrajerolocal.com/presupuesto/contacto">Contacto</a>
+    <a href="https://tucerrajerolocal.com/blog/indice">Blog</a>
+  </div>
+</nav>
+<script>
+  const navigation = document.querySelector<HTMLElement>('.main-navigation');
+  const groups = navigation?.querySelectorAll<HTMLDetailsElement>('details');
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Node && !navigation?.contains(event.target)) {
+      groups?.forEach(group => { group.open = false; });
+    }
+  });
+  navigation?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      groups?.forEach(group => {
+        if (group.open) {
+          group.open = false;
+          group.querySelector('summary')?.focus();
+        }
+      });
+    }
+  });
+</script>

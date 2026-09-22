@@ -1,0 +1,41 @@
+---
+import ContactActions from './ContactActions.astro';
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="page-width hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span>TU CERRAJERO LOCAL</p>
+      <h1 id="hero-title">Cerrajero <span>en Madrid</span></h1>
+      <p class="hero-description">Servicio profesional de cerrajería en Madrid. Apertura de puertas y cambio de cerraduras, con atención directa y sin intermediarios.</p>
+      <div id="contacto" class="hero-contact">
+        <ContactActions />
+      </div>
+      <div class="value-note">
+        <span class="value-check"><Icon name="check" /></span>
+        <p><strong>Presupuesto previo, sin compromiso.</strong><span>Cuéntanos qué necesitas y te orientamos.</span></p>
+      </div>
+    </div>
+    <div class="hero-support">
+      <div class="door-drawing" aria-hidden="true">
+        <svg viewBox="0 0 360 320" fill="none" focusable="false">
+          <rect x="42" y="29" width="276" height="260" rx="36" fill="#192f4b" />
+          <ellipse cx="181" cy="291" rx="116" ry="9" fill="#0b1b30" opacity=".5" />
+          <path d="M91 288V32a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v256" fill="#283f5b" stroke="#6683a7" stroke-width="2" />
+          <path d="M105 288V39h152v249" fill="#1d3653" stroke="#a9bed7" stroke-width="2" />
+          <rect x="120" y="55" width="122" height="98" rx="3" stroke="#45617f" stroke-width="2" />
+          <rect x="120" y="219" width="122" height="52" rx="3" stroke="#45617f" stroke-width="2" />
+          <rect x="220" y="168" width="24" height="42" rx="5" fill="#2368df" />
+          <path d="M232 180h30" stroke="#f3f6fa" stroke-width="5" stroke-linecap="round" />
+          <circle cx="232" cy="196" r="3" fill="#f3f6fa" />
+          <path d="M73 289h218" stroke="#6683a7" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="opening-hours" id="horario">
+        <span class="hours-icon"><Icon name="clock" /></span>
+        <div><span class="hours-label">TODOS LOS DÍAS</span><strong aria-label={business.hours}>7:00–24:00</strong><span class="hours-note">También fines de semana y festivos.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
