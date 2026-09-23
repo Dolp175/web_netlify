@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import type { CoverageGroup } from '../data/coverage';
+interface Props {
+  group: CoverageGroup;
+  sectionId: string;
+}
+const { group, sectionId } = Astro.props;
+---
+<!-- Listas y disclosure adaptados de paginasamedida/src/components/BlogTOC.astro. -->
+<div class="coverage-group">
+  <h3 id={`${sectionId}-${group.id}`}>{group.title}</h3>
+  <p>{group.description}</p>
+  <nav aria-labelledby={`${sectionId}-${group.id}`}>
+    <ul class="location-links">
+      {group.featured.map(link => <li><a href={link.href}>{link.label}<Icon name="arrow" /></a></li>)}
+    </ul>
+    {group.remaining.length > 0 && (
+      <details>
+        <summary><span class="when-closed">{group.expandLabel}</span><span class="when-open">{group.collapseLabel}</span><Icon name="chevron" /></summary>
+        <div class="expanded-links">
+          <ul class="location-links">
+            {group.remaining.map(link => <li><a href={link.href}>{link.label}<Icon name="arrow" /></a></li>)}
+          </ul>
+        </div>
+      </details>
+    )}
+  </nav>
+</div>
+<style>
+  .coverage-group { min-width: 0; border-top: 2px solid #2368df; padding-top: 1.2rem; }
+  h3 { color: #10243e; font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+  p { margin-top: .4rem; margin-bottom: .85rem; color: #52647b; font-size: .9rem; line-height: 1.5; }
+  .location-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; margin: 0; padding: 0; list-style: none; }
+  li { min-width: 0; }
+  a { display: flex; align-items: center; justify-content: space-between; gap: .4rem; min-height: 44px; padding-block: .5rem; border-bottom: 1px solid #dce4ef; color: #244669; font-size: .84rem; line-height: 1.4; }
+  a :global(.icon) { --icon-size: 14px; color: #2368df; }
+  a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 3px; }
+  details { margin-top: .8rem; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; color: #1958c3; font-size: .82rem; font-weight: 600; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+  summary :global(.icon) { --icon-size: 18px; }
+  .when-open, details[open] .when-closed { display: none; }
+  details[open] .when-open { display: inline; }
+  details[open] summary :global(.icon) { transform: rotate(180deg); }
+  .expanded-links { margin-top: .3rem; }
+  @media (min-width: 960px) {
+    h3 { font-size: 1.4rem; }
+    .location-links { column-gap: 1.75rem; }
+    a { font-size: .9rem; }
+  }
+</style>

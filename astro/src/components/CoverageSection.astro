@@ -1,0 +1,39 @@
+---
+import CoverageGroup from './CoverageGroup.astro';
+import type { CoverageGroup as CoverageGroupData } from '../data/coverage';
+interface Props {
+  groups: readonly CoverageGroupData[];
+  id?: string;
+  title?: string;
+}
+const { groups, id = 'zonas-de-trabajo', title = 'Zonas donde trabajamos' } = Astro.props;
+---
+<section class="coverage-section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="page-width">
+    <div class="coverage-heading">
+      <div>
+        <p class="section-label"><span></span>MADRID Y ALREDEDORES</p>
+        <h2 id={`${id}-title`}>{title}</h2>
+      </div>
+      <p class="introduction">Trabajamos en Madrid capital y en municipios de la Comunidad de Madrid. Consulta la página de tu zona.</p>
+    </div>
+    <div class="coverage-grid">
+      {groups.map(group => <CoverageGroup group={group} sectionId={id} />)}
+    </div>
+  </div>
+</section>
+<style>
+  .coverage-section { background: #f3f6fa; border-top: 1px solid #e0e7f0; padding-block: 2.25rem; scroll-margin-top: 1rem; }
+  .coverage-heading { display: grid; gap: .9rem; margin-bottom: 1.5rem; }
+  .section-label { display: flex; align-items: center; gap: .55rem; color: #52647b; font-size: .64rem; font-weight: 700; letter-spacing: .13em; margin-bottom: .75rem; }
+  .section-label span { width: 20px; height: 3px; background: #2368df; }
+  h2 { color: #10243e; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; font-weight: 700; letter-spacing: -.035em; }
+  .introduction { max-width: 28rem; font-size: .94rem; color: #52647b; line-height: 1.6; }
+  .coverage-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 960px) {
+    .coverage-section { padding-block: 3rem; }
+    .coverage-heading { grid-template-columns: 1fr 1fr; align-items: end; gap: 3rem; margin-bottom: 2rem; }
+    .introduction { justify-self: end; }
+    .coverage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: start; }
+  }
+</style>

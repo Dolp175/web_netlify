@@ -1,0 +1,44 @@
+---
+import BenefitItem from './BenefitItem.astro';
+import type { Benefit } from '../data/benefits';
+
+interface Props {
+  items: readonly Benefit[];
+  id?: string;
+  title?: string;
+  introduction?: string;
+}
+const {
+  items,
+  id = 'por-que-elegirnos',
+  title = 'Por qué elegir Tu Cerrajero Local',
+  introduction = 'Experiencia y trato directo para resolver tus necesidades de cerrajería, con el coste claro desde el principio.',
+} = Astro.props;
+---
+<section class="benefits-section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="page-width benefits-layout">
+    <div class="benefits-heading">
+      <span class="heading-accent" aria-hidden="true"></span>
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p class="benefits-introduction">{introduction}</p>
+    </div>
+    <ul class="benefits-list">
+      {items.map(benefit => <BenefitItem benefit={benefit} />)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .benefits-section { background: #fff; border-top: 1px solid #e0e7f0; padding-block: 2.25rem; scroll-margin-top: 1rem; }
+  .benefits-layout { display: grid; gap: 1.4rem; }
+  .heading-accent { display: block; width: 32px; height: 3px; background: #2368df; margin-bottom: .9rem; }
+  h2 { max-width: 25rem; color: #10243e; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+  .benefits-introduction { max-width: 28rem; margin-top: 1rem; color: #52647b; font-size: .94rem; line-height: 1.6; text-wrap: pretty; }
+  .benefits-list { margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 960px) {
+    .benefits-section { padding-block: 3rem; }
+    .benefits-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 2.5rem; align-items: center; }
+    .benefits-heading { padding-top: .25rem; }
+    .benefits-list { padding-left: 2rem; border-left: 1px solid #e0e7f0; }
+  }
+</style>

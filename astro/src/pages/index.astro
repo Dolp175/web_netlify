@@ -4,6 +4,10 @@ import SiteHeader from '../components/SiteHeader.astro';
 import Hero from '../components/Hero.astro';
 import ServicesSection from '../components/ServicesSection.astro';
 import { services } from '../data/services';
+import BenefitsSection from '../components/BenefitsSection.astro';
+import { benefits } from '../data/benefits';
+import CoverageSection from '../components/CoverageSection.astro';
+import { coverageGroups } from '../data/coverage';
 ---
 <BaseLayout title="Cerrajero en Madrid | Tu Cerrajero Local">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -11,5 +15,7 @@ import { services } from '../data/services';
   <main id="contenido">
     <Hero />
     <ServicesSection services={services} />
+    <BenefitsSection items={benefits} />
+    <CoverageSection groups={coverageGroups} />
   </main>
 </BaseLayout>
