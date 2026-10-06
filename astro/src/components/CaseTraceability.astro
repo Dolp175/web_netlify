@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+
+interface Props { id?: string; }
+const { id = 'case-traceability' } = Astro.props;
+
+const stages = [
+  { title: 'Aviso', detail: 'La información de la incidencia.' },
+  { title: 'Expediente', detail: 'Una referencia identificable y consultable.' },
+  { title: 'Intervención', detail: 'El trabajo asociado al aviso.' },
+  { title: 'Seguimiento', detail: 'La información sobre su evolución.' },
+  { title: 'Resolución', detail: 'El cierre de la incidencia.' },
+];
+---
+
+<!-- Secuencia de BlogSteps y acento de BlogCallout, adaptados como esquema conceptual. -->
+<figure class="traceability" aria-labelledby={`${id}-label`} aria-describedby={`${id}-caption`}>
+  <div class="traceability-panel">
+    <p class="traceability-label" id={`${id}-label`}>Ejemplo de proceso que podemos adaptar</p>
+    <ol class="traceability-stages">
+      {stages.map((stage, index) => (
+        <li>
+          <span class="stage-marker" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <div class="stage-copy">
+            <span class="stage-title">{stage.title}</span>
+            <p class="stage-detail">{stage.detail}</p>
+          </div>
+          {index < stages.length - 1 && <span class="stage-arrow"><Icon name="arrow" /></span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+  <figcaption id={`${id}-caption`}>
+    Podemos implementar un expediente identificable y consultable según el proceso acordado con tu administración.
+  </figcaption>
+</figure>
+
+<style>
+  .traceability { container-type: inline-size; min-width: 0; margin: 1.5rem 0 0; }
+  .traceability-panel { padding: 1.25rem; border: 1px solid #d7e3f3; border-left: 3px solid #2368df; border-radius: 0 7px 7px 0; background: #edf3fc; }
+  .traceability-label { margin: 0 0 1.35rem; color: #1958c3; font-size: .74rem; line-height: 1.5; font-weight: 700; letter-spacing: .035em; }
+  .traceability-stages { margin: 0; padding: 0; list-style: none; }
+  .traceability-stages li { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: .85rem; padding-bottom: 1.15rem; }
+  .traceability-stages li:last-child { padding-bottom: 0; }
+  .traceability-stages li:not(:last-child)::before { content: ''; position: absolute; left: 17px; top: 42px; bottom: 6px; border-left: 1px solid #b7cdeb; }
+  .stage-marker { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #c3d6ef; border-radius: 50%; background: #fff; color: #1958c3; font-size: .7rem; font-weight: 700; line-height: 1; }
+  li:last-child .stage-marker { border-color: #10243e; background: #10243e; color: #fff; }
+  .stage-copy { min-width: 0; }
+  .stage-title { display: block; margin: 0 0 .2rem; color: #10243e; font-size: .96rem; line-height: 1.4; font-weight: 700; }
+  .stage-detail { margin: 0; color: #52647b; font-size: .85rem; line-height: 1.55; }
+  .stage-arrow { display: none; }
+  figcaption { margin-top: .9rem; color: #52647b; font-size: .81rem; line-height: 1.65; }
+  @container (min-width: 720px) {
+    .traceability-panel { padding: 1.65rem 1.75rem 1.75rem; }
+    .traceability-label { margin-bottom: 1.65rem; }
+    .traceability-stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
+    .traceability-stages li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: .9rem; padding: 0; }
+    .traceability-stages li:not(:last-child)::before { display: none; }
+    .stage-marker { width: 40px; height: 40px; }
+    .stage-arrow { position: absolute; display: flex; align-items: center; gap: .2rem; top: 11px; left: 50px; right: -.65rem; color: #82a8df; }
+    .stage-arrow::before { content: ''; height: 1px; flex: 1; background: #b7cdeb; }
+    .stage-arrow :global(.icon) { --icon-size: 18px; flex-shrink: 0; }
+    .stage-title { font-size: .92rem; }
+    .stage-detail { font-size: .81rem; }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import ServicesSection from '../../components/ServicesSection.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  ciudadLineal as page, ciudadLinealNeighborhoods, ciudadLinealServices,
+  ciudadLinealNearby, ciudadLinealFaqs, ciudadLinealSchema,
+} from '../../data/ciudadLineal';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={ciudadLinealSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Ciudad Lineal| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Ciudad Lineal, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Ciudad Lineal"
+    district="Ciudad Lineal"
+    introduction="Tu Cerrajero Local atiende emergencias de cerrajería, reparación de cerraduras e instalaciones nuevas en Ciudad Lineal. Abrimos puertas y trabajamos en los cierres de viviendas, comunidades y negocios, tanto por una avería como para mejorar su seguridad."
+    summary="Cobertura en los nueve barrios del distrito: desde Ventas y Pueblo Nuevo hasta Atalaya y Costillares."
+    coverageHref="#barrios-ciudad-lineal"
+    coverageLabel="Consultar los nueve barrios"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#barrios-ciudad-lineal">Barrios que atendemos</a>
+      <a href="#servicios-ciudad-lineal">Servicios disponibles</a>
+      <a href="#comunidades-ciudad-lineal">Comunidades y zonas cercanas</a>
+      <a href="#dudas-ciudad-lineal">Dudas frecuentes</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="barrios-ciudad-lineal" title="Cerrajería en todos los barrios de Ciudad Lineal" wide>
+    <p class="coverage-intro">Nuestra cobertura abarca los nueve barrios del distrito, con atención a puertas de entrada de viviendas, cerraduras de locales y accesos comunitarios.</p>
+    <NeighborhoodCoverage id="ciudad-lineal-coverage" neighborhoods={ciudadLinealNeighborhoods} />
+  </ServiceContentSection>
+
+  <ServicesSection
+    id="servicios-ciudad-lineal"
+    title="De una apertura urgente a una cerradura nueva"
+    description="Cada servicio responde a una necesidad: entrar, recuperar el funcionamiento del cierre, renovar las llaves o gestionar los accesos de otra manera."
+    services={ciudadLinealServices}
+  />
+
+  <ServiceContentSection id="comunidades-ciudad-lineal" title="Cerraduras y accesos de la comunidad" wide>
+    <div class="community-layout">
+      <div class="community-copy">
+        <p>En portales, accesos a garajes y trasteros, una incidencia puede afectar a varios vecinos. Atendemos sus cerraduras y bombillos, además de los cierres particulares de cada vivienda.</p>
+        <div class="management-note">
+          <Icon name="building" />
+          <div>
+            <h3>Un contacto para coordinar la intervención</h3>
+            <p>Si el aviso llega a través de la administración, podemos ocuparnos de la coordinación con el presidente, conserje o persona de la finca que nos faciliten.</p>
+          </div>
+        </div>
+        <a class="text-action" href="/servicios/cerrajero_administradores_de_fincas">Servicio para administradores y comunidades <Icon name="arrow" /></a>
+        <a class="budget-link" href="/presupuesto/contacto">Consultar una reparación o instalación</a>
+      </div>
+      <CoverageGroup group={ciudadLinealNearby} sectionId="comunidades-ciudad-lineal" />
+    </div>
+  </ServiceContentSection>
+
+  <FaqSection
+    items={ciudadLinealFaqs}
+    id="dudas-ciudad-lineal"
+    title="Cobertura y consultas sobre accesos"
+    introduction="Atención en Pinar de Chamartín y opciones para organizar las llaves de una oficina."
+  />
+  <FinalCta
+    title="¿Qué trabajo necesitas en Ciudad Lineal?"
+    description="Habla directamente con el cerrajero para pedir asistencia o preparar una instalación. Puedes llamar o escribir por WhatsApp."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .coverage-intro { max-width: 52rem; margin-bottom: 1.5rem; }
+  .community-layout { display: grid; gap: 1.75rem; }
+  .community-copy { min-width: 0; }
+  .management-note { display: flex; align-items: flex-start; gap: .7rem; margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid #dce4ef; }
+  .management-note > :global(.icon) { --icon-size: 24px; color: #2368df; margin-top: .1rem; }
+  .management-note h3 { color: #10243e; font-size: 1rem; line-height: 1.5; font-weight: 700; margin-bottom: .4rem; }
+  .management-note p { font-size: .91rem; line-height: 1.65; }
+  .text-action { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; margin-top: .65rem; font-size: .86rem; font-weight: 600; line-height: 1.5; }
+  .text-action :global(.icon) { --icon-size: 17px; }
+  .budget-link { display: block; width: fit-content; padding-block: .65rem; font-size: .85rem; line-height: 1.6; }
+  @media(min-width: 960px) {
+    .community-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+import FaqItem from './FaqItem.astro';
+import type { Faq } from '../data/faqs';
+interface Props {
+  items: readonly Faq[];
+  id?: string;
+  title?: string;
+  introduction?: string;
+}
+const { items, id = 'preguntas-frecuentes', title = 'Preguntas frecuentes', introduction = 'Precios, horarios y soluciones de cerrajería: respuestas a las preguntas más habituales sobre nuestro servicio.' } = Astro.props;
+---
+<!-- Inspiración de los controles de «Proceso de trabajo» en paginasamedida/src/pages/index.astro.
+     Disclosure nativo como BlogTOC.astro; sin Alpine ni dependencias adicionales. -->
+<section id={id} class="faq-section" aria-labelledby={`${id}-title`}>
+  <div class="page-width faq-layout">
+    <div class="faq-heading">
+      <p class="section-label"><span aria-hidden="true"></span>RESOLVEMOS TUS DUDAS</p>
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p class="introduction">{introduction}</p>
+    </div>
+    <div class="faq-list">
+      {items.map((item, index) => <FaqItem item={item} groupName={`${id}-accordion`} open={index === 0} />)}
+    </div>
+  </div>
+</section>
+<style>
+  /* Ritmo previsto: Zonas gris → Artículos blanco → FAQ azul muy suave. */
+  .faq-section { background: #edf2f8; border-top: 1px solid #dce4ef; padding-block: 2.5rem; scroll-margin-top: 1rem; }
+  .faq-layout { max-width: 920px; }
+  .faq-heading { margin-bottom: 1.5rem; }
+  .section-label { display: flex; align-items: center; gap: .55rem; color: #52647b; font-size: .64rem; font-weight: 700; letter-spacing: .13em; margin-bottom: .8rem; }
+  .section-label span { width: 24px; height: 3px; background: #2368df; }
+  h2 { color: #10243e; font-size: clamp(1.85rem, 3.4vw, 2.6rem); line-height: 1.12; font-weight: 700; letter-spacing: -.035em; }
+  .introduction { max-width: 36rem; margin-top: .85rem; color: #52647b; font-size: .94rem; line-height: 1.65; text-wrap: pretty; }
+  .faq-list { min-width: 0; background: white; border: 1px solid #cfdae8; border-top: 3px solid #2368df; border-radius: 8px; }
+  @media (min-width: 960px) {
+    .faq-section { padding-block: 3.5rem; }
+    .faq-heading { margin-bottom: 2rem; }
+    .introduction { font-size: 1rem; }
+  }
+</style>

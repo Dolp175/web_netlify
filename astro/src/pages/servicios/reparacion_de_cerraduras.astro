@@ -1,0 +1,63 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import ServiceCases from '../../components/ServiceCases.astro';
+import ServiceComparison from '../../components/ServiceComparison.astro';
+import ServiceSteps from '../../components/ServiceSteps.astro';
+import ServiceAdvice from '../../components/ServiceAdvice.astro';
+import ServiceAssessment from '../../components/ServiceAssessment.astro';
+import RelatedServices from '../../components/RelatedServices.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { lockRepair as page } from '../../data/lockRepair';
+import { repairCases, repairOptions, repairSteps, repairAdvice, repairAssessments, repairFaqs } from '../../data/lockRepairGuide';
+import { services } from '../../data/services';
+const related = services.filter(service => ['lock', 'door', 'smart-lock'].includes(service.icon));
+---
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={page.schema}>
+  <Fragment slot="head">
+    <meta name="author" content="Tu Cerrajero Local" />
+    <meta name="title" content="Cerrajero en Madrid | Reparacion de cerradura en Madrid" />
+    <meta name="keywords" content="cerrajero Madrid, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+  </Fragment>
+  <ServiceHero title="Reparación de cerraduras en Madrid" icon="tools" introduction="¿La llave se atasca o el cierre no funciona como antes? En Tu Cerrajero Local valoramos el estado del mecanismo para plantear reparación o sustitución según el caso." />
+  <nav class="section-nav" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#problemas-cerradura">Problemas habituales</a>
+      <a href="#reparar-o-sustituir">Reparar o sustituir</a>
+      <a href="#solicitar-reparacion">Cómo solicitarlo</a>
+      <a href="#dudas-reparacion">Dudas frecuentes</a>
+    </div>
+  </nav>
+  <ServiceContentSection id="problemas-cerradura" title="¿Qué problemas de cerradura podemos revisar?" tone="light" wide>
+    <p class="intro">Una llave que no gira, un cerrojo inmóvil o el desgaste por el uso pueden hacer necesaria una revisión. Cuéntanos qué ocurre: el mismo síntoma puede necesitar valoraciones distintas.</p>
+    <ServiceCases cases={repairCases} columns={2} />
+  </ServiceContentSection>
+  <ServiceContentSection id="reparar-o-sustituir" title="Reparar o sustituir: primero, valorar el mecanismo" wide>
+    <p class="intro">No todos los fallos requieren cambiar toda la cerradura. Revisar su estado permite decidir si se puede recuperar el funcionamiento o si conviene plantear una sustitución.</p>
+    <ServiceComparison options={repairOptions} />
+  </ServiceContentSection>
+  <ServiceContentSection id="solicitar-reparacion" title="Cómo solicitar la reparación de tu cerradura" tone="light" wide>
+    <ServiceSteps steps={repairSteps} columns />
+    <ServiceAdvice title="Qué puedes comprobar mientras tanto" items={repairAdvice} />
+    <p class="budget-link"><a href="/presupuesto/contacto">Consultar la reparación y pedir presupuesto sin compromiso →</a></p>
+  </ServiceContentSection>
+  <ServiceContentSection id="valoracion-reparacion" title="Problemas habituales y posibles soluciones" wide>
+    <p class="intro">Estos ejemplos muestran qué puede necesitar una valoración profesional. La solución depende del estado de la cerradura y de la revisión del conjunto.</p>
+    <ServiceAssessment items={repairAssessments} />
+    <p class="damage-note">Si la cerradura ha sido forzada durante un intento de robo, solicita una revisión aunque todavía permita abrir. El alcance de los daños debe valorarse antes de decidir la solución.</p>
+  </ServiceContentSection>
+  <RelatedServices items={related} eyebrow="SEGÚN LO QUE NECESITES" title="Otras soluciones para tu puerta" introduction="Consulta cambio de cerraduras si se valora una sustitución, apertura si no puedes acceder o cerraduras inteligentes si buscas otro sistema de acceso." />
+  <FaqSection items={repairFaqs} id="dudas-reparacion" title="Preguntas sobre reparación de cerraduras" introduction="Cuándo valorar la reparación, qué puede requerir sustitución y cómo pedir ayuda." />
+  <FinalCta />
+</ServiceLayout>
+<style>
+  .section-nav { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-nav > div { display: flex; flex-wrap: wrap; gap: 0 1.75rem; padding-block: .35rem; }
+  .section-nav a { display: flex; align-items: center; min-height: 44px; font-size: .8rem; font-weight: 600; color: #244669; }
+  .section-nav a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 52rem; }
+  .budget-link { margin-top: 1.2rem; font-size: .9rem; }
+  .damage-note { margin-top: 1.25rem; max-width: 54rem; color: #244669; font-size: .9rem; }
+</style>

@@ -1,0 +1,36 @@
+---
+import ContactActions from './ContactActions.astro';
+import Icon from './Icon.astro';
+interface Props { id?: string; title?: string; description?: string; email?: string; }
+const { id = 'contacto-final', title = '¿Necesitas un cerrajero en Madrid?', description = 'Llámanos o envíanos una foto por WhatsApp y te orientamos sin compromiso.', email } = Astro.props;
+---
+<!-- Referencia: franja de CTA y horario de paginasamedida/src/pages/index.astro. -->
+<section class="final-cta" id={id} aria-labelledby={`${id}-title`}>
+  <div class="page-width cta-layout">
+    <div class="cta-copy">
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p>{description}</p>
+      {email && <a class="cta-email" href={`mailto:${email}`}><Icon name="mail" /><span>{email}</span></a>}
+    </div>
+    <div class="cta-actions">
+      <ContactActions />
+      <p class="cta-hours"><Icon name="clock" />Todos los días · 7:00–24:00</p>
+    </div>
+  </div>
+</section>
+<style>
+  .final-cta { background: #173759; color: white; border-top: 3px solid #2368df; padding-block: 2.25rem; }
+  .cta-layout { display: grid; gap: 1.4rem; align-items: center; }
+  h2 { max-width: 30rem; font-size: clamp(1.65rem, 2.8vw, 2.15rem); line-height: 1.2; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+  .cta-copy p { max-width: 32rem; margin-top: .8rem; font-size: .94rem; line-height: 1.65; color: #d1deed; }
+  .cta-actions { min-width: 0; }
+  .cta-email { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; margin-top: .45rem; color: white; font-size: .88rem; text-decoration: underline; text-underline-offset: 4px; }
+  .cta-email span { overflow-wrap: anywhere; }
+  .cta-email :global(.icon) { color: #8ab6ff; --icon-size: 18px; }
+  .cta-hours { display: flex; justify-content: center; align-items: center; gap: .5rem; margin-top: .85rem; font-size: .8rem; color: #d1deed; }
+  .cta-hours :global(.icon) { --icon-size: 16px; color: #8ab6ff; }
+  @media (min-width: 960px) {
+    .final-cta { padding-block: 2.75rem; }
+    .cta-layout { grid-template-columns: 1.1fr 1fr; gap: 3rem; }
+  }
+</style>

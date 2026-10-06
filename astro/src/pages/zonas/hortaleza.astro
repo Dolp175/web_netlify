@@ -1,0 +1,110 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import LocalServiceLinks from '../../components/LocalServiceLinks.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import ServiceItem from '../../components/ServiceItem.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  hortaleza as page, hortalezaMainServices, hortalezaNeighborhoods,
+  hortalezaAccessOptions, hortalezaNearby, hortalezaFaqs, hortalezaSchema,
+} from '../../data/hortaleza';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={hortalezaSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Hortaleza| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Hortaleza, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Hortaleza"
+    district="Hortaleza"
+    introduction="Una urgencia de cerrajería o una mejora de seguridad: en Tu Cerrajero Local te ayudamos con la apertura de puertas, el cambio y la reparación de cerraduras en Hortaleza. Trabajamos en entradas de viviendas, accesos comunitarios y puertas de negocios."
+    summary="Servicio en Palomas, Piovera, Canillas, Pinar del Rey, Apóstol Santiago y Valdefuentes."
+    coverageHref="#barrios-hortaleza"
+    coverageLabel="Consultar cobertura en Hortaleza"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#servicios-hortaleza">Aperturas y cerraduras</a>
+      <a href="#barrios-hortaleza">Cobertura</a>
+      <a href="#mejoras-hortaleza">Llaves y accesos</a>
+      <a href="#dudas-hortaleza">Preguntas frecuentes</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="servicios-hortaleza" title="Apertura de puertas y cambio de cerraduras en Hortaleza" wide>
+    <p class="intro">No poder entrar, querer renovar unas llaves o necesitar que el cierre vuelva a funcionar son motivos distintos para llamar a un cerrajero. Consulta el servicio que corresponde a tu caso.</p>
+    <LocalServiceLinks items={hortalezaMainServices} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="barrios-hortaleza" title="Atendemos los seis barrios de Hortaleza" tone="light" wide>
+    <p class="intro coverage-intro">La cobertura incluye puertas particulares y accesos de comunidades y negocios en todos los barrios del distrito.</p>
+    <div class="coverage-layout">
+      <div class="district-neighborhoods">
+        <NeighborhoodCoverage id="hortaleza-coverage" neighborhoods={hortalezaNeighborhoods} />
+      </div>
+      <CoverageGroup group={hortalezaNearby} sectionId="barrios-hortaleza" />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="mejoras-hortaleza" title="Cambiar la forma de entrar y organizar las llaves" wide>
+    <p class="intro">La mejora que buscas puede ser reducir el llavero, separar permisos o utilizar otra forma de abrir. Estas opciones complementan el cambio de cerradura y se estudian según los accesos que ya tienes.</p>
+    <ul class="access-options">
+      {hortalezaAccessOptions.map(service => <li><ServiceItem service={service} /></li>)}
+    </ul>
+    <aside class="community-note" aria-labelledby="comunidades-hortaleza">
+      <Icon name="building" />
+      <div>
+        <h3 id="comunidades-hortaleza">Si el trabajo afecta a una puerta común</h3>
+        <p>Podemos tratar la propuesta con la administración y organizar el trabajo con la persona que designe la comunidad. Consulta el <a href="/servicios/cerrajero_administradores_de_fincas">servicio para administradores de fincas</a> o <a href="/presupuesto/contacto">solicita presupuesto para la intervención</a>.</p>
+      </div>
+    </aside>
+  </ServiceContentSection>
+
+  <FaqSection
+    items={hortalezaFaqs}
+    id="dudas-hortaleza"
+    title="Consultas sobre cobertura y cambio de llaves"
+    introduction="Atención en Sanchinarro y Valdebebas, y qué tener en cuenta si compartes llave con el portal."
+  />
+  <FinalCta
+    title="¿Buscas un cerrajero en Hortaleza?"
+    description="Para abrir una puerta o preparar una mejora de seguridad, contacta con Tu Cerrajero Local. Atendemos por teléfono y WhatsApp."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 55rem; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .coverage-layout { display: grid; gap: 1.75rem; }
+  .district-neighborhoods { min-width: 0; }
+  .access-options { display: grid; gap: 1rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .access-options li { min-width: 0; }
+  .access-options :global(.service-item > a) { color: inherit; text-decoration: none; }
+  .community-note { display: flex; align-items: flex-start; gap: .8rem; margin-top: 1.5rem; padding: 1.2rem; background: #f3f6fa; border-left: 3px solid #2368df; border-radius: 0 6px 6px 0; }
+  .community-note > :global(.icon) { --icon-size: 25px; margin-top: .1rem; color: #2368df; }
+  .community-note h3 { color: #10243e; font-size: 1rem; font-weight: 700; line-height: 1.4; margin-bottom: .5rem; }
+  .community-note p { font-size: .9rem; line-height: 1.7; }
+  @media(min-width: 640px) { .access-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media(min-width: 960px) {
+    .coverage-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .district-neighborhoods :global(.neighborhood-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalityHero from '../../components/MunicipalityHero.astro';
+import PlaceList from '../../components/PlaceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+
+// Zonas del plano oficial CRTM, febrero de 2025; no se presentan como barrios administrativos.
+// https://www.crtm.es/media/pjcocufu/serie_6_mejoradadelcampo_plano.pdf
+const areas = ['Casco antiguo', 'Reja Grande', 'Los Olivos'];
+const seo = {
+  name: 'Mejorada del Campo', slug: 'mejorada-del-campo', title: 'Cerrajero Mejorada del Campo',
+  description: 'Cerrajero en Mejorada del Campo, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras', areas,
+};
+const faqs = [
+  { question: 'La puerta abre, pero no queda bien cerrada. ¿Podéis revisarla?', answerHtml: '<p>Sí. No hace falta que la puerta esté bloqueada para solicitar una reparación. Comprobamos la cerradura para saber por qué no cierra correctamente y qué reparación necesita.</p>' },
+  { question: '¿Tiene sentido cambiar el bombillo si la cerradura todavía funciona?', answerHtml: '<p>Sí, puede tener sentido si has perdido una llave o quieres que las anteriores dejen de abrir. No hace falta que exista una avería. Si el resto del mecanismo funciona bien, puede bastar con sustituir el bombillo.</p>' },
+];
+---
+
+<MunicipalLayout {...seo}>
+  <MunicipalityHero place="Mejorada del Campo" title="Cerrajero en Mejorada del Campo" introduction="Te ayudamos a abrir una puerta bloqueada, reparar una cerradura o cambiar las llaves de casa. Servicio en Mejorada del Campo para viviendas, comunidades y negocios, con presupuesto previo y sin compromiso." links={[
+    { label: 'Zonas de servicio', href: '#cobertura-mejorada' },
+    { label: 'Aperturas y cambios', href: '#servicios-mejorada' },
+    { label: 'Portales y negocios', href: '#fincas-mejorada' },
+  ]} />
+
+  <section class="m-section" id="cobertura-mejorada" aria-labelledby="cobertura-title">
+    <div class="page-width coverage-layout">
+      <div>
+        <p class="m-label">ATENCIÓN EN MEJORADA DEL CAMPO</p>
+        <h2 id="cobertura-title">En el casco antiguo, Reja Grande y Los Olivos</h2>
+        <p>Nos desplazamos para atender puertas de viviendas, portales y locales del municipio. Trabajamos tanto en el casco antiguo como en las zonas de Reja Grande y Los Olivos.</p>
+      </div>
+      <div>
+        <PlaceList places={areas} />
+        <nav class="m-nearby" aria-label="Municipios próximos a Mejorada del Campo">
+          <span>Municipios cercanos</span>
+          <a href="/municipios/loeches">Loeches <Icon name="arrow" /></a>
+          <a href="/municipios/san-fernando-henares">San Fernando de Henares <Icon name="arrow" /></a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="m-section m-light" id="servicios-mejorada" aria-labelledby="servicios-title">
+    <div class="page-width">
+      <header class="m-heading">
+        <p class="m-label">APERTURA Y CAMBIO DE CERRADURAS</p>
+        <h2 id="servicios-title">Recuperar el acceso o renovar las llaves</h2>
+        <p>Si te has quedado fuera, necesitas una apertura. Si puedes entrar pero quieres que las llaves anteriores dejen de abrir, puedes solicitar un cambio de bombillo.</p>
+      </header>
+      <div class="m-pair main-work">
+        <article class="m-rule">
+          <Icon name="door" /><h3>Apertura de puertas</h3>
+          <p>Las llaves dentro de casa, una llave perdida o una cerradura atascada pueden impedirte entrar. Revisamos el estado de la puerta y cómo ha quedado cerrada antes de intervenir.</p>
+          <p>Si además hay una avería, te explicamos si será necesario reparar o sustituir algún elemento.</p>
+          <a class="m-link" href="/servicios/apertura_de_puerta">Consultar una apertura <Icon name="arrow" /></a>
+        </article>
+        <article class="m-rule">
+          <Icon name="lock" /><h3>Cambio de cerraduras y bombillos</h3>
+          <p>Al mudarte o perder una llave, puedes cambiar el bombillo para que las llaves anteriores dejen de abrir. También sustituimos cerraduras deterioradas.</p>
+          <p>Si quieres mejorar el cierre, te explicamos las opciones compatibles con tu puerta y el presupuesto antes de empezar.</p>
+          <a class="m-link" href="/servicios/cambio_de_cerradura">Preparar un cambio de cerradura <Icon name="arrow" /></a>
+        </article>
+      </div>
+      <aside class="repair-strip" aria-labelledby="reparacion-title">
+        <Icon name="tools" />
+        <div><h3 id="reparacion-title">¿La cerradura empieza a fallar?</h3><p>Si cuesta girar la llave o tienes que insistir para cerrar, puedes solicitar una revisión. Comprobamos el mecanismo para saber si puede repararse.</p></div>
+        <a class="m-link" href="/servicios/reparacion_de_cerraduras">Reparación de cerraduras <Icon name="arrow" /></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="m-section" id="fincas-mejorada" aria-labelledby="fincas-title">
+    <div class="page-width m-split">
+      <article class="m-panel m-dark">
+        <p class="m-label">COMUNIDADES DE PROPIETARIOS</p>
+        <h2 id="fincas-title">Nos encargamos de coordinar la reparación del portal</h2>
+        <p>Si el portal se atasca o no cierra, el administrador puede encargarnos la reparación. Organizamos la visita con el vecino o conserje que indique para poder revisar la puerta.</p>
+        <a class="m-link" href="/servicios/cerrajero_administradores_de_fincas">Servicio para administradores de fincas <Icon name="arrow" /></a>
+      </article>
+      <div class="business-options">
+        <article><h3>Llaves para el local y las oficinas</h3><p>Cuando cambia el personal, puede ser necesario renovar las llaves o limitar qué puertas abre cada una. El <a href="/servicios/amaestramiento_de_bombillos">amaestramiento de bombillos</a> permite definir qué puertas puede abrir cada llave.</p></article>
+        <article><h3>Otras formas de abrir la puerta</h3><p>Si estás pensando en instalar una <a href="/servicios/cerraduras_inteligentes">cerradura inteligente</a>, podemos comprobar la instalación y explicarte cómo se usa.</p></article>
+        <a class="m-link" href="/presupuesto/contacto">Consultar un trabajo para la finca o el negocio <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} id="dudas-mejorada" title="Revisar una cerradura antes de que se bloquee" introduction="Una puerta puede necesitar atención aunque todavía puedas abrirla: por un fallo al cerrar o porque quieras renovar las llaves." />
+  <FinalCta title="Cerrajería en Mejorada del Campo, con atención directa" description="Consulta una avería o un cambio programado por teléfono o WhatsApp. Hablas con el responsable del servicio." />
+</MunicipalLayout>
+
+<style>
+  .coverage-layout{display:grid;gap:1.7rem}.m-rule > :global(.icon){--icon-size:29px;color:#1958c3;margin-bottom:.85rem}.repair-strip{display:grid;grid-template-columns:30px minmax(0,1fr);gap:1rem;margin-top:2rem;padding:1.3rem;background:white;border-left:3px solid #2368df}.repair-strip > :global(.icon){--icon-size:28px;color:#1958c3}.repair-strip > a{grid-column:2}.business-options{display:grid;gap:1.4rem}.business-options article+article{padding-top:1.3rem;border-top:1px solid #cfdae8}.m-dark .m-label{color:#aac7f4}.m-dark h2{font-size:clamp(1.55rem,2.8vw,2rem)}
+  @media(min-width:960px){.coverage-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4rem;align-items:center}.main-work{gap:3.5rem}.repair-strip{grid-template-columns:30px minmax(0,1fr) auto;align-items:center}.repair-strip>a{grid-column:auto}}
+</style>

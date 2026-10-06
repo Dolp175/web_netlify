@@ -1,0 +1,40 @@
+/* Repertorio editorial optativo; no define secciones ni su orden. Solo páginas que lo importan. */
+.municipal-flow .m-section{padding-block:2.5rem;scroll-margin-top:1rem;background:white}
+.municipal-flow .m-light{background:#f3f6fa;border-block:1px solid #dce3ed}
+.municipal-flow .m-label{color:#245dae;font-size:.64rem;font-weight:700;letter-spacing:.12em;margin-bottom:.8rem}
+.municipal-flow .m-heading{max-width:49rem;margin-bottom:1.6rem}
+.municipal-flow .m-section h2{color:#10243e;font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.15;font-weight:700;letter-spacing:-.035em;text-wrap:pretty}
+.municipal-flow .m-section h3{color:#10243e;font-size:1.2rem;line-height:1.35;font-weight:700;letter-spacing:-.02em}
+.municipal-flow .m-section p:not(.m-label){color:#52647b;font-size:.96rem;line-height:1.75;margin-top:.85rem}
+.municipal-flow .m-section a{color:#1958c3;text-decoration:underline;text-underline-offset:4px}
+.municipal-flow .m-section a:hover{color:#10243e}
+.municipal-flow .m-section .service-spotlight a{text-decoration:none;color:#10243e}
+.municipal-flow .m-split,.municipal-flow .m-pair,.municipal-flow .m-three{display:grid;gap:1.5rem;align-items:start}
+.municipal-flow .m-panel{padding:1.4rem;border:1px solid #d1ddec;border-radius:8px;background:#fff;min-width:0}
+.municipal-flow .m-panel>.icon{--icon-size:30px;color:#1958c3;margin-bottom:.85rem}
+.municipal-flow .m-tint{background:#edf3fc;border-top:3px solid #2368df}
+.municipal-flow .m-section .m-dark{background:#10243e;border-color:#10243e}
+.municipal-flow .m-section .m-dark h3,.municipal-flow .m-section .m-dark h2,.municipal-flow .m-section .m-dark a{color:white}
+.municipal-flow .m-section .m-dark p{color:#d0deef}
+.municipal-flow .m-dark>.icon{color:#8ab6ff}
+.municipal-flow .m-link{display:inline-flex;align-items:center;gap:.65rem;min-height:44px;margin-top:.65rem;font-size:.87rem;font-weight:600}
+.municipal-flow .m-link .icon{--icon-size:18px}
+.municipal-flow .m-rule{border-top:2px solid #2368df;padding-top:1.25rem}
+.municipal-flow .m-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.65rem}
+.municipal-flow .m-list li{padding-left:1rem;position:relative;color:#244669;font-size:.92rem;line-height:1.65}
+.municipal-flow .m-list li::before{content:'';width:5px;height:5px;background:#2368df;border-radius:50%;position:absolute;left:0;top:.7em}
+.municipal-flow .m-note{padding:1rem 1.2rem;border-left:3px solid #2368df;background:#edf3fc;margin-top:1.5rem}
+.municipal-flow .m-index{background:white;border-bottom:1px solid #dce3ed}
+.municipal-flow .m-index>div{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.municipal-flow .m-index a{display:inline-flex;align-items:center;min-height:44px;font-size:.82rem;font-weight:600;color:#245dae}
+.municipal-flow .m-index a:hover{text-decoration:underline;text-underline-offset:4px}
+.municipal-flow .m-nearby{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.5rem;margin-top:1.4rem;padding-top:1rem;border-top:1px solid #cdd9e8}
+.municipal-flow .m-nearby a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;font-size:.88rem}
+.municipal-flow .m-nearby .icon{--icon-size:17px}
+@media(min-width:960px){
+ .municipal-flow .m-section{padding-block:3.5rem}
+ .municipal-flow .m-split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3rem}
+ .municipal-flow .m-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+ .municipal-flow .m-three{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+ .municipal-flow .m-panel{padding:1.75rem}
+}

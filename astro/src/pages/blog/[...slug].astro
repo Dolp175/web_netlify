@@ -1,0 +1,14 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getRoutablePosts, type BlogPost } from '../../lib/blog';
+export const getStaticPaths = (async () => (await getRoutablePosts()).map(post => ({ params: { slug: post.data.slug }, props: { post } }))) satisfies GetStaticPaths;
+interface Props { post: BlogPost; }
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+if (headings.some(heading => heading.depth === 1)) {
+  throw new Error(`${post.id}: el H1 ya lo genera el layout; comienza el cuerpo con H2.`);
+}
+---
+<ArticleLayout post={post} headings={headings}><Content /></ArticleLayout>

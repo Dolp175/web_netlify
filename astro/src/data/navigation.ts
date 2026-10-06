@@ -1,28 +1,31 @@
-// Las páginas interiores siguen en producción hasta su migración a Astro.
-// Mantener sus rutas exactas al convertir estos enlaces en rutas locales.
+// Rutas históricas ya migradas; la navegación permanece en el origen actual.
 export const navigationGroups = [
   {
     "label": "Servicios",
     "links": [
       {
         "label": "Apertura de Puerta",
-        "href": "https://tucerrajerolocal.com/servicios/apertura_de_puerta"
+        "href": "/servicios/apertura_de_puerta"
       },
       {
         "label": "Cambio de Cerradura",
-        "href": "https://tucerrajerolocal.com/servicios/cambio_de_cerradura"
+        "href": "/servicios/cambio_de_cerradura"
       },
       {
         "label": "Amaestramiento de bombillos",
-        "href": "https://tucerrajerolocal.com/servicios/amaestramiento_de_bombillos"
+        "href": "/servicios/amaestramiento_de_bombillos"
       },
       {
         "label": "Reparación de cerradura",
-        "href": "https://tucerrajerolocal.com/servicios/reparacion_de_cerraduras"
+        "href": "/servicios/reparacion_de_cerraduras"
       },
       {
         "label": "Cerraduras inteligentes",
-        "href": "https://tucerrajerolocal.com/servicios/cerraduras_inteligentes"
+        "href": "/servicios/cerraduras_inteligentes"
+      },
+      {
+        "label": "Administradores y comunidades",
+        "href": "/servicios/cerrajero_administradores_de_fincas"
       }
     ]
   },
@@ -31,87 +34,87 @@ export const navigationGroups = [
     "links": [
       {
         "label": "Arganzuela",
-        "href": "https://tucerrajerolocal.com/zonas/arganzuela"
+        "href": "/zonas/arganzuela"
       },
       {
         "label": "Barajas",
-        "href": "https://tucerrajerolocal.com/zonas/barajas"
+        "href": "/zonas/barajas"
       },
       {
         "label": "Carabanchel",
-        "href": "https://tucerrajerolocal.com/zonas/carabanchel"
+        "href": "/zonas/carabanchel"
       },
       {
         "label": "Centro",
-        "href": "https://tucerrajerolocal.com/zonas/centro"
+        "href": "/zonas/centro"
       },
       {
         "label": "Chamartín",
-        "href": "https://tucerrajerolocal.com/zonas/chamartin"
+        "href": "/zonas/chamartin"
       },
       {
         "label": "Chamberí",
-        "href": "https://tucerrajerolocal.com/zonas/chamberi"
+        "href": "/zonas/chamberi"
       },
       {
         "label": "Ciudad Lineal",
-        "href": "https://tucerrajerolocal.com/zonas/ciudad_lineal"
+        "href": "/zonas/ciudad_lineal"
       },
       {
         "label": "Fuencarral",
-        "href": "https://tucerrajerolocal.com/zonas/fuencarral"
+        "href": "/zonas/fuencarral"
       },
       {
         "label": "Hortaleza",
-        "href": "https://tucerrajerolocal.com/zonas/hortaleza"
+        "href": "/zonas/hortaleza"
       },
       {
         "label": "Latina",
-        "href": "https://tucerrajerolocal.com/zonas/latina"
+        "href": "/zonas/latina"
       },
       {
         "label": "Moncloa",
-        "href": "https://tucerrajerolocal.com/zonas/moncloa"
+        "href": "/zonas/moncloa"
       },
       {
         "label": "Moratalaz",
-        "href": "https://tucerrajerolocal.com/zonas/moratalaz"
+        "href": "/zonas/moratalaz"
       },
       {
         "label": "Puente de Vallecas",
-        "href": "https://tucerrajerolocal.com/zonas/puente_vallecas"
+        "href": "/zonas/puente_vallecas"
       },
       {
         "label": "Retiro",
-        "href": "https://tucerrajerolocal.com/zonas/retiro"
+        "href": "/zonas/retiro"
       },
       {
         "label": "Salamanca",
-        "href": "https://tucerrajerolocal.com/zonas/salamanca"
+        "href": "/zonas/salamanca"
       },
       {
         "label": "San Blas",
-        "href": "https://tucerrajerolocal.com/zonas/san_blas"
+        "href": "/zonas/san_blas"
       },
       {
         "label": "Tetuán",
-        "href": "https://tucerrajerolocal.com/zonas/tetuan"
+        "href": "/zonas/tetuan"
       },
       {
         "label": "Usera",
-        "href": "https://tucerrajerolocal.com/zonas/usera"
+        "href": "/zonas/usera"
       },
       {
         "label": "Vicálvaro",
-        "href": "https://tucerrajerolocal.com/zonas/vicalvaro"
+        "href": "/zonas/vicalvaro"
       },
       {
         "label": "Villa de Vallecas",
-        "href": "https://tucerrajerolocal.com/zonas/villa_vallecas"
+        "href": "/zonas/villa_vallecas"
       },
       {
         "label": "Villaverde",
-        "href": "https://tucerrajerolocal.com/zonas/villaverde"
+        "href": "/zonas/villaverde"
       }
     ]
   },
@@ -120,103 +123,103 @@ export const navigationGroups = [
     "links": [
       {
         "label": "Alcobendas",
-        "href": "https://tucerrajerolocal.com/municipios/alcobendas"
+        "href": "/municipios/alcobendas"
       },
       {
         "label": "Alcorcón",
-        "href": "https://tucerrajerolocal.com/municipios/alcorcon"
+        "href": "/municipios/alcorcon"
       },
       {
         "label": "Arganda del Rey",
-        "href": "https://tucerrajerolocal.com/municipios/arganda-del-rey"
+        "href": "/municipios/arganda-del-rey"
       },
       {
         "label": "Arroyomolinos",
-        "href": "https://tucerrajerolocal.com/municipios/arroyomolinos"
+        "href": "/municipios/arroyomolinos"
       },
       {
         "label": "Boadilla del Monte",
-        "href": "https://tucerrajerolocal.com/municipios/boadilla-del-monte"
+        "href": "/municipios/boadilla-del-monte"
       },
       {
         "label": "Coslada",
-        "href": "https://tucerrajerolocal.com/municipios/coslada"
+        "href": "/municipios/coslada"
       },
       {
         "label": "Fuenlabrada",
-        "href": "https://tucerrajerolocal.com/municipios/fuenlabrada"
+        "href": "/municipios/fuenlabrada"
       },
       {
         "label": "Getafe",
-        "href": "https://tucerrajerolocal.com/municipios/getafe"
+        "href": "/municipios/getafe"
       },
       {
         "label": "Las Rozas",
-        "href": "https://tucerrajerolocal.com/municipios/las-rozas"
+        "href": "/municipios/las-rozas"
       },
       {
         "label": "Leganés",
-        "href": "https://tucerrajerolocal.com/municipios/leganes"
+        "href": "/municipios/leganes"
       },
       {
         "label": "Loeches",
-        "href": "https://tucerrajerolocal.com/municipios/loeches"
+        "href": "/municipios/loeches"
       },
       {
         "label": "Majadahonda",
-        "href": "https://tucerrajerolocal.com/municipios/majadahonda"
+        "href": "/municipios/majadahonda"
       },
       {
         "label": "Mejorada del Campo",
-        "href": "https://tucerrajerolocal.com/municipios/mejorada-del-campo"
+        "href": "/municipios/mejorada-del-campo"
       },
       {
         "label": "Móstoles",
-        "href": "https://tucerrajerolocal.com/municipios/mostoles"
+        "href": "/municipios/mostoles"
       },
       {
         "label": "Paracuellos del Jarama",
-        "href": "https://tucerrajerolocal.com/municipios/paracuellos-del-jarama"
+        "href": "/municipios/paracuellos-del-jarama"
       },
       {
         "label": "Parla",
-        "href": "https://tucerrajerolocal.com/municipios/parla"
+        "href": "/municipios/parla"
       },
       {
         "label": "Pinto",
-        "href": "https://tucerrajerolocal.com/municipios/pinto"
+        "href": "/municipios/pinto"
       },
       {
         "label": "Pozuelo de Alarcón",
-        "href": "https://tucerrajerolocal.com/municipios/pozuelo-de-alarcon"
+        "href": "/municipios/pozuelo-de-alarcon"
       },
       {
         "label": "Rivas",
-        "href": "https://tucerrajerolocal.com/municipios/rivas"
+        "href": "/municipios/rivas"
       },
       {
         "label": "San Fernando de Henares",
-        "href": "https://tucerrajerolocal.com/municipios/san-fernando-henares"
+        "href": "/municipios/san-fernando-henares"
       },
       {
         "label": "San Sebastián de los Reyes",
-        "href": "https://tucerrajerolocal.com/municipios/san-sebastian-de-los-reyes"
+        "href": "/municipios/san-sebastian-de-los-reyes"
       },
       {
         "label": "Torrejón de Ardoz",
-        "href": "https://tucerrajerolocal.com/municipios/torrejon-de-ardoz"
+        "href": "/municipios/torrejon-de-ardoz"
       },
       {
         "label": "Tres Cantos",
-        "href": "https://tucerrajerolocal.com/municipios/tres-cantos"
+        "href": "/municipios/tres-cantos"
       },
       {
         "label": "Valdemoro",
-        "href": "https://tucerrajerolocal.com/municipios/valdemoro"
+        "href": "/municipios/valdemoro"
       },
       {
         "label": "Villaviciosa de Odón",
-        "href": "https://tucerrajerolocal.com/municipios/villaviciosa-de-odon"
+        "href": "/municipios/villaviciosa-de-odon"
       }
     ]
   }

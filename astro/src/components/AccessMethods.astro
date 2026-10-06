@@ -1,0 +1,34 @@
+---
+interface Props {
+  methods: readonly { icon: 'mobile' | 'code' | 'fingerprint'; title: string; description: string }[];
+}
+const { methods } = Astro.props;
+---
+<!-- Jerarquía icono/título/texto de FeatureCard; aquí se adapta a una banda de métodos, sin tarjetas flotantes. -->
+<ul class="access-methods">
+  {methods.map(method => <li>
+    <span class="method-symbol">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        {method.icon === 'mobile' && <><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M10 5h4M11 18h2" /></>}
+        {method.icon === 'code' && <><rect x="4" y="2" width="16" height="20" rx="2.5" /><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M12 18h.01" /></>}
+        {method.icon === 'fingerprint' && <><path d="M4 10a8 8 0 0 1 16 0M7 10a5 5 0 0 1 10 0v3c0 3 1 5 2 6M10 10a2 2 0 0 1 4 0v3c0 4 1 6 2 8M4 13c0 2-.4 4-1 5M7 13c0 3-.5 5-1 7M10 13c0 3-.4 6-1 8M20 13c0 1 .3 2 .7 3" /></>}
+      </svg>
+    </span>
+    <div><h3>{method.title}</h3><p>{method.description}</p></div>
+  </li>)}
+</ul>
+<style>
+  .access-methods { display: grid; list-style: none; padding: 0; margin: 1.5rem 0 0; border-block: 1px solid #d4e0ef; }
+  li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 1rem; padding-block: 1.25rem; }
+  li + li { border-top: 1px solid #d4e0ef; }
+  .method-symbol { display: grid; place-items: center; width: 44px; height: 48px; border: 1px solid #c7d9f3; border-radius: 8px; color: #2368df; background: #edf3fc; }
+  h3 { color: #10243e; font-size: 1.08rem; line-height: 1.3; font-weight: 700; margin-bottom: .5rem; }
+  p { color: #52647b; font-size: .9rem; line-height: 1.65; }
+  @media(min-width: 800px) {
+    .access-methods { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 1.5rem; }
+    li { grid-template-columns: 1fr; align-content: start; padding: 0 1.5rem; }
+    li:first-child { padding-left: 0; }
+    li:last-child { padding-right: 0; }
+    li + li { border-top: 0; border-left: 1px solid #d4e0ef; }
+  }
+</style>

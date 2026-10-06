@@ -1,0 +1,47 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import PlaceList from '../../components/PlaceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Barrios y zonas documentados en el anuario municipal; no equivalen a los consejos de barrio.
+// https://transparencia.ayuntamientoparla.es/wp-content/uploads/2025/11/Anuario-demografico-2024.pdf
+const areas = ['Centro','Fuentebella','Las Américas','La Laguna','Parla Este'];
+const seo = {name:'Parla',slug:'parla',title:'Cerrajero Parla',description:'Cerrajero en Parla, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',areas};
+const groups = [
+ {icon:'door' as const,title:'Cambiar las llaves de casa',description:'Si te has mudado o has perdido las llaves, podemos cambiar el bombillo para que las anteriores dejen de abrir. Revisamos también las cerraduras desgastadas o dañadas y las opciones para mejorar el cierre.',links:[{label:'Cambio de cerraduras y bombillos',href:'/servicios/cambio_de_cerradura'}]},
+ {icon:'building' as const,title:'Resolver una incidencia en la comunidad',description:'El administrador puede comunicarnos la avería del portal y facilitarnos una persona de contacto en la finca. Organizamos con esa persona la intervención y el acceso a la puerta que necesita atención.',links:[{label:'Administradores y comunidades',href:'/servicios/cerrajero_administradores_de_fincas'}]},
+ {icon:'lock' as const,title:'Organizar los accesos de un negocio',description:'Cuando cambia el personal o se reorganizan las zonas de trabajo, puedes revisar quién necesita acceder a cada puerta. Estudiamos el amaestramiento de bombillos o la instalación de un sistema inteligente según las necesidades del negocio.',links:[{label:'Amaestramiento de bombillos',href:'/servicios/amaestramiento_de_bombillos'},{label:'Cerraduras inteligentes',href:'/servicios/cerraduras_inteligentes'}]},
+];
+const faqs = [
+ {question:'He perdido una llave, pero tengo otra. ¿Necesito una apertura?',answerHtml:'<p>Si puedes entrar con la copia, no necesitas solicitar una apertura. Lo que puedes valorar es un cambio de bombillo para que la llave perdida deje de abrir. Revisamos qué bombillo lleva la puerta y si el resto de la cerradura funciona bien para valorar el cambio.</p>'},
+ {question:'¿Un amaestramiento permite abrir todas las puertas con todas las llaves?',answerHtml:'<p>No. Se configura qué accesos abre cada llave: pueden existir llaves individuales, de grupo o una llave general. Para preparar un <a href="/servicios/amaestramiento_de_bombillos">amaestramiento</a> hay que definir esos permisos y comprobar los bombillos de las puertas.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalMasthead light place="Parla" title="Cerrajero en Parla" introduction="Te ayudamos si la puerta se ha bloqueado, has perdido las llaves o necesitas cambiar una cerradura. Servicio de cerrajería para viviendas, comunidades y negocios de Parla.">
+  <nav class="parla-index" slot="aside" aria-label="Contenido de esta página"><a href="#puertas-parla">Aperturas y averías <Icon name="arrow" /></a><a href="#trabajos-parla">Cambios y accesos compartidos <Icon name="arrow" /></a><a href="#cobertura-parla">Barrios y zonas <Icon name="arrow" /></a></nav>
+ </MunicipalMasthead>
+ <section class="m-section" id="puertas-parla" aria-labelledby="puertas-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">CUANDO LA PUERTA NO FUNCIONA BIEN</p><h2 id="puertas-title">Abrir una puerta bloqueada o reparar el cierre</h2><p>Quedarte fuera y notar que la cerradura empieza a fallar son situaciones diferentes. Cuéntanos qué ocurre para valorar el servicio que necesitas.</p></header>
+  <div class="m-pair"><article class="m-panel m-dark"><Icon name="door" /><h3>Apertura de puertas</h3><p>Realizamos aperturas cuando las llaves se quedan dentro, se pierden o la cerradura se bloquea e impide entrar en la vivienda o el negocio.</p><p>Comprobamos el estado de la puerta y la cerradura antes de concretar la intervención. Si hay una avería, te explicamos qué trabajo puede necesitar además de la apertura.</p><a class="m-link" href="/servicios/apertura_de_puerta">Solicitar una apertura <Icon name="arrow" /></a></article>
+  <article class="m-panel m-tint"><Icon name="tools" /><h3>Reparación de cerraduras</h3><p>Si puedes entrar, pero cuesta girar la llave o la puerta no queda bien cerrada, puedes pedir una revisión sin esperar a que el mecanismo se bloquee.</p><p>Comprobamos cómo gira la llave y cómo cierra el mecanismo. Te explicamos si puede repararse o si es necesario cambiar alguna parte de la cerradura.</p><a class="m-link" href="/servicios/reparacion_de_cerraduras">Consultar una reparación <Icon name="arrow" /></a></article></div>
+ </div></section>
+ <section class="m-section m-light" id="trabajos-parla" aria-labelledby="trabajos-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">PLANIFICAR UN TRABAJO DE CERRAJERÍA</p><h2 id="trabajos-title">Cambios de cerradura y trabajos en puertas compartidas</h2><p>Puedes programar un cambio en casa, trasladar una avería de la finca o consultar cómo organizar las llaves de un local.</p></header>
+  <PropertyServiceList {groups} />
+  <a class="m-link" href="/presupuesto/contacto">Pedir presupuesto para un trabajo <Icon name="arrow" /></a>
+ </div></section>
+ <section class="m-section" id="cobertura-parla" aria-labelledby="cobertura-title"><div class="page-width">
+  <div class="m-split"><header><p class="m-label">COBERTURA MUNICIPAL</p><h2 id="cobertura-title">Servicio en los barrios y zonas de Parla</h2></header><p>Trabajamos en Parla, desde el Centro y La Laguna hasta Fuentebella, Las Américas y Parla Este.</p></div>
+  <PlaceList places={areas} columns={3} />
+  <nav class="m-nearby" aria-label="Municipios próximos a Parla"><span>También atendemos en</span><a href="/municipios/fuenlabrada">Fuenlabrada <Icon name="arrow" /></a><a href="/municipios/pinto">Pinto <Icon name="arrow" /></a></nav>
+ </div></section>
+ <FaqSection items={faqs} id="dudas-parla" title="Qué hacer con una llave perdida o varios accesos" introduction="Perder una llave no siempre impide entrar. Y utilizar menos llaves no significa dar acceso a todas las puertas." />
+ <FinalCta title="Cerrajería en Parla, con presupuesto previo" description="Llama o escribe por WhatsApp para consultar una apertura, una reparación o un cambio. Sin compromiso." />
+</MunicipalLayout>
+<style>
+ .parla-index{display:grid}.parla-index a{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:48px;font-size:.86rem;font-weight:600;color:#1958c3;border-bottom:1px solid #cbd9eb}.parla-index :global(.icon){--icon-size:18px}.m-panel > :global(.icon){--icon-size:30px;color:#2368df}.m-dark > :global(.icon){color:#9bc2ff}.m-panel h3{margin-top:1rem}
+</style>

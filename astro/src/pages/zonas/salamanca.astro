@@ -1,0 +1,102 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import ServiceItem from '../../components/ServiceItem.astro';
+import LocalServiceLinks from '../../components/LocalServiceLinks.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { business } from '../../data/business';
+import {
+  salamanca as page, salamancaNeighborhoods, salamancaRepairs,
+  salamancaInstallations, salamancaProperties, salamancaNearby,
+  salamancaFaqs, salamancaSchema,
+} from '../../data/salamanca';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={salamancaSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Barrio de Salamanca| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Barrio de Salamanca, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en el distrito de Salamanca"
+    district="Salamanca"
+    introduction="Servicio de cerrajería en el distrito de Salamanca, Madrid. Abrimos puertas, reparamos cerraduras y sustituimos bombillos en viviendas, comunidades y negocios. Si estás pensando en cambiar el cierre o instalar una cerradura inteligente, también puedes consultarnos antes de decidir."
+    summary="Atendemos averías y realizamos instalaciones planificadas en Recoletos, Goya, Fuente del Berro, Guindalera, Lista y Castellana."
+    coverageHref="#barrios-salamanca"
+    coverageLabel="Ver los barrios y zonas próximas"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#averias-salamanca">Aperturas y averías</a>
+      <a href="#barrios-salamanca">Cobertura</a>
+      <a href="#instalaciones-salamanca">Cambios e instalaciones</a>
+      <a href="#dudas-salamanca">Preguntas frecuentes</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="averias-salamanca" title="Apertura de puertas y reparación de cerraduras" wide>
+    <p class="intro">Si te has quedado fuera o la cerradura no te deja cerrar, llámanos para solicitar ayuda. También revisamos fallos que aparecen de vez en cuando, aunque todavía puedas utilizar la puerta.</p>
+    <ul class="repair-options">
+      {salamancaRepairs.map(service => <li><ServiceItem service={service} /></li>)}
+    </ul>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="barrios-salamanca" title="Cobertura en los seis barrios del distrito" tone="light" wide>
+    <p class="intro coverage-intro">Prestamos servicio en todo el distrito de Salamanca de Madrid. La cobertura incluye los seis barrios que aparecen a continuación, tanto para puertas particulares como para accesos de comunidades, locales y oficinas.</p>
+    <div class="coverage-layout">
+      <NeighborhoodCoverage id="salamanca-coverage" neighborhoods={salamancaNeighborhoods} />
+      <CoverageGroup group={salamancaNearby} sectionId="barrios-salamanca" />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="instalaciones-salamanca" title="Cambiar las llaves, la cerradura o la forma de entrar" wide>
+    <p class="intro">No hace falta esperar a una avería para consultar un trabajo de cerrajería. Podemos ayudarte si quieres dejar de utilizar las llaves anteriores, organizar el acceso a varias puertas o pasar a un sistema de apertura diferente.</p>
+    <LocalServiceLinks items={salamancaInstallations} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="comunidades-salamanca" title="Trabajos para comunidades, locales y oficinas" tone="light" wide>
+    <p class="intro">Además de la puerta de tu vivienda, atendemos puertas de uso compartido. Podemos reparar una cerradura, sustituirla o preparar cambios para organizar mejor las llaves.</p>
+    <PropertyServiceList groups={salamancaProperties} />
+  </ServiceContentSection>
+
+  <FaqSection
+    items={salamancaFaqs}
+    id="dudas-salamanca"
+    title="Dudas al preparar un cambio de cerradura"
+    introduction="Qué puedes consultar antes de elegir una cerradura y cómo plantear un sistema de llaves para varias puertas."
+  />
+  <FinalCta
+    title="¿Necesitas un cerrajero en el barrio de Salamanca?"
+    description="Llámanos para solicitar una apertura o una reparación. Si quieres preparar un cambio de cerradura o una nueva instalación, escríbenos y te orientamos con presupuesto sin compromiso."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 56rem; }
+  .repair-options { display: grid; gap: 1rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .repair-options li { min-width: 0; }
+  .repair-options :global(.service-item > a) { color: inherit; text-decoration: none; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .coverage-layout { display: grid; gap: 1.75rem; }
+  @media(min-width: 960px) {
+    .repair-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .coverage-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .coverage-layout :global(.neighborhood-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

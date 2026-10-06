@@ -1,0 +1,39 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import ServiceAssessment from '../../components/ServiceAssessment.astro';
+import CoverageDirectory from '../../components/CoverageDirectory.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Agrupaciones: https://transparencia.ayto-fuenlabrada.es/normativa-servicios-y-participacion/juntas-municipales-de-distrito/
+// Colindantes: Plan municipal de Acción contra el Ruido 2025–2030.
+const areas = ['Centro · El Arroyo · La Fuente', 'El Naranjo · La Serna', 'Avanzada · La Cueva', 'Cerro · El Molino', 'Vivero · Hospital · Universidad', 'Loranca · Nuevo Versalles · Parque Miraflores'];
+const seo = { name: 'Fuenlabrada', slug: 'fuenlabrada', title: 'Cerrajero Fuenlabrada', description: 'Cerrajero en Fuenlabrada, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras', areas };
+const situations = [
+ { situation: 'Has perdido las llaves o se han quedado dentro', assessment: 'Cómo está cerrada la puerta y el estado de la cerradura.', approach: 'Una apertura para recuperar el acceso. Si se han perdido las llaves, también puede convenir cambiar el bombillo.' },
+ { situation: 'La llave gira mal o el cierre se atasca', assessment: 'El recorrido de la llave y el funcionamiento del mecanismo de cierre.', approach: 'Reparar el mecanismo si su estado lo permite y explicarte si conviene sustituir algún elemento.' },
+ { situation: 'Te mudas o quieres mejorar el cierre', assessment: 'La cerradura que ya tiene la puerta y qué quieres cambiar.', approach: 'Sustituir el bombillo o plantear un cambio de cerradura compatible con la instalación.' },
+];
+const faqs = [
+ { question: '¿Revisáis una cerradura que solo falla algunas veces?', answerHtml: '<p>Sí. No es necesario que se haya bloqueado por completo. Explica si cuesta girar la llave, si el fallo aparece al cerrar o si ocurre de forma intermitente. Esa información ayuda a localizar el problema durante la revisión.</p>' },
+ { question: '¿Puedo conservar mi puerta blindada al cambiar la cerradura?', answerHtml: '<p>Podemos revisar el cierre de una puerta blindada y valorar qué bombillo o cerradura admite. Cambiar esos elementos no implica necesariamente sustituir la puerta. La propuesta depende de su estado y de la instalación existente.</p>' },
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalMasthead light place="Fuenlabrada" title="Cerrajero en Fuenlabrada" introduction="Aperturas, reparaciones y cambios de cerradura para viviendas y negocios de Fuenlabrada. Si la puerta no abre o quieres renovar el cierre, te explicamos qué trabajo puede necesitar y cuánto cuesta antes de realizarlo." />
+ <nav class="m-index" aria-label="Contenido de esta página"><div class="page-width"><a href="#situaciones-fuenlabrada">Qué le ocurre a la puerta</a><a href="#accesos-fuenlabrada">Llaves y accesos</a><a href="#cobertura-fuenlabrada">Zonas atendidas</a></div></nav>
+ <section class="m-section" id="situaciones-fuenlabrada" aria-labelledby="situaciones-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">APERTURA, REPARACIÓN O CAMBIO</p><h2 id="situaciones-title">Cuéntanos qué ocurre con la cerradura</h2><p>No necesitas saber de antemano qué servicio pedir. Una pérdida de llaves, un atasco y un cambio programado se valoran de forma diferente.</p></header>
+  <ServiceAssessment items={situations} />
+  <nav class="m-nearby" aria-label="Servicios de cerrajería"><a href="/servicios/apertura_de_puerta">Apertura de puertas <Icon name="arrow" /></a><a href="/servicios/reparacion_de_cerraduras">Reparación de cerraduras <Icon name="arrow" /></a><a href="/servicios/cambio_de_cerradura">Cambio de cerraduras <Icon name="arrow" /></a></nav>
+ </div></section>
+ <section class="m-section m-light" id="accesos-fuenlabrada" aria-labelledby="accesos-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">VIVIENDAS, COMUNIDADES Y NEGOCIOS</p><h2 id="accesos-title">Además de reparar, podemos ayudarte a organizar los accesos</h2><p>Si varias personas necesitan abrir distintas puertas, conviene decidir qué accesos utilizará cada una antes de cambiar las cerraduras.</p></header>
+  <div class="m-pair"><article class="m-rule"><h3>Una llave para los accesos que necesitas</h3><p>El amaestramiento permite plantear qué puertas abrirá cada llave. Puede servir para accesos comunes de una finca o para distintas zonas de un negocio, siempre que los bombillos y la configuración sean compatibles.</p><a class="m-link" href="/servicios/amaestramiento_de_bombillos">Consultar amaestramiento <Icon name="arrow" /></a></article><article class="m-rule"><h3>Otras formas de abrir la puerta</h3><p>Si quieres abrir sin usar siempre una llave física, podemos estudiar una cerradura inteligente. Revisamos la puerta y las formas de acceso que ofrece el modelo, como móvil o código, antes de proponer una instalación.</p><a class="m-link" href="/servicios/cerraduras_inteligentes">Consultar cerraduras inteligentes <Icon name="arrow" /></a></article></div>
+  <aside class="m-note"><h3>Si la consulta la gestiona un administrador</h3><p>Puede trasladarnos la avería y el contacto de la persona indicada en la finca. Nos coordinamos con ella para organizar la intervención en el portal o en las puertas comunes. <a href="/servicios/cerrajero_administradores_de_fincas">Así trabajamos con administradores y comunidades</a>.</p></aside>
+ </div></section>
+ <CoverageDirectory id="cobertura-fuenlabrada" title="Servicio en las distintas zonas de Fuenlabrada" introduction="Trabajamos en todo el municipio, desde el centro hasta Loranca, Nuevo Versalles y Parque Miraflores." {areas} nearby={[{label:'Leganés',href:'/municipios/leganes'},{label:'Getafe',href:'/municipios/getafe'},{label:'Parla',href:'/municipios/parla'}]} />
+ <FaqSection items={faqs} id="dudas-fuenlabrada" title="Cuando la cerradura falla o quieres renovarla" introduction="Podemos revisar fallos intermitentes y estudiar cambios en el cierre sin dar por hecho que haya que sustituir la puerta." />
+ <FinalCta title="¿Necesitas un cerrajero en Fuenlabrada?" description="Atención directa para resolver una avería o preparar una instalación. Llámanos o deja tu consulta por WhatsApp, sin compromiso." />
+</MunicipalLayout>

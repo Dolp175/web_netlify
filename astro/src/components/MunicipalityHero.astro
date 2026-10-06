@@ -1,0 +1,119 @@
+---
+import ContactActions from './ContactActions.astro';
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+
+interface Props {
+  place: string;
+  title: string;
+  introduction: string;
+  links: readonly { label: string; href: string }[];
+  eyebrow?: string;
+}
+
+const {
+  place,
+  title,
+  introduction,
+  links,
+  eyebrow = 'CERRAJERÍA · COMUNIDAD DE MADRID',
+} = Astro.props;
+---
+
+<section class="municipality-hero" aria-labelledby="municipality-title">
+  <div class="page-width">
+    <nav class="municipality-breadcrumbs" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#zonas-de-trabajo">Municipios</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{place}</span>
+    </nav>
+
+    <!-- Referencia de composición: /Users/jordi/Documents/paginasamedida/src/pages/contacto.astro,
+         panel continuo de texto y contacto. Adaptado a la identidad azul de Tu Cerrajero Local. -->
+    <div class="municipality-panels">
+      <div class="municipality-intro">
+        <p class="municipality-eyebrow"><span aria-hidden="true"></span>{eyebrow}</p>
+        <h1 id="municipality-title">{title}</h1>
+        <p class="municipality-description">{introduction}</p>
+      </div>
+
+      <aside class="municipality-contact" aria-label={`Contacto para cerrajería en ${place}`}>
+        <strong class="municipality-contact-label">Atención directa, sin intermediarios</strong>
+        <p class="municipality-contact-description">Cuando llamas, hablas con el responsable del servicio.</p>
+        <ContactActions />
+        <ul class="municipality-contact-notes">
+          <li><Icon name="clock" /><span>{business.hours}</span></li>
+          <li><Icon name="check" /><span>Presupuesto previo y sin compromiso</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    {links.length > 0 && (
+      <nav class="municipality-index" aria-label="Contenido de esta página">
+        <span class="municipality-index-label">En esta página</span>
+        <ul>
+          {links.map(({ label, href }) => (
+            <li><a href={href}>{label}<Icon name="arrow" /></a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</section>
+
+<style>
+  .municipality-hero { padding-block: .85rem 1.6rem; background: #f3f6fa; color: #10243e; border-bottom: 1px solid #dce3ed; }
+  .municipality-breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .55rem; margin-bottom: 1rem; color: #52647b; font-size: .72rem; line-height: 1.6; }
+  .municipality-breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
+  .municipality-breadcrumbs a:hover { color: #1958c3; }
+  .municipality-breadcrumbs [aria-current] { color: #10243e; }
+  .municipality-panels { display: grid; overflow: hidden; border: 1px solid #dce3ed; border-radius: 10px; background: white; }
+  .municipality-intro { min-width: 0; padding: 1.25rem 1.15rem; }
+  .municipality-eyebrow { display: flex; align-items: center; gap: .55rem; margin-bottom: .8rem; color: #245dae; font-size: .59rem; font-weight: 700; line-height: 1.6; letter-spacing: .1em; }
+  .municipality-eyebrow > span { width: 22px; height: 3px; flex-shrink: 0; background: #2368df; }
+  h1 { max-width: 15ch; font-size: clamp(2.5rem, 5.5vw, 4.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; overflow-wrap: break-word; }
+  .municipality-description { max-width: 39rem; margin-top: .9rem; color: #52647b; font-size: .94rem; line-height: 1.65; text-wrap: pretty; }
+  .municipality-contact { min-width: 0; padding: 1.25rem 1.15rem; background: #10243e; color: white; }
+  .municipality-contact-label { display: block; max-width: 24ch; font-size: 1.16rem; line-height: 1.3; letter-spacing: -.02em; }
+  .municipality-contact-description { margin-top: .5rem; margin-bottom: 1rem; color: #c8d4e4; font-size: .85rem; line-height: 1.6; }
+  .municipality-contact :global(.contact-actions) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: .55rem; }
+  .municipality-contact :global(.contact-button) { min-height: 62px; padding-inline: .65rem; gap: .55rem; color: #fff; }
+  .municipality-contact-notes { display: grid; gap: .55rem; margin-top: 1rem; padding: 0; list-style: none; }
+  .municipality-contact-notes li { display: flex; align-items: flex-start; gap: .55rem; color: #d7e4f5; font-size: .77rem; line-height: 1.5; }
+  .municipality-contact-notes :global(.icon) { --icon-size: 17px; margin-top: .05rem; color: #8ab6ff; }
+  .municipality-index { margin-top: 1rem; }
+  .municipality-index-label { display: block; color: #52647b; font-size: .62rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+  .municipality-index ul { display: flex; flex-wrap: wrap; gap: 0 1.2rem; padding: 0; margin: .15rem 0 0; list-style: none; }
+  .municipality-index a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: #245dae; font-size: .78rem; font-weight: 600; }
+  .municipality-index a:hover { color: #10243e; text-decoration: underline; text-underline-offset: 4px; }
+  .municipality-index :global(.icon) { --icon-size: 15px; transform: rotate(90deg); }
+  @media (max-width: 359px) {
+    .municipality-intro, .municipality-contact { padding-inline: 1rem; }
+    .municipality-contact :global(.contact-button) { padding-inline: .4rem; gap: .4rem; }
+    .municipality-contact :global(.button-caption) { font-size: .61rem; }
+  }
+  @media (min-width: 640px) {
+    .municipality-intro { padding: 1.75rem; }
+    .municipality-contact { padding: 1.5rem; }
+    .municipality-contact-label { max-width: none; }
+    .municipality-index { display: flex; align-items: baseline; gap: 1.5rem; }
+    .municipality-index-label { flex-shrink: 0; }
+    .municipality-index ul { margin: 0; }
+  }
+  @media (min-width: 960px) {
+    .municipality-hero { padding-block: 1.1rem 1.5rem; }
+    .municipality-breadcrumbs { margin-bottom: 1.3rem; }
+    .municipality-panels { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+    .municipality-intro { padding: 2rem; }
+    .municipality-eyebrow { margin-bottom: 1rem; }
+    .municipality-description { margin-top: 1.1rem; font-size: 1rem; }
+    .municipality-contact { display: flex; flex-direction: column; justify-content: center; padding: 1.5rem; }
+    .municipality-contact-label { font-size: 1.4rem; }
+    .municipality-contact-description { margin-bottom: 1.25rem; font-size: .93rem; }
+    .municipality-contact :global(.contact-button) { min-height: 68px; }
+    .municipality-contact-notes { gap: .6rem; margin-top: 1.15rem; }
+    .municipality-contact-notes li { font-size: .82rem; }
+  }
+</style>

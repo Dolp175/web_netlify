@@ -1,0 +1,102 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import ServiceItem from '../../components/ServiceItem.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import LocalServiceLinks from '../../components/LocalServiceLinks.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { business } from '../../data/business';
+import {
+  usera as page, useraRepairs, useraNeighborhoods, useraNearby,
+  useraInstallations, useraProperties, useraFaqs, useraSchema,
+} from '../../data/usera';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={useraSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Usera| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Usera, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Usera"
+    district="Usera"
+    introduction="Servicio de cerrajería en Usera para resolver averías, abrir puertas y cambiar cerraduras. Atendemos tu vivienda, el portal de tu comunidad o el acceso a tu negocio. También puedes consultarnos antes de instalar una nueva cerradura."
+    summary="Atención en los siete barrios del distrito, tanto para una avería urgente como para un trabajo programado."
+    coverageHref="#barrios-usera"
+    coverageLabel="Ver barrios y zonas próximas"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#averias-usera">Averías y aperturas</a>
+      <a href="#barrios-usera">Barrios de Usera</a>
+      <a href="#instalaciones-usera">Cambios e instalaciones</a>
+      <a href="#dudas-usera">Preguntas frecuentes</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="averias-usera" title="Reparación de cerraduras y apertura de puertas" wide>
+    <p class="intro">Si una avería te impide entrar o cerrar la puerta correctamente, puedes solicitar atención por teléfono o WhatsApp.</p>
+    <ul class="repair-options">
+      {useraRepairs.map(service => <li><ServiceItem service={service} /></li>)}
+    </ul>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="barrios-usera" title="Cobertura en los siete barrios de Usera" tone="light" wide>
+    <p class="intro coverage-intro">Atendemos puertas de viviendas, portales y accesos de negocios en todo el distrito.</p>
+    <div class="coverage-layout">
+      <NeighborhoodCoverage id="usera-coverage" neighborhoods={useraNeighborhoods} />
+      <CoverageGroup group={useraNearby} sectionId="barrios-usera" />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="instalaciones-usera" title="Cambiar la cerradura o preparar una nueva instalación" wide>
+    <p class="intro">No hace falta que haya una avería para consultarnos. Si quieres cambiar las llaves, mejorar el cierre o elegir otra forma de abrir, te orientamos según la puerta que tienes y el uso que le das.</p>
+    <LocalServiceLinks items={useraInstallations} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="comunidades-usera" title="Cerrajería para comunidades y negocios" tone="light" wide>
+    <PropertyServiceList groups={useraProperties} />
+  </ServiceContentSection>
+
+  <FaqSection
+    items={useraFaqs}
+    id="dudas-usera"
+    title="Sobre la revisión y la elección de cerraduras"
+    introduction="Puedes consultarnos tanto por un fallo que empieza a aparecer como por una instalación que estás valorando."
+  />
+  <FinalCta
+    title="¿Necesitas ayuda con una cerradura en Usera?"
+    description="Llámanos para solicitar atención o escríbenos por WhatsApp si quieres consultar un cambio o una instalación. Presupuesto previo y sin compromiso."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 56rem; }
+  .repair-options { display: grid; gap: 1rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .repair-options li { min-width: 0; }
+  .repair-options :global(.service-item > a) { color: inherit; text-decoration: none; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .coverage-layout { display: grid; gap: 1.75rem; }
+  @media(min-width: 640px) {
+    .repair-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media(min-width: 960px) {
+    .coverage-layout { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .coverage-layout :global(.neighborhood-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import TerritoryGroups from '../../components/TerritoryGroups.astro';
+import ServiceSpotlight from '../../components/ServiceSpotlight.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Barrios y polígonos diferenciados según cartografía pública de Pinto.
+// https://www.crtm.es/media/zsuajd12/serie_6_pinto_plano.pdf
+const groups = [
+ {title:'Casco y barrios',places:['Casco antiguo','La Tenería I','La Tenería II','Parque Europa','La Cristina']},
+ {title:'Áreas de actividad empresarial',places:['Polígono industrial Las Arenas','Polígono industrial La Estación']},
+];
+const seo = {name:'Pinto',slug:'pinto',title:'Cerrajero Pinto',description:'Cerrajero en Pinto, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',areas:groups.flatMap(group=>group.places)};
+const change = {title:'Cambio de cerraduras y bombillos',icon:'lock' as const,description:'Al mudarte o después de perder las llaves, puedes cambiar el bombillo para que las anteriores dejen de abrir. También sustituimos cerraduras dañadas y te orientamos si quieres mejorar el cierre de la puerta.',href:'/servicios/cambio_de_cerradura',situations:['Cambio de bombillo para que las llaves anteriores dejen de abrir','Cerradura dañada o desgastada','Mejora del cierre existente']};
+const services = [
+ {title:'Apertura de puertas',icon:'door' as const,description:'Si has olvidado las llaves dentro, se han perdido o la cerradura se ha bloqueado, revisamos la puerta para valorar cómo abrirla.',href:'/servicios/apertura_de_puerta'},
+ {title:'Reparación de cerraduras',icon:'tools' as const,description:'Atendemos mecanismos que se atascan, llaves que giran con dificultad y puertas que no cierran bien, tanto en entradas como en accesos interiores.',href:'/servicios/reparacion_de_cerraduras'},
+];
+const faqs = [
+ {question:'¿Podéis revisar una cerradura interior de un local?',answerHtml:'<p>Sí. El servicio de reparación incluye cerraduras de puertas interiores, además de la entrada. Cuéntanos qué ocurre: si la llave se atasca, gira pero no abre o la puerta no queda bien cerrada.</p>'},
+ {question:'¿Puedo conservar la puerta blindada y cambiar solo el bombillo?',answerHtml:'<p>Depende del tipo de cerradura y del bombillo que lleva la puerta. Si el conjunto funciona correctamente y admite la sustitución, no tiene por qué cambiarse toda la cerradura para utilizar unas llaves nuevas.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalMasthead place="Pinto" title="Cerrajero en Pinto" introduction="Abrimos puertas bloqueadas y reparamos o cambiamos cerraduras en viviendas, comunidades y empresas de Pinto. Atendemos averías y cambios programados, con presupuesto previo.">
+  <div slot="aside"><p>Atención en los barrios del municipio y en los accesos de negocios y oficinas de sus polígonos.</p><a class="hero-link" href="#cobertura-pinto">Ver cobertura en Pinto <Icon name="arrow" /></a></div>
+ </MunicipalMasthead>
+ <section class="m-section m-light" id="cobertura-pinto" aria-labelledby="cobertura-title"><div class="page-width">
+  <div class="m-split"><header><p class="m-label">COBERTURA EN EL MUNICIPIO</p><h2 id="cobertura-title">Del casco de Pinto a La Tenería y las zonas empresariales</h2></header><p>Trabajamos en el casco antiguo, La Tenería I, La Tenería II, Parque Europa y La Cristina, así como en los accesos de locales y oficinas de Las Arenas y La Estación.</p></div>
+  <TerritoryGroups {groups} />
+  <nav class="m-nearby" aria-label="Municipios próximos a Pinto"><span>Localidades próximas</span><a href="/municipios/getafe">Getafe <Icon name="arrow" /></a><a href="/municipios/parla">Parla <Icon name="arrow" /></a><a href="/municipios/valdemoro">Valdemoro <Icon name="arrow" /></a></nav>
+ </div></section>
+ <section class="m-section" id="servicios-pinto" aria-labelledby="servicios-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">PARA CASA Y PARA EL TRABAJO</p><h2 id="servicios-title">Cambiar el cierre o volver a abrir la puerta</h2><p>Una cerradura puede necesitar atención por una avería, por pérdida de llaves o porque quieres mejorar la instalación. Te explicamos el trabajo que proponemos y cuánto cuesta antes de empezar.</p></header>
+  <ServiceSpotlight primary={change} secondary={services} primaryLinkLabel="Consultar cambio de cerradura" />
+  <a class="m-link" href="/presupuesto/contacto">Enviar una consulta de presupuesto <Icon name="arrow" /></a>
+ </div></section>
+ <section class="m-section m-light" id="comunidades-pinto" aria-labelledby="comunidades-title"><div class="page-width m-split">
+  <div class="m-panel"><p class="m-label">COMUNIDADES Y ADMINISTRADORES</p><h2 id="comunidades-title">Coordinamos el trabajo en el portal</h2><p>Si gestionas una comunidad, indícanos qué puerta falla y facilítanos una persona de contacto en la finca.</p><p>Nos encargamos de organizar con ella la intervención para que no tengas que gestionar cada llamada. Explicamos el trabajo y el presupuesto antes de realizarlo.</p><a class="m-link" href="/servicios/cerrajero_administradores_de_fincas">Servicio para administradores de fincas <Icon name="arrow" /></a></div>
+  <aside class="access-options"><article class="m-rule"><Icon name="key" /><h3>Llaves comunes e individuales</h3><p>Podemos estudiar un <a href="/servicios/amaestramiento_de_bombillos">amaestramiento</a> para que cada llave abra los accesos que le correspondan. Se revisan los bombillos instalados y las puertas que se quieren incluir.</p></article><article class="m-rule"><Icon name="smart-lock" /><h3>Consultar una instalación inteligente</h3><p>Revisamos la puerta y las funciones que necesitas para valorar la instalación. Consulta las opciones de <a href="/servicios/cerraduras_inteligentes">cerraduras inteligentes</a> para viviendas y negocios.</p></article></aside>
+ </div></section>
+ <FaqSection items={faqs} id="dudas-pinto" title="Dudas sobre el tipo de puerta y el trabajo necesario" introduction="No todas las consultas afectan a la entrada de casa ni requieren sustituir el cierre completo." />
+ <FinalCta title="¿Necesitas un trabajo de cerrajería en Pinto?" description="Contacta por teléfono o WhatsApp para consultar el servicio y pedir presupuesto sin compromiso." />
+</MunicipalLayout>
+<style>
+ .hero-link{display:inline-flex;align-items:center;gap:.7rem;min-height:44px;color:#c9dfff;font-size:.87rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}.hero-link :global(.icon){--icon-size:17px}.access-options{display:grid;gap:1.6rem;align-content:start}.access-options > article > :global(.icon){--icon-size:26px;color:#1958c3}.access-options h3{margin-top:.65rem}
+</style>

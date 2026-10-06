@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  neighborhoods: readonly string[];
+  aliases?: readonly { name: string; neighborhood: string }[];
+  aliasesTitle?: string;
+  aliasesNote?: string;
+  source?: string;
+}
+
+const {
+  id, neighborhoods, aliases = [], source,
+  aliasesTitle = 'Nombres de zona que también puedes indicarnos',
+  aliasesNote = 'Añade calle y número para concretar el acceso, aunque conozcas la zona por otro nombre.',
+} = Astro.props;
+---
+
+<!-- Listas con separadores de CoverageGroup y BenefitItem; navegación documental de BlogTOC. -->
+<div id={id} class:list={['neighborhood-coverage', { 'has-aliases': aliases.length > 0 }]}>
+  <div class="neighborhoods">
+    <ul class="neighborhood-list" aria-label="Barrios del distrito">
+      {neighborhoods.map(neighborhood => (
+        <li>
+          <Icon name="building" />
+          <h3>{neighborhood}</h3>
+        </li>
+      ))}
+    </ul>
+    {source && <p class="geography-source">
+      Barrios administrativos según el <a href={source}>Ayuntamiento de Madrid</a>.
+    </p>}
+  </div>
+
+  {aliases.length > 0 && (
+    <aside class="area-names" aria-labelledby={`${id}-area-names`}>
+      <h3 id={`${id}-area-names`}>{aliasesTitle}</h3>
+      <dl>
+        {aliases.map(alias => (
+          <div class="area-name">
+            <dt>{alias.name}</dt>
+            <dd>
+              <span>{alias.neighborhood}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {aliasesNote && <p class="address-note">{aliasesNote}</p>}
+    </aside>
+  )}
+</div>
+
+<style>
+  .neighborhood-coverage { display: grid; gap: 1.5rem; min-width: 0; }
+  .neighborhoods, .area-names { min-width: 0; }
+  .neighborhood-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; margin: 0; padding: 0; border-top: 2px solid #2368df; list-style: none; }
+  .neighborhood-list li { display: flex; align-items: center; gap: .55rem; min-width: 0; padding-block: 1rem; border-bottom: 1px solid #dce4ef; }
+  .neighborhood-list :global(.icon) { --icon-size: 21px; color: #2368df; }
+  .neighborhood-list h3 { margin: 0; color: #10243e; font-size: .94rem; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+  .neighborhood-coverage .geography-source { margin: .8rem 0 0; color: #64758a; font-size: .76rem; line-height: 1.55; }
+  .neighborhood-coverage a { color: #1958c3; text-decoration: underline; text-underline-offset: 3px; }
+  .neighborhood-coverage a:hover { color: #10243e; }
+  .neighborhood-coverage a:focus-visible { outline: 2px solid #2368df; outline-offset: 4px; border-radius: 2px; }
+  .area-names { padding-top: 1.2rem; border-top: 1px solid #dce4ef; }
+  .area-names h3 { margin: 0; color: #10243e; font-size: 1.05rem; font-weight: 700; line-height: 1.4; text-wrap: balance; }
+  .area-names dl { margin: .6rem 0 0; }
+  .area-name { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: baseline; gap: .6rem; padding-block: .6rem; border-bottom: 1px solid #dce4ef; }
+  .area-name dt { color: #244669; font-size: .9rem; font-weight: 600; line-height: 1.5; }
+  .area-name dd { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .65rem; margin: 0; color: #52647b; font-size: .85rem; line-height: 1.6; }
+  .neighborhood-coverage .address-note { margin: .9rem 0 0; color: #52647b; font-size: .85rem; line-height: 1.6; text-wrap: pretty; }
+  @media (min-width: 640px) {
+    .neighborhood-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .neighborhood-list h3 { font-size: 1rem; }
+    .area-name { grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); }
+  }
+  @media (min-width: 960px) {
+    .neighborhood-coverage.has-aliases { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+    .has-aliases .neighborhood-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .neighborhood-list { column-gap: 1.5rem; }
+    .neighborhood-list li { padding-block: 1.25rem; }
+    .neighborhood-list :global(.icon) { --icon-size: 24px; }
+    .area-names { padding: 0 0 0 2.5rem; border-top: 0; border-left: 1px solid #dce4ef; }
+  }
+</style>

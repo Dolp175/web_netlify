@@ -1,0 +1,41 @@
+---
+interface ComparisonColumn {
+  title: string;
+  items: string[];
+}
+
+interface Props {
+  title?: string;
+  columns: [ComparisonColumn, ComparisonColumn, ...ComparisonColumn[]];
+}
+
+const { title, columns } = Astro.props;
+if (columns.length < 2) throw new Error('EditorialComparison necesita al menos dos columnas.');
+---
+
+<div class="editorial-block editorial-comparison" data-editorial>
+  {title && <p class="comparison-title"><strong>{title}</strong></p>}
+  <div class="comparison-grid">
+    {columns.map((column) => (
+      <div class="comparison-column" role="group" aria-label={column.title}>
+        <p class="column-title"><strong>{column.title}</strong></p>
+        <ul>
+          {column.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .editorial-comparison { margin-block: 2rem; }
+  .comparison-title { margin: 0 0 1rem; color: #10243e; font-size: 1.1rem; line-height: 1.5; }
+  .comparison-grid { display: grid; gap: .85rem; }
+  .comparison-column { min-width: 0; padding: 1.2rem; border: 1px solid #dce4ef; border-top: 3px solid #2368df; border-radius: 4px; background: #f6f8fb; }
+  .column-title { margin: 0 0 .75rem; color: #10243e; font-size: 1rem; line-height: 1.5; }
+  ul { margin: 0; padding: 0 0 0 1.1rem; list-style: disc; color: #43556d; }
+  li { padding-left: .1rem; font-size: .94rem; line-height: 1.7; overflow-wrap: anywhere; }
+  li + li { margin-top: .65rem; }
+  li::marker { color: #2368df; }
+  @media (min-width: 640px) { .comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+</style>

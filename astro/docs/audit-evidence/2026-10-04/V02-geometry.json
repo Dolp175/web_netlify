@@ -1,0 +1,33 @@
+{
+  "focus": "Comprobar el regreso al índice",
+  "focusRect": {
+    "bottom": 658.71875,
+    "height": 38.46875,
+    "left": 209,
+    "right": 428,
+    "top": 620.25,
+    "width": 219,
+    "x": 209,
+    "y": 620.25
+  },
+  "toc": {
+    "bottom": 678.109375,
+    "height": 654.109375,
+    "left": 193,
+    "right": 428,
+    "top": 24,
+    "width": 235,
+    "x": 193,
+    "y": 24
+  },
+  "tocStyle": {
+    "maxHeight": "none",
+    "overflow": "visible",
+    "position": "sticky"
+  },
+  "url": "http://127.0.0.1:4345/blog/auditoria-visual-editorial#articulo-lectura-larga-y-continuidad-visual",
+  "viewport": [
+    1440,
+    568
+  ]
+}

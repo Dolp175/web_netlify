@@ -1,0 +1,377 @@
+[
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 226.203125,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 181.8125,
+      "width": 224,
+      "x": 33,
+      "y": 181.8125
+    },
+    "text": "Alcobendas",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 272.1875,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 227.796875,
+      "width": 224,
+      "x": 33,
+      "y": 227.796875
+    },
+    "text": "Alcorcón",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 318.171875,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 273.78125,
+      "width": 224,
+      "x": 33,
+      "y": 273.78125
+    },
+    "text": "Arganda del Rey",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 364.15625,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 319.765625,
+      "width": 224,
+      "x": 33,
+      "y": 319.765625
+    },
+    "text": "Arroyomolinos",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 410.140625,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 365.75,
+      "width": 224,
+      "x": 33,
+      "y": 365.75
+    },
+    "text": "Boadilla del Monte",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 456.125,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 411.734375,
+      "width": 224,
+      "x": 33,
+      "y": 411.734375
+    },
+    "text": "Coslada",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 478.109375,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 433.71875,
+      "width": 224,
+      "x": 33,
+      "y": 433.71875
+    },
+    "text": "Fuenlabrada",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 332.09375,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 287.703125,
+      "width": 224,
+      "x": 33,
+      "y": 287.703125
+    },
+    "text": "Getafe",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 378.078125,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 333.6875,
+      "width": 224,
+      "x": 33,
+      "y": 333.6875
+    },
+    "text": "Las Rozas",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 424.0625,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 379.671875,
+      "width": 224,
+      "x": 33,
+      "y": 379.671875
+    },
+    "text": "Leganés",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 470.046875,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 425.65625,
+      "width": 224,
+      "x": 33,
+      "y": 425.65625
+    },
+    "text": "Loeches",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 478.03125,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 433.640625,
+      "width": 224,
+      "x": 33,
+      "y": 433.640625
+    },
+    "text": "Majadahonda",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 332.015625,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 287.625,
+      "width": 224,
+      "x": 33,
+      "y": 287.625
+    },
+    "text": "Mejorada del Campo",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 378,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 333.609375,
+      "width": 224,
+      "x": 33,
+      "y": 333.609375
+    },
+    "text": "Móstoles",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 423.984375,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 379.59375,
+      "width": 224,
+      "x": 33,
+      "y": 379.59375
+    },
+    "text": "Paracuellos del Jarama",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 469.96875,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 425.578125,
+      "width": 224,
+      "x": 33,
+      "y": 425.578125
+    },
+    "text": "Parla",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 477.953125,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 433.5625,
+      "width": 224,
+      "x": 33,
+      "y": 433.5625
+    },
+    "text": "Pinto",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 331.9375,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 287.546875,
+      "width": 224,
+      "x": 33,
+      "y": 287.546875
+    },
+    "text": "Pozuelo de Alarcón",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 377.921875,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 333.53125,
+      "width": 224,
+      "x": 33,
+      "y": 333.53125
+    },
+    "text": "Rivas",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 423.90625,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 379.515625,
+      "width": 224,
+      "x": 33,
+      "y": 379.515625
+    },
+    "text": "San Fernando de Henares",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 469.890625,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 425.5,
+      "width": 224,
+      "x": 33,
+      "y": 425.5
+    },
+    "text": "San Sebastián de los Reyes",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 477.875,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 433.484375,
+      "width": 224,
+      "x": 33,
+      "y": 433.484375
+    },
+    "text": "Torrejón de Ardoz",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 369.859375,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 325.46875,
+      "width": 224,
+      "x": 33,
+      "y": 325.46875
+    },
+    "text": "Tres Cantos",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 415.84375,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 371.453125,
+      "width": 224,
+      "x": 33,
+      "y": 371.453125
+    },
+    "text": "Valdemoro",
+    "visible": true
+  },
+  {
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "rect": {
+      "bottom": 461.828125,
+      "height": 44.390625,
+      "left": 33,
+      "right": 257,
+      "top": 417.4375,
+      "width": 224,
+      "x": 33,
+      "y": 417.4375
+    },
+    "text": "Villaviciosa de Odón",
+    "visible": true
+  }
+]

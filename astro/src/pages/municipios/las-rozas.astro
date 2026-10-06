@@ -1,0 +1,48 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import TerritoryGroups from '../../components/TerritoryGroups.astro';
+import KeyHierarchy from '../../components/KeyHierarchy.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Selección de zonas, agrupada según los distritos municipales vigentes:
+// https://www.lasrozas.es/distritos-y-movilidad/distrito-centro
+// https://www.lasrozas.es/distritos-y-movilidad/distrito-norte
+// https://www.lasrozas.es/distritos-y-movilidad/distrito-sur
+const groups = [{title:'Distrito Centro',places:['Casco urbano','La Marazuela']},{title:'Distrito Norte',places:['Las Matas']},{title:'Distrito Sur',places:['El Cantizal','Molino de la Hoz','Monte Rozas','Parque Empresarial']}];
+const seo = {name:'Las Rozas de Madrid',slug:'las-rozas',title:'Cerrajero Las Rozas',description:'Cerrajero en Las Rozas, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',areas:groups.flatMap(group=>group.places)};
+const services = [
+ {icon:'door',title:'Recuperar el acceso',description:'Si has perdido las llaves, se han quedado dentro o una se ha roto, puedes solicitar una apertura. Revisamos cómo ha quedado la puerta y el estado de la cerradura para valorar el trabajo.',links:[{label:'Apertura de puertas',href:'/servicios/apertura_de_puerta'}]},
+ {icon:'lock',title:'Reparar un cierre que falla',description:'Revisamos cerraduras que se atascan, tienen holgura o no cierran bien, tanto en la entrada como en puertas interiores. Buscamos el origen del fallo y te explicamos qué puede repararse.',links:[{label:'Reparación de cerraduras',href:'/servicios/reparacion_de_cerraduras'}]},
+ {icon:'lock',title:'Que las llaves anteriores dejen de abrir',description:'Al mudarte o perder una llave, podemos estudiar un cambio de bombillo. Si necesitas mejorar el cierre o hay otros elementos dañados, valoramos la sustitución de la cerradura.',links:[{label:'Cambio de cerraduras',href:'/servicios/cambio_de_cerradura'}]},
+] as const;
+const faqs = [
+ {question:'¿Una llave rota obliga a cambiar toda la cerradura?',answerHtml:'<p>No necesariamente. Revisamos si la rotura ha afectado al bombillo o al mecanismo y si la puerta puede volver a funcionar con una reparación. Si conviene sustituir algún elemento, te lo explicamos antes de intervenir.</p>'},
+ {question:'¿Puedo seguir usando una llave si instalo una cerradura inteligente?',answerHtml:'<p>Depende del modelo y de cómo se instale en la puerta. Si quieres conservar una forma de apertura con llave, lo tenemos en cuenta al estudiar las opciones. Puedes consultar el servicio de <a href="/servicios/cerraduras_inteligentes">cerraduras inteligentes</a> antes de comprar un dispositivo.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalMasthead light place="Las Rozas" title="Cerrajero en Las Rozas" introduction="Apertura de puertas, reparación y cambio de cerraduras en Las Rozas de Madrid, incluidas Las Matas. Atendemos viviendas, comunidades y negocios, tanto para una avería como para una instalación que quieras programar." />
+ <nav class="m-index" aria-label="Contenido de esta página"><div class="page-width"><a href="#servicios-rozas">Qué necesitas resolver</a><a href="#zonas-rozas">Zonas de Las Rozas</a><a href="#llaves-rozas">Organización de llaves</a></div></nav>
+ <section class="m-section" id="servicios-rozas" aria-labelledby="servicios-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">PUERTAS DE VIVIENDAS Y NEGOCIOS</p><h2 id="servicios-title">Abrir la puerta, reparar la cerradura o cambiar las llaves</h2><p>Puedes consultarnos sin tener que decidir de antemano cuál de estos trabajos necesitas.</p></header>
+  <PropertyServiceList groups={services} />
+ </div></section>
+ <section class="m-section m-light" id="zonas-rozas" aria-labelledby="zonas-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">COBERTURA MUNICIPAL</p><h2 id="zonas-title">Del casco urbano a Las Matas</h2><p>Trabajamos en los distritos Centro, Norte y Sur, desde el casco urbano y La Marazuela hasta El Cantizal, Molino de la Hoz y Las Matas.</p></header>
+  <TerritoryGroups {groups} />
+  <nav class="m-nearby" aria-label="Municipios próximos a Las Rozas"><span>También atendemos en el municipio vecino</span><a href="/municipios/majadahonda">Majadahonda <Icon name="arrow" /></a></nav>
+ </div></section>
+ <section class="m-section key-section" id="llaves-rozas" aria-labelledby="llaves-title"><div class="page-width m-pair">
+  <div><p class="m-label">VARIAS PUERTAS, DISTINTAS LLAVES</p><h2 id="llaves-title">Organizar quién puede abrir cada acceso</h2><p>En una comunidad o una oficina, distintas personas pueden necesitar acceso a diferentes puertas. El amaestramiento permite preparar llaves individuales, de grupo o generales según la configuración acordada.</p><p>El esquema muestra un ejemplo de cuatro puertas. Antes de proponerlo para tu caso, revisamos los bombillos y qué accesos necesita abrir cada persona.</p><a class="m-link" href="/servicios/amaestramiento_de_bombillos">Consultar amaestramiento de bombillos <Icon name="arrow" /></a></div>
+  <KeyHierarchy id="llaves-rozas-ejemplo" />
+ </div><div class="page-width"><aside class="m-note"><h3>Si el trabajo se gestiona desde la administración de fincas</h3><p>El administrador puede trasladarnos la reparación o el cambio que necesita la comunidad y facilitar los datos de una persona de contacto en la finca. Nos coordinamos con ella para organizar la intervención. <a href="/servicios/cerrajero_administradores_de_fincas">Cerrajería para administradores y comunidades</a>.</p></aside></div></section>
+ <FaqSection items={faqs} id="dudas-rozas" title="Llaves rotas y alternativas para abrir" introduction="Estas dudas ayudan a decidir qué consultar cuando falla una llave o estás pensando en cambiar la forma de acceso." />
+ <FinalCta title="Cuéntanos qué necesita tu puerta en Las Rozas" description="Presupuesto previo y sin compromiso. Puedes llamar al responsable del servicio o dejar una consulta por WhatsApp." />
+</MunicipalLayout>
+<style>
+ .key-section :global(.general-key h3){color:white}
+ .key-section :global(.general-key p){color:#d0deef;margin-top:.3rem;font-size:.82rem}
+</style>

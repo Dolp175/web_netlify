@@ -1,0 +1,48 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalityHero from '../../components/MunicipalityHero.astro';
+import ServiceCases from '../../components/ServiceCases.astro';
+import PlaceList from '../../components/PlaceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Denominaciones municipales de zonas; no se presentan como barrios administrativos.
+// https://desarrollo-economico.majadahonda.org/web/ayuntamiento-de-majadahonda/pol%C3%ADgono-industrial-el-carralero
+// https://transparencia.majadahonda.org/planes-especiales
+// https://cultura.majadahonda.org/es/web/transparencia/propuestas-2020
+// https://transparencia.majadahonda.org/documents/36614/88855/Pronunciamiento-ley-03-2024.PDF/2e5ccb0c-3306-c713-5640-e73e310414b7
+const areas = ['Casco urbano','Las Huertas','Roza Martín','Zona residencial de Monte del Pilar','El Carralero'];
+const seo = {name:'Majadahonda',slug:'majadahonda',title:'Cerrajero Majadahonda',description:'Cerrajero en Majadahonda, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',areas};
+const changeCases = [
+ {icon:'key' as const,title:'Mudanza o pérdida de llaves',description:'Si el resto de la cerradura funciona bien, cambiar el bombillo puede bastar para que las llaves anteriores dejen de abrir.'},
+ {icon:'lock' as const,title:'Una cerradura dañada',description:'Comprobamos si la avería se puede reparar o si conviene sustituir la cerradura. El daño puede afectar solo a una parte del mecanismo.'},
+ {icon:'door' as const,title:'Mejorar el cierre de la puerta',description:'Si quieres mejorar la cerradura, te orientamos sobre las opciones compatibles con tu puerta y te explicamos su coste.'},
+];
+const faqs = [
+ {question:'¿Podéis instalar una cerradura que ya he elegido?',answerHtml:'<p>Podemos comprobar si esa cerradura o dispositivo es compatible con tu puerta antes de confirmar la instalación. Si todavía no lo has comprado, consúltanos primero para evitar elegir uno que no encaje.</p>'},
+ {question:'¿La consulta sirve también para un local de El Carralero?',answerHtml:'<p>Sí. Atendemos puertas de locales y oficinas en El Carralero, además de las viviendas y comunidades del municipio. Puedes consultar una avería en la entrada, una cerradura interior o un cambio de llaves.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalityHero place="Majadahonda" title="Cerrajero en Majadahonda" introduction="Servicio de apertura de puertas, reparación y cambio de cerraduras en Majadahonda para resolver una avería o preparar un cambio en tu vivienda, comunidad o negocio." links={[{label:'Cambios y reparaciones',href:'#cerraduras-majadahonda'},{label:'Cobertura municipal',href:'#cobertura-majadahonda'},{label:'Comunidades y accesos',href:'#accesos-majadahonda'}]} />
+ <section class="m-section" id="cerraduras-majadahonda" aria-labelledby="cerraduras-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">CAMBIO DE CERRADURAS Y BOMBILLOS</p><h2 id="cerraduras-title">Una mudanza, una avería o una mejora de la puerta</h2><p>No siempre hace falta cambiar toda la cerradura. Revisamos lo que tienes instalado y te explicamos qué trabajo conviene según el motivo de la consulta.</p></header>
+  <ServiceCases cases={changeCases} />
+  <a class="m-link" href="/servicios/cambio_de_cerradura">Consultar el cambio de cerraduras <Icon name="arrow" /></a>
+  <div class="urgent-pair"><article><Icon name="door" /><h3>Si no puedes abrir la puerta</h3><p>Atendemos aperturas por llaves olvidadas dentro, perdidas o rotas. Revisamos cómo ha quedado la puerta y el estado de la cerradura para valorar la intervención.</p><a class="m-link" href="/servicios/apertura_de_puerta">Apertura de puertas <Icon name="arrow" /></a></article><article><Icon name="tools" /><h3>Si la llave se atasca o el cierre falla</h3><p>No hace falta esperar a quedarte fuera. Puedes solicitar una revisión cuando cuesta girar la llave, la cerradura se bloquea o la puerta no cierra correctamente.</p><a class="m-link" href="/servicios/reparacion_de_cerraduras">Reparación de cerraduras <Icon name="arrow" /></a></article></div>
+ </div></section>
+ <section class="m-section m-light" id="cobertura-majadahonda" aria-labelledby="cobertura-title"><div class="page-width m-split">
+  <header><p class="m-label">DÓNDE TRABAJAMOS</p><h2 id="cobertura-title">Cerrajería en el casco y las zonas de Majadahonda</h2><p>Atendemos en el casco urbano, Las Huertas, Roza Martín y la zona residencial de Monte del Pilar. También trabajamos en los accesos de negocios y locales de El Carralero.</p><nav class="m-nearby" aria-label="Municipios próximos a Majadahonda"><span>También en</span><a href="/municipios/las-rozas">Las Rozas <Icon name="arrow" /></a><a href="/municipios/pozuelo-de-alarcon">Pozuelo de Alarcón <Icon name="arrow" /></a><a href="/municipios/boadilla-del-monte">Boadilla del Monte <Icon name="arrow" /></a></nav></header>
+  <PlaceList places={areas} columns={2} />
+ </div></section>
+ <section class="m-section" id="accesos-majadahonda" aria-labelledby="accesos-title"><div class="page-width m-split">
+  <div><p class="m-label">PORTALES, VIVIENDAS Y OFICINAS</p><h2 id="accesos-title">Organizar las llaves y los accesos compartidos</h2><p>Cuando varias personas necesitan abrir diferentes accesos, un <a href="/servicios/amaestramiento_de_bombillos">amaestramiento de bombillos</a> puede reducir el número de llaves. Acordamos qué puertas abrirá cada llave y comprobamos la compatibilidad de los bombillos con esa configuración.</p><p>También puedes consultar la <a href="/servicios/cerraduras_inteligentes">instalación de cerraduras inteligentes</a>. Antes de elegir una, revisamos la puerta y las funciones que necesitas.</p><a class="m-link" href="/presupuesto/contacto">Consultar un trabajo programado <Icon name="arrow" /></a></div>
+  <aside class="m-panel m-tint"><Icon name="building" /><h3>Un contacto para la intervención en la finca</h3><p>El administrador nos comunica la incidencia y nos facilita una persona de contacto. Coordinamos con ella el trabajo en la comunidad, para que el administrador no tenga que actuar como enlace en cada paso.</p><a class="m-link" href="/servicios/cerrajero_administradores_de_fincas">Cerrajería para administradores y comunidades <Icon name="arrow" /></a></aside>
+ </div></section>
+ <FaqSection items={faqs} id="dudas-majadahonda" title="Sobre la instalación y el servicio en locales" introduction="Puedes consultarnos aunque todavía no hayas elegido una cerradura o un bombillo." />
+ <FinalCta title="Consulta tu servicio de cerrajería en Majadahonda" description="Llama o escribe por WhatsApp. Te explicamos el trabajo y su presupuesto, sin compromiso." />
+</MunicipalLayout>
+<style>
+ .urgent-pair{display:grid;gap:1.4rem;margin-top:1.8rem;padding:1.4rem;background:#edf3fc;border-radius:8px}.urgent-pair h3{margin-top:.65rem}.urgent-pair :global(.icon),.m-panel > :global(.icon){--icon-size:27px;color:#1958c3}.urgent-pair .m-link :global(.icon){--icon-size:18px}.m-panel h3{margin-top:.8rem}
+ @media(min-width:760px){.urgent-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;padding:1.7rem}.urgent-pair article+article{border-left:1px solid #cbd9eb;padding-left:2rem}}
+</style>

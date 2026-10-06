@@ -1,0 +1,120 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { legalIdentity } from '../../data/legal';
+const sections = [
+  { id: 'responsable', label: 'Responsable' },
+  { id: 'datos', label: 'Datos y canales de contacto' },
+  { id: 'finalidades', label: 'Finalidades y bases jurídicas' },
+  { id: 'medicion', label: 'Analítica y publicidad' },
+  { id: 'proveedores', label: 'Proveedores y transferencias' },
+  { id: 'conservacion', label: 'Conservación' },
+  { id: 'derechos', label: 'Tus derechos' },
+  { id: 'actualizaciones', label: 'Actualizaciones' },
+];
+---
+<LegalLayout title="Política de privacidad Tu Cerrajero Local" description="Política de privacidad de Tu Cerrajero Local en Madrid."
+  heading="Política de privacidad" path="/legal/politica_privacidad"
+  lastUpdated={{ date: '2026-10-06', label: '6 de octubre de 2026' }}
+  intro="Cómo utilizamos los datos cuando contactas con nosotros, solicitas un servicio o autorizas la medición de la web." {sections}>
+  <section id="responsable">
+    <h2>Responsable del tratamiento</h2>
+    <LegalIdentity />
+    <p>Puedes utilizar el email indicado para cualquier consulta sobre tus datos o para ejercer tus derechos.</p>
+  </section>
+  <section id="datos">
+    <h2>Qué datos recibimos y por qué canales</h2>
+    <p>Al utilizar el <a href="/presupuesto/contacto#contact-form">formulario</a> recibimos tu nombre, el mensaje y el teléfono o email que facilites. Necesitamos el nombre, la consulta y al menos una forma de responderte. Sin esa información no podemos tramitarla mediante el formulario. No admite archivos adjuntos.</p>
+    <p>Por teléfono, email o WhatsApp podemos recibir, además, la dirección del servicio, fotografías de la puerta o cerradura y la información que nos comuniques para atenderte. Facilita solo lo necesario y evita incluir documentos de identidad, datos sensibles o imágenes de personas que no hagan falta.</p>
+    <p>Si una administración de fincas nos facilita un contacto para coordinar un trabajo, recibimos su nombre, teléfono o email y los datos de la incidencia. Al contactar con esa persona le indicamos de dónde procede la solicitud y para qué necesitamos sus datos.</p>
+    <p>Los servicios de alojamiento y comunicación pueden recibir datos técnicos de conexión, como la IP, fecha, navegador y solicitudes necesarias para entregar la página o el mensaje. La medición opcional se trata por separado y depende de tu elección de cookies.</p>
+  </section>
+  <section id="finalidades">
+    <h2>Para qué utilizamos los datos y con qué base jurídica</h2>
+    <dl>
+      <dt>Servir la web y mantener su funcionamiento</dt>
+      <dd>Los datos técnicos necesarios para entregar las páginas y gestionar incidencias de seguridad se tratan por el interés legítimo de mantener un sitio disponible y seguro (artículo 6.1.f). No utilizamos esta base para activar analítica o publicidad sin permiso.</dd>
+      <dt>Responder a una solicitud de presupuesto o servicio</dt>
+      <dd>Utilizamos los datos para entender el trabajo, responder y preparar una propuesta. La base es la aplicación de medidas precontractuales que solicitas, conforme al artículo 6.1.b del RGPD. No necesitas dar un consentimiento adicional para que podamos atender esa petición.</dd>
+      <dt>Atender otras consultas y coordinar contactos de una comunidad o empresa</dt>
+      <dd>Nos basamos en el interés legítimo de responder a quien nos escribe y organizar la intervención solicitada, limitado a los datos necesarios para esa comunicación (artículo 6.1.f). Esto no autoriza a utilizar el contacto para enviar publicidad. Puedes oponerte por motivos relacionados con tu situación.</dd>
+      <dt>Prestar el servicio y atender incidencias posteriores</dt>
+      <dd>Tratamos los datos de contacto, ubicación y trabajo contratado para realizarlo y gestionar la relación con el cliente (artículo 6.1.b). Las obligaciones legales de garantía y atención al cliente se basan, cuando correspondan, en el artículo 6.1.c.</dd>
+      <dt>Facturación y obligaciones legales</dt>
+      <dd>Los datos identificativos y fiscales necesarios se utilizan para emitir y conservar facturas y cumplir las obligaciones tributarias y contables aplicables (artículo 6.1.c).</dd>
+      <dt>Gestionar reclamaciones y responsabilidades</dt>
+      <dd>Conservamos la información necesaria para atender reclamaciones y defender nuestros derechos, por interés legítimo (artículo 6.1.f), y la que deba mantenerse por obligación legal (artículo 6.1.c). No supone seguir utilizándola para otras finalidades.</dd>
+      <dt>Medir el uso de la web y la publicidad</dt>
+      <dd>Solo con tu consentimiento para la categoría correspondiente (artículo 6.1.a y artículo 22.2 de la LSSI-CE), como se explica a continuación. Puedes retirarlo sin que afecte a la atención de tu consulta o servicio.</dd>
+    </dl>
+    <p>Utilizamos los datos de la consulta para responderte o preparar un presupuesto, sin marketing, creación de perfiles ni reutilización comercial para otras finalidades. Tampoco tomamos decisiones exclusivamente automatizadas que produzcan efectos jurídicos o similares sobre ti.</p>
+  </section>
+  <section id="medicion">
+    <h2>Analítica y medición publicitaria</h2>
+    <h3>Google Analytics 4 y Microsoft Clarity: Analítica</h3>
+    <p>Si aceptas Analítica, Google Analytics 4 mide visitas, desplazamientos por la página, clics en enlaces externos y acciones de contacto. Microsoft Clarity permite revisar grabaciones de interacción con la página y mapas de clics y desplazamientos para detectar dificultades de uso. Estas grabaciones no son grabaciones de tu cámara ni de tus llamadas.</p>
+    <p>Registramos clics en teléfono, WhatsApp y email, así como el inicio, envío confirmado o error técnico del formulario. Los eventos propios indican la página, posición del enlace, canal y contexto del servicio; no incluyen el nombre, teléfono, email o mensaje que escribas. No medimos una llamada atendida o un trabajo contratado por el mero hecho de pulsar un enlace.</p>
+    <p>Clarity utiliza el enmascaramiento Equilibrado, que oculta contenido considerado sensible, como números y direcciones de email; no oculta todo el texto. Los campos del formulario tienen además protección explícita, aunque Clarity no se carga en la página de contacto. No utilizamos <code>clarity.identify</code>, User-ID ni Google Signals.</p>
+    <p>La recogida de datos proporcionados por usuarios está desactivada tanto en Analytics como en la etiqueta de Google, incluida la detección automática de email, teléfono, nombre y dirección. Tampoco enviamos esos datos transformados mediante hash. Está activada la ocultación de emails y parámetros sensibles de URL en GA4 como protección adicional, no como garantía de anonimato.</p>
+    <p>Estos proveedores pueden tratar identificadores seudónimos y datos del navegador, dispositivo, conexión y navegación. La configuración de Analytics permite recoger información de ubicación y dispositivo, pero no solicita geolocalización precisa por GPS. La medición se limita a este dominio: no enlazamos la sesión con otros proyectos.</p>
+    <h3>Google Ads: Medición publicitaria</h3>
+    <p>Si aceptas Medición publicitaria, se activa la etiqueta de Google Ads para atribuir visitas a la publicidad y permitir su medición. La personalización de anuncios permanece denegada y no hemos implementado remarketing, conversiones mejoradas ni envío de datos del formulario a Google Ads. La integración actual no envía eventos de conversión específicos de Ads.</p>
+    <p>La URL de llegada puede contener identificadores publicitarios, como <code>gclid</code>. Nuestra aplicación no copia su valor bruto a eventos, etiquetas, cookies o almacenamiento propios. Los proveedores autorizados pueden recoger el contexto nativo de la URL para atribuir la visita, según la configuración y el consentimiento. Un identificador en la URL no es una cookie.</p>
+    <p>Ninguno de estos tres proveedores se carga antes de aceptar su categoría. Rechazar o no decidir mantiene bloqueada su carga; navegar o hacer scroll no concede permiso. En las páginas con formulario no cargamos Google Ads ni Clarity, incluso con consentimiento, para poder detener la medición sin recargar ni perder el texto sin enviar. Puedes cambiar tu elección desde «Configurar cookies», al pie de cualquier página. Consulta el inventario y la retirada en la <a href="/legal/politica_cookies">política de cookies</a>.</p>
+  </section>
+  <section id="proveedores">
+    <h2>Proveedores, destinatarios y transferencias</h2>
+    <p>Los datos no se limitan a nuestro buzón: los proveedores necesarios para transmitir comunicaciones o medir la web pueden tratarlos. No todos tienen el mismo papel jurídico. También podrán comunicarse los datos exigidos por ley a administraciones y órganos competentes.</p>
+    <h3>Formulario y correo: FormSubmit</h3>
+    <p>Al enviar el formulario, su contenido se transmite mediante HTTPS a <strong>FormSubmit (formsubmit.co, servicio de Devro LABS)</strong>, que lo remite a nuestro correo. Su documentación indica que conserva los envíos durante 30 días. Ese plazo no es el de conservación de la consulta en nuestro buzón.</p>
+    <p>No disponemos de un contrato de encargo del tratamiento acreditado con FormSubmit. Su <a href="https://formsubmit.co/privacy.pdf">política de privacidad</a> y la <a href="https://formsubmit.co/documentation">documentación del servicio</a> tampoco concretan suficientemente los países de tratamiento, los subencargados ni las garantías de transferencias internacionales. La acreditación de estas condiciones sigue pendiente; no podemos afirmar que los datos permanezcan en el Espacio Económico Europeo. Puedes utilizar el teléfono o el email si prefieres no enviar la consulta por ese formulario.</p>
+    <h3>Alojamiento web: Raiola Networks</h3>
+    <p>El alojamiento de esta web lo presta <strong>Raiola Networks, S.L.</strong>, establecido en España. El servicio permite almacenar y servir las páginas y tratar los datos técnicos necesarios para su funcionamiento. Raiola describe infraestructura en la Unión Europea en su <a href="https://raiolanetworks.com/centro-confianza/">información de seguridad</a>. Consulta su <a href="https://raiolanetworks.com/politica-de-privacidad/">política de privacidad</a>.</p>
+    <h3>Correo electrónico: Namecheap</h3>
+    <p>Utilizamos <strong>Namecheap, Inc.</strong> para el correo {legalIdentity.email}, que contiene las consultas recibidas y nuestras respuestas. Su <a href="https://www.namecheap.com/legal/universal/data-processing-addendum/">anexo de tratamiento de datos</a> contempla procesamiento en Estados Unidos e incorpora cláusulas contractuales tipo europeas para las transferencias cubiertas. No afirmamos que este buzón esté alojado en la UE. Más información en la <a href="https://www.namecheap.com/legal/general/privacy-policy/">política de Namecheap</a>.</p>
+    <h3>Google Analytics 4 y Google Ads</h3>
+    <p>Google presta estos servicios a través de las entidades que correspondan a la contratación, como Google Ireland Limited y Google LLC. Para Analytics publica <a href="https://business.safety.google/adsprocessorterms/">condiciones de encargado del tratamiento</a>; para el servicio general de Google Ads, <a href="https://business.safety.google/controllerterms/">condiciones entre responsables independientes</a>.</p>
+    <p>Puede haber tratamiento fuera del Espacio Económico Europeo. Google explica el uso del Marco de Privacidad de Datos UE-EE. UU. para transferencias cubiertas a entidades certificadas y de cláusulas contractuales tipo cuando corresponda en su <a href="https://business.safety.google/adsdatatransfers/">información sobre transferencias</a>. Consulta también su <a href="https://policies.google.com/privacy?hl=es">política de privacidad</a>.</p>
+    <h3>Microsoft Clarity</h3>
+    <p>Microsoft identifica a Microsoft Ireland Operations Limited para clientes de la UE y actúa como responsable independiente conforme a sus <a href="https://clarity.microsoft.com/terms">condiciones de Clarity</a>. Su <a href="https://learn.microsoft.com/en-us/clarity/faq">documentación</a> contempla transferencias a Microsoft Corporation en Estados Unidos mediante cláusulas contractuales tipo.</p>
+    <p>Nuestra integración mantiene denegado el almacenamiento publicitario de Clarity. Microsoft también describe finalidades propias en sus términos, como la mejora de productos y usos publicitarios sujetos a las opciones aplicables; no actúa exclusivamente siguiendo nuestras instrucciones. Encontrarás sus prácticas y derechos en la <a href="https://www.microsoft.com/en-us/privacy/privacystatement">declaración de privacidad de Microsoft</a>.</p>
+    <h3>WhatsApp</h3>
+    <p>Si eliges WhatsApp, utilizas un servicio externo prestado en el Espacio Económico Europeo por WhatsApp Ireland Limited. El enlace de la web no incrusta un chat ni carga ese servicio antes de que lo abras.</p>
+    <p>WhatsApp describe operaciones internacionales y mecanismos de transferencia, incluidos el Marco de Privacidad de Datos para entidades participantes y cláusulas contractuales tipo, en su <a href="https://www.whatsapp.com/legal/privacy-policy-eea">política de privacidad europea</a>. Nosotros tratamos el mensaje recibido para atenderte; el uso de WhatsApp se rige también por las condiciones del proveedor. Puedes elegir email, teléfono o formulario como alternativa.</p>
+    <h3>Coordinación de trabajos</h3>
+    <p>Si es necesario coordinar una intervención con un profesional colaborador, se facilita únicamente la información de contacto y del trabajo que necesite para realizarla. Para comunidades, podemos coordinarnos con la persona de contacto indicada por la administración.</p>
+    <p>Una transferencia internacional no queda autorizada simplemente por mencionar un proveedor o aceptar cookies. Los mecanismos deben corresponder al servicio y entidad receptora. Puedes pedir información sobre las garantías aplicables escribiendo a <a href={`mailto:${legalIdentity.email}`}>{legalIdentity.email}</a>.</p>
+  </section>
+  <section id="conservacion">
+    <h2>Durante cuánto tiempo se conservan los datos</h2>
+    <ul>
+      <li><strong>Consultas y presupuestos:</strong> durante el tiempo necesario para responder y dar seguimiento a la solicitud. Si se contrata el trabajo, la información necesaria pasa a formar parte de la relación con el cliente. No se conserva una consulta indefinidamente por el mero hecho de haber contactado.</li>
+      <li><strong>Servicios y documentación:</strong> durante la relación y los plazos exigidos por obligaciones legales y posibles responsabilidades. La conservación tributaria tiene, con carácter general, un plazo de cuatro años sujeto a excepciones e interrupciones; la documentación mercantil se conserva seis años desde el último asiento cuando resulte aplicable. Estos plazos no se aplican indiscriminadamente a todos los datos.</li>
+      <li><strong>Reclamaciones:</strong> la información necesaria se conserva durante los plazos de prescripción aplicables. Cuando proceda su supresión, se mantendrá bloqueada para atender responsabilidades y después se eliminará.</li>
+      <li><strong>FormSubmit:</strong> su documentación anuncia 30 días para los envíos conservados por el servicio. Las copias recibidas por email siguen los criterios de consultas o clientes anteriores.</li>
+      <li><strong>Registros técnicos:</strong> durante el tiempo necesario para operar el servicio y revisar incidencias de seguridad, conforme a las condiciones del alojamiento y correo. Los plazos efectivos de los planes contratados deben verificarse; no se utiliza para ellos un plazo genérico de consultas o facturas.</li>
+      <li><strong>Analytics:</strong> la conservación de los datos de usuarios y eventos está configurada en 14 meses. El periodo de los datos de usuario se reinicia con cada actividad nueva; este reinicio no se aplica al plazo de los eventos. Los informes agregados tienen un tratamiento de conservación distinto. Estos plazos no son la duración de las cookies del navegador.</li>
+      <li><strong>Clarity:</strong> Microsoft documenta 30 días para las grabaciones ordinarias y hasta 9 meses para las favoritas, etiquetadas o muestras seleccionadas. Los mapas de calor y datos de clics se conservan durante 9 meses. La eliminación de una cookie no borra automáticamente la información ya recibida.</li>
+      <li><strong>Medición publicitaria:</strong> el almacenamiento del navegador se detalla en Cookies. La conservación en Google depende del tipo de dato y de los ajustes del servicio; no se deduce del plazo de una cookie.</li>
+    </ul>
+    <p>Las conversaciones guardadas por el negocio se rigen por la finalidad de consulta o servicio, aunque se mantengan en email o WhatsApp. Los plazos técnicos de entrega de esos proveedores no equivalen a borrar nuestra copia de la conversación.</p>
+  </section>
+  <section id="derechos">
+    <h2>Tus derechos y cómo ejercerlos</h2>
+    <p>Puedes escribir a <a href={`mailto:${legalIdentity.email}`}>{legalIdentity.email}</a> o al domicilio legal indicado al principio. Indica qué derecho quieres ejercer y la información necesaria para localizar la solicitud. Solo pediremos información adicional para verificar tu identidad si existen dudas razonables; no es obligatorio enviar de entrada una copia del DNI.</p>
+    <ul>
+      <li><strong>Acceso:</strong> saber si tratamos datos tuyos y obtener información y una copia.</li>
+      <li><strong>Rectificación:</strong> corregir datos inexactos o completar los necesarios.</li>
+      <li><strong>Supresión:</strong> solicitar que se eliminen cuando corresponda, salvo obligaciones de conservación.</li>
+      <li><strong>Limitación:</strong> pedir que se restrinja su uso en los supuestos previstos legalmente.</li>
+      <li><strong>Oposición:</strong> oponerte, por tu situación particular, a tratamientos basados en interés legítimo.</li>
+      <li><strong>Portabilidad:</strong> recibir y transmitir los datos que hayas facilitado cuando el tratamiento automatizado se base en consentimiento o contrato y se cumplan los requisitos legales.</li>
+      <li><strong>Retirada del consentimiento:</strong> cambiar tus preferencias de medición en cualquier momento. No afecta a la licitud del tratamiento anterior ni a otros usos basados en contrato u obligación legal.</li>
+    </ul>
+    <p>Responderemos normalmente en un mes. Si la complejidad o el número de solicitudes requieren una ampliación legal del plazo, te informaremos dentro de ese primer mes. Puedes reclamar ante la <a href="https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos">Agencia Española de Protección de Datos</a> si consideras que tus derechos no se han atendido correctamente.</p>
+  </section>
+  <section id="actualizaciones">
+    <h2>Actualizaciones de esta información</h2>
+    <p>Revisaremos esta política si cambian los tratamientos o proveedores. La fecha del encabezado identifica esta versión. Los cambios que requieran una nueva elección de consentimiento no se aplicarán tomando la mera navegación como aceptación.</p>
+  </section>
+</LegalLayout>

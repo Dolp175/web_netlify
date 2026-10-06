@@ -1,0 +1,614 @@
+{
+  "forward": [
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-lectura-y-enlaces",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 126.65625,
+        "height": 38.46875,
+        "left": 193,
+        "right": 413,
+        "top": 88.1875,
+        "width": 220,
+        "x": 193,
+        "y": 88.1875
+      },
+      "scrollTop": 0,
+      "text": "Lectura y enlaces",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    },
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-un-subtítulo-dentro-del-artículo",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 167.515625,
+        "height": 38.46875,
+        "left": 209,
+        "right": 413,
+        "top": 129.046875,
+        "width": 204,
+        "x": 209,
+        "y": 129.046875
+      },
+      "scrollTop": 0,
+      "text": "Un subtítulo dentro del artículo",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    },
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-pasos-y-comparativas",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 208.375,
+        "height": 38.46875,
+        "left": 193,
+        "right": 413,
+        "top": 169.90625,
+        "width": 220,
+        "x": 193,
+        "y": 169.90625
+      },
+      "scrollTop": 0,
+      "text": "Pasos y comparativas",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    },
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-tablas-e-imágenes",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 249.234375,
+        "height": 38.46875,
+        "left": 193,
+        "right": 413,
+        "top": 210.765625,
+        "width": 220,
+        "x": 193,
+        "y": 210.765625
+      },
+      "scrollTop": 0,
+      "text": "Tablas e imágenes",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    },
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-cta-opcional",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 290.09375,
+        "height": 38.46875,
+        "left": 193,
+        "right": 413,
+        "top": 251.625,
+        "width": 220,
+        "x": 193,
+        "y": 251.625
+      },
+      "scrollTop": 0,
+      "text": "CTA opcional",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    },
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-lectura-larga-y-continuidad-visual",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 330.953125,
+        "height": 38.46875,
+        "left": 193,
+        "right": 413,
+        "top": 292.484375,
+        "width": 220,
+        "x": 193,
+        "y": 292.484375
+      },
+      "scrollTop": 0,
+      "text": "Lectura larga y continuidad visual",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    },
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-una-explicación-con-varios-puntos",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 392.6875,
+        "height": 59.34375,
+        "left": 209,
+        "right": 413,
+        "top": 333.34375,
+        "width": 204,
+        "x": 209,
+        "y": 333.34375
+      },
+      "scrollTop": 0,
+      "text": "Una explicación con varios puntos",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    },
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-una-lista-ordenada-más-extensa",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 433.546875,
+        "height": 38.46875,
+        "left": 209,
+        "right": 413,
+        "top": 395.078125,
+        "width": 204,
+        "x": 209,
+        "y": 395.078125
+      },
+      "scrollTop": 0,
+      "text": "Una lista ordenada más extensa",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    },
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-notas-recomendaciones-y-cautelas",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 495.28125,
+        "height": 59.34375,
+        "left": 193,
+        "right": 413,
+        "top": 435.9375,
+        "width": 220,
+        "x": 193,
+        "y": 435.9375
+      },
+      "scrollTop": 0,
+      "text": "Notas, recomendaciones y cautelas",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    },
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-una-secuencia-con-cuatro-elementos",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 535.015625,
+        "height": 59.34375,
+        "left": 209,
+        "right": 413,
+        "top": 475.671875,
+        "width": 204,
+        "x": 209,
+        "y": 475.671875
+      },
+      "scrollTop": 22,
+      "text": "Una secuencia con cuatro elementos",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    },
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-tabla-amplia-y-comparación-de-contenido",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 442.75,
+        "height": 59.34375,
+        "left": 193,
+        "right": 413,
+        "top": 383.40625,
+        "width": 220,
+        "x": 193,
+        "y": 383.40625
+      },
+      "scrollTop": 176,
+      "text": "Tabla amplia y comparación de contenido",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    },
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-imagen-y-cierre-de-la-lectura",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 483.609375,
+        "height": 38.46875,
+        "left": 193,
+        "right": 413,
+        "top": 445.140625,
+        "width": 220,
+        "x": 193,
+        "y": 445.140625
+      },
+      "scrollTop": 176,
+      "text": "Imagen y cierre de la lectura",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    },
+    {
+      "fullyVisible": true,
+      "hitMatches": true,
+      "href": "#articulo-comprobar-el-regreso-al-índice",
+      "outline": "rgb(67, 139, 255) solid 3px",
+      "outlineOffset": "-3px",
+      "rect": {
+        "bottom": 524.46875,
+        "height": 38.46875,
+        "left": 209,
+        "right": 413,
+        "top": 486,
+        "width": 204,
+        "x": 209,
+        "y": 486
+      },
+      "scrollTop": 176,
+      "text": "Comprobar el regreso al índice",
+      "tocRect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "viewport": [
+        1440,
+        568
+      ],
+      "visible": true
+    }
+  ],
+  "returnToToc": {
+    "fullyVisible": true,
+    "hitMatches": true,
+    "href": "#articulo-lectura-y-enlaces",
+    "outline": "rgb(67, 139, 255) solid 3px",
+    "outlineOffset": "-3px",
+    "rect": {
+      "bottom": 126.65625,
+      "height": 38.46875,
+      "left": 193,
+      "right": 413,
+      "top": 88.1875,
+      "width": 220,
+      "x": 193,
+      "y": 88.1875
+    },
+    "scrollTop": 0,
+    "text": "Lectura y enlaces",
+    "tocRect": {
+      "bottom": 544,
+      "height": 520,
+      "left": 193,
+      "right": 428,
+      "top": 24,
+      "width": 235,
+      "x": 193,
+      "y": 24
+    },
+    "viewport": [
+      1440,
+      568
+    ],
+    "visible": true
+  },
+  "sizes": [
+    {
+      "clientHeight": 652,
+      "documentOverflow": false,
+      "maxHeight": "852px",
+      "overflowY": "auto",
+      "position": "sticky",
+      "rect": {
+        "bottom": 678.109375,
+        "height": 654.109375,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "scrollHeight": 652,
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "clientHeight": 518,
+      "documentOverflow": false,
+      "maxHeight": "520px",
+      "overflowY": "auto",
+      "position": "sticky",
+      "rect": {
+        "bottom": 544,
+        "height": 520,
+        "left": 193,
+        "right": 428,
+        "top": 24,
+        "width": 235,
+        "x": 193,
+        "y": 24
+      },
+      "scrollHeight": 694,
+      "viewport": [
+        1440,
+        568
+      ]
+    },
+    {
+      "clientHeight": 610,
+      "documentOverflow": false,
+      "maxHeight": "none",
+      "overflowY": "visible",
+      "position": "static",
+      "rect": {
+        "bottom": -2574.3125,
+        "height": 612.359375,
+        "left": 24,
+        "right": 985,
+        "top": -3186.671875,
+        "width": 961,
+        "x": 24,
+        "y": -3186.671875
+      },
+      "scrollHeight": 610,
+      "viewport": [
+        1024,
+        768
+      ]
+    },
+    {
+      "clientHeight": 610,
+      "documentOverflow": false,
+      "maxHeight": "none",
+      "overflowY": "visible",
+      "position": "static",
+      "rect": {
+        "bottom": -2577.3125,
+        "height": 612.359375,
+        "left": 24,
+        "right": 729,
+        "top": -3189.671875,
+        "width": 705,
+        "x": 24,
+        "y": -3189.671875
+      },
+      "scrollHeight": 610,
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "clientHeight": 610,
+      "documentOverflow": false,
+      "maxHeight": "none",
+      "overflowY": "visible",
+      "position": "static",
+      "rect": {
+        "bottom": -3059.3125,
+        "height": 612.359375,
+        "left": 16,
+        "right": 359,
+        "top": -3671.671875,
+        "width": 343,
+        "x": 16,
+        "y": -3671.671875
+      },
+      "scrollHeight": 610,
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "clientHeight": 610,
+      "documentOverflow": false,
+      "maxHeight": "none",
+      "overflowY": "visible",
+      "position": "static",
+      "rect": {
+        "bottom": -3275.90625,
+        "height": 612.359375,
+        "left": 16,
+        "right": 289,
+        "top": -3888.265625,
+        "width": 273,
+        "x": 16,
+        "y": -3888.265625
+      },
+      "scrollHeight": 610,
+      "viewport": [
+        320,
+        568
+      ]
+    }
+  ]
+}

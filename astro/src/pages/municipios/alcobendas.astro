@@ -1,0 +1,51 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import TerritoryGroups from '../../components/TerritoryGroups.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+const seo = { name: 'Alcobendas', slug: 'alcobendas', title: 'Cerrajero Alcobendas', description: 'Cerrajero en Alcobendas, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras', areas: ['Centro', 'Norte', 'Urbanizaciones', 'Empresarial', 'Valdelasfuentes', 'Fuentelucha', 'La Moraleja', 'El Soto', 'Arroyo de la Vega'] };
+// Cuatro distritos: plan municipal 2025–2028, firmado el 06/11/2025.
+// https://www.imaginalcobendas.org/wp-content/uploads/2025/12/Plan-Estrategico-de-Infancia-y-Adolescencia-25-28.pdf
+// Norte: https://www.alcobendas.org/sites/default/files/2025-03/Informe%20de%20Mantenimiento%20Distrito%20Norte%2027%2003%202025.pdf
+const groups = [
+ { title: 'Distrito Norte', places: ['Valdelasfuentes', 'Fuentelucha'] },
+ { title: 'Distrito Urbanizaciones', places: ['La Moraleja', 'El Soto', 'Arroyo de la Vega'] },
+];
+const properties = [
+ { icon: 'building', title: 'Portales y puertas comunitarias', description: 'Una cerradura de uso compartido puede fallar aunque algunas llaves todavía funcionen. Revisamos el cierre del portal y las puertas comunes. El administrador puede facilitarnos los datos de una persona de contacto de la finca para coordinar la intervención.', links: [{ label: 'Administradores y comunidades', href: '/servicios/cerrajero_administradores_de_fincas' }] },
+ { icon: 'lock', title: 'Oficinas y accesos con varias llaves', description: 'Si varias personas necesitan acceder a distintas zonas, un amaestramiento puede ayudar a organizar las llaves. Definimos qué accesos debe abrir cada una y comprobamos si los bombillos permiten la configuración que necesitas.', links: [{ label: 'Amaestramiento de bombillos', href: '/servicios/amaestramiento_de_bombillos' }] },
+] as const;
+const faqs = [
+ { question: '¿Una llave rota obliga a cambiar toda la cerradura?', answerHtml: '<p>No necesariamente. Hay que comprobar si se ha dañado el mecanismo o si el problema se limita a la llave. Te explicamos qué se puede conservar y qué reparación o sustitución puede necesitar la cerradura.</p>' },
+ { question: '¿Puedo cambiar las llaves de mi vivienda sin cambiar la puerta?', answerHtml: '<p>En muchas instalaciones basta con sustituir el bombillo para que las llaves anteriores dejen de abrir. La solución depende de la cerradura instalada y de su estado. No hay que dar por hecho que sea necesario cambiar toda la cerradura ni la puerta.</p>' },
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalMasthead place="Alcobendas" title="Cerrajero en Alcobendas" introduction="Apertura de puertas y cambio de cerraduras en Alcobendas. Si has perdido las llaves, se ha bloqueado la cerradura o quieres cambiar el cierre de tu vivienda o negocio, puedes consultarnos directamente.">
+  <p slot="aside">Una avería y un cambio de llaves no requieren siempre el mismo trabajo. Revisamos lo que ocurre y te explicamos la intervención antes de empezar.</p>
+ </MunicipalMasthead>
+ <nav class="m-index" aria-label="Contenido de esta página"><div class="page-width"><a href="#puertas-alcobendas">Aperturas y cambios</a><a href="#cobertura-alcobendas">Cobertura</a><a href="#compartidos-alcobendas">Comunidades y oficinas</a></div></nav>
+ <section id="puertas-alcobendas" class="m-section" aria-labelledby="puertas-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">QUÉ NECESITA TU PUERTA</p><h2 id="puertas-title">Resolver una apertura o preparar un cambio de cerradura</h2></header>
+  <div class="m-pair">
+   <article class="m-panel m-tint"><Icon name="door" /><h3>Si no puedes entrar</h3><p>Una llave perdida, olvidada dentro o rota puede dejarte fuera de casa o del local. Revisamos la puerta y la cerradura para valorar la apertura, sin dar por hecho que después haya que sustituir todo el mecanismo.</p><a class="m-link" href="/servicios/apertura_de_puerta">Apertura de puertas en Alcobendas <Icon name="arrow" /></a></article>
+   <article class="m-panel"><Icon name="lock" /><h3>Si quieres que las llaves anteriores dejen de abrir</h3><p>Después de una mudanza o una pérdida de llaves puedes plantearte cambiar el bombillo. Si la cerradura está dañada o buscas mejorar el cierre, revisamos qué elementos conviene sustituir y cuáles pueden mantenerse.</p><a class="m-link" href="/servicios/cambio_de_cerradura">Cambio de cerraduras y bombillos <Icon name="arrow" /></a></article>
+  </div>
+  <div class="m-note"><p>Si la puerta todavía abre pero la llave gira con dificultad o el cierre se atasca, puedes solicitar una <a href="/servicios/reparacion_de_cerraduras">reparación de cerraduras</a>. Revisamos el mecanismo para localizar el fallo y explicarte si puede repararse.</p></div>
+ </div></section>
+ <section id="cobertura-alcobendas" class="m-section m-light" aria-labelledby="cobertura-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">COBERTURA MUNICIPAL</p><h2 id="cobertura-title">Centro, Norte, Urbanizaciones y Empresarial</h2><p>Atendemos viviendas, comunidades y negocios en los cuatro distritos de Alcobendas. Estas son algunas de las zonas de Norte y Urbanizaciones incluidas en la cobertura:</p></header>
+  <TerritoryGroups {groups} />
+  <nav class="m-nearby" aria-label="Municipios próximos"><span>También trabajamos en</span><a href="/municipios/san-sebastian-de-los-reyes">San Sebastián de los Reyes <Icon name="arrow" /></a><a href="/municipios/paracuellos-del-jarama">Paracuellos de Jarama <Icon name="arrow" /></a></nav>
+ </div></section>
+ <section id="compartidos-alcobendas" class="m-section" aria-labelledby="compartidos-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">ACCESOS COMPARTIDOS</p><h2 id="compartidos-title">Cerraduras para portales, locales y oficinas</h2><p>Además de las puertas particulares, atendemos averías y cambios en portales, locales y oficinas. Para organizar varios accesos, importa saber qué puertas necesita abrir cada persona.</p></header>
+  <PropertyServiceList groups={properties} />
+  <div class="m-split" style="margin-top:2rem"><div><h3>Si estás valorando una cerradura inteligente</h3><p>Podemos orientarte sobre la apertura mediante móvil o códigos, según el modelo. Primero comprobamos la puerta y la cerradura actual: las funciones y la compatibilidad no son iguales en todas las instalaciones.</p><a class="m-link" href="/servicios/cerraduras_inteligentes">Consultar cerraduras inteligentes <Icon name="arrow" /></a></div><aside class="m-panel m-dark"><h3>Qué trabajo proponemos y cuánto cuesta</h3><p>Puedes consultar una instalación sin compromiso. Hablas con el responsable del servicio para concretar lo que necesitas, el trabajo propuesto y su coste.</p><a class="m-link" href="/presupuesto/contacto">Consultar una instalación <Icon name="arrow" /></a></aside></div>
+ </div></section>
+ <FaqSection items={faqs} id="dudas-alcobendas" title="Llaves rotas y cambios de cerradura" introduction="Dos dudas habituales antes de decidir qué elementos de la puerta hay que sustituir." />
+ <FinalCta title="¿Te has quedado fuera o necesitas cambiar una cerradura en Alcobendas?" description="Llámanos para consultar el problema o escríbenos por WhatsApp. Atención directa y presupuesto previo sin compromiso." />
+</MunicipalLayout>

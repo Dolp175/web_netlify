@@ -1,0 +1,41 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalityHero from '../../components/MunicipalityHero.astro';
+import PlaceList from '../../components/PlaceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Núcleos, ámbitos urbanos y urbanizaciones, sin atribuirles una categoría administrativa común.
+// https://www.pozuelodealarcon.org/tu-ciudad/zonas-de-pozuelo-de-alarcon
+// Límites: https://www.pozuelodealarcon.org/tu-ciudad/acerca-de-pozuelo/medio-fisico
+const areas = ['Pozuelo Pueblo', 'Pozuelo Estación', 'Avenida de Europa', 'Húmera', 'Somosaguas', 'Prado de Somosaguas', 'Ciudad de la Imagen'];
+const seo = {name:'Pozuelo de Alarcón',slug:'pozuelo-de-alarcon',title:'Cerrajero Pozuelo de Alarcón',description:'Cerrajero en Pozuelo de Alarcón, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',areas};
+const links = [{label:'Aperturas y cambios',href:'#puertas-pozuelo'},{label:'Zonas de cobertura',href:'#cobertura-pozuelo'},{label:'Accesos compartidos',href:'#accesos-pozuelo'}];
+const faqs = [
+ {question:'¿Se puede cambiar el bombillo y conservar la cerradura?',answerHtml:'<p>Puede ser posible si la cerradura funciona correctamente y admite un bombillo compatible. Revisamos la instalación para saber qué elementos pueden mantenerse. Si hay otros daños, te explicamos qué conviene reparar o sustituir.</p>'},
+ {question:'¿Qué hay que comprobar para abrir la puerta con el móvil?',answerHtml:'<p>Hay que comprobar la compatibilidad con la puerta y la cerradura existente, además de las funciones del modelo. También conviene aclarar si necesitas abrir estando cerca o a distancia y qué conexión y alimentación requiere. Te orientamos antes de elegir el dispositivo.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalityHero place="Pozuelo de Alarcón" title="Cerrajero en Pozuelo de Alarcón" introduction="Abrimos puertas tras una pérdida de llaves, reparamos cerraduras y realizamos cambios programados. Servicio de cerrajería para viviendas, comunidades, locales y oficinas en Pozuelo de Alarcón." {links} />
+ <section class="m-section" id="puertas-pozuelo" aria-labelledby="puertas-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">DE UNA PUERTA BLOQUEADA A UN CAMBIO PROGRAMADO</p><h2 id="puertas-title">Reparar la cerradura o valorar un cambio</h2><p>No necesitas elegir un modelo ni saber qué pieza falla para consultar. Empezamos por revisar la puerta y lo que necesitas resolver.</p></header>
+  <div class="m-pair">
+   <article class="m-rule"><h3>Si no puedes abrir o la cerradura se atasca</h3><p>Atendemos aperturas por llaves olvidadas dentro, perdidas o rotas. El estado de la puerta y de la cerradura nos ayuda a valorar la intervención.</p><p>Si todavía puedes entrar, pero notas resistencia o fallos al cerrar, también podemos revisar el mecanismo y plantear una reparación.</p><a class="m-link" href="/servicios/apertura_de_puerta">Apertura de puertas <Icon name="arrow" /></a><br /><a class="m-link" href="/servicios/reparacion_de_cerraduras">Reparación de cerraduras <Icon name="arrow" /></a></article>
+   <article class="m-panel m-tint"><Icon name="lock" /><h3>Si quieres cambiar las llaves o mejorar el cierre</h3><p>Tras una mudanza o una pérdida de llaves, puede interesarte que las anteriores dejen de abrir. Estudiamos si basta con sustituir el bombillo o conviene cambiar más elementos.</p><p>También puedes consultar una mejora aunque la cerradura siga funcionando. Te explicamos las opciones compatibles y el presupuesto antes de realizar el trabajo.</p><a class="m-link" href="/servicios/cambio_de_cerradura">Cambio de cerraduras y bombillos <Icon name="arrow" /></a></article>
+  </div>
+ </div></section>
+ <section class="m-section m-light" id="cobertura-pozuelo" aria-labelledby="cobertura-title"><div class="page-width m-split">
+  <div><p class="m-label">COBERTURA EN EL MUNICIPIO</p><h2 id="cobertura-title">Pozuelo Pueblo, Estación y otras zonas de servicio</h2><p>Atendemos en Pozuelo de Alarcón, incluidos Húmera, Somosaguas y Ciudad de la Imagen.</p><p>Para dejar una consulta sobre un trabajo programado, también puedes utilizar el <a href="/presupuesto/contacto">formulario de contacto</a>.</p></div>
+  <PlaceList places={areas} />
+ </div><div class="page-width"><nav class="m-nearby" aria-label="Municipios próximos a Pozuelo"><span>Municipios próximos</span><a href="/municipios/majadahonda">Majadahonda <Icon name="arrow" /></a><a href="/municipios/boadilla-del-monte">Boadilla del Monte <Icon name="arrow" /></a><a href="/municipios/alcorcon">Alcorcón <Icon name="arrow" /></a></nav></div></section>
+ <section class="m-section" id="accesos-pozuelo" aria-labelledby="accesos-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">COMUNIDADES Y NEGOCIOS</p><h2 id="accesos-title">Quién necesita acceder y cómo organizar las llaves</h2><p>Además de reparar cerraduras, podemos estudiar cambios cuando varias personas necesitan utilizar distintas puertas.</p></header>
+  <div class="m-split">
+   <div><article class="m-rule"><h3>Llaves para varias puertas</h3><p>Un amaestramiento permite definir qué accesos puede abrir cada llave. Revisamos los bombillos y la configuración que necesita la finca o el negocio, sin dar por hecho que todos los existentes son compatibles.</p><a class="m-link" href="/servicios/amaestramiento_de_bombillos">Estudiar un amaestramiento <Icon name="arrow" /></a></article><article class="m-note"><h3>Valorar una cerradura inteligente</h3><p>Una cerradura inteligente puede ser una opción según la puerta y las funciones que necesites. Comprobamos la compatibilidad antes de proponer un sistema.</p><a class="m-link" href="/servicios/cerraduras_inteligentes">Consultar cerraduras inteligentes <Icon name="arrow" /></a></article></div>
+   <aside class="m-panel m-dark"><Icon name="building" /><h3>Una reparación en la finca, con un contacto definido</h3><p>Si administras una comunidad, puedes trasladarnos la incidencia y facilitar los datos de una persona de contacto: presidente, conserje o vecino indicado.</p><p>Coordinamos con esa persona la intervención para reducir las gestiones que tienes que hacer desde la administración.</p><a class="m-link" href="/servicios/cerrajero_administradores_de_fincas">Atención a administradores y comunidades <Icon name="arrow" /></a></aside>
+  </div>
+ </div></section>
+ <FaqSection items={faqs} id="dudas-pozuelo" title="Antes de sustituir el bombillo o elegir un sistema" introduction="Comprobar lo que ya está instalado ayuda a decidir qué puedes conservar y qué opciones admite tu puerta." />
+ <FinalCta title="Consulta una apertura o un cambio de cerradura en Pozuelo" description="Atención directa con el responsable del servicio. Te explicamos el trabajo y el presupuesto, sin compromiso." />
+</MunicipalLayout>

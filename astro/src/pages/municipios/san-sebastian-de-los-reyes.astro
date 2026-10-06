@@ -1,0 +1,40 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import CoverageDirectory from '../../components/CoverageDirectory.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Zonas y límites, contrastados con información municipal vigente y noticias de septiembre de 2026.
+// https://transparencia.ssreyes.org/web/ayuntamiento-de-san-sebasti%C3%A1n-de-los-reyes/medio-natural
+// https://transparencia.ssreyes.org/es/web/la-plaza-de-sanse/-/el-barrio-de-dehesa-vieja-disfrutar%C3%A1-de-una-nueva-instalaci%C3%B3n-deportiva-al-aire-libre
+const areas = ['Casco antiguo','Los Arroyos','Dehesa Vieja','Tempranales','Rosa Luxemburgo','Fuente del Fresno','Club de Campo'];
+const seo = {name:'San Sebastián de los Reyes',slug:'san-sebastian-de-los-reyes',title:'Cerrajero San Sebastián de los Reyes',description:'Cerrajero en San Sebastián de los Reyes, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',areas};
+const nearby = [{label:'Alcobendas',href:'/municipios/alcobendas'},{label:'Paracuellos de Jarama',href:'/municipios/paracuellos-del-jarama'}];
+const cases = [
+ {icon:'door',title:'Las llaves se han quedado dentro',description:'Comprobamos cómo ha quedado cerrada la puerta y el estado del mecanismo para valorar la apertura. No siempre es necesario cambiar la cerradura.',label:'Solicitar una apertura',href:'/servicios/apertura_de_puerta'},
+ {icon:'key',title:'Has perdido una llave',description:'Si no puedes entrar, atendemos la apertura. Además, podemos valorar un cambio de bombillo para que las llaves extraviadas dejen de abrir.',label:'Consultar cambio de bombillo',href:'/servicios/cambio_de_cerradura'},
+ {icon:'tools',title:'La llave se ha roto o se atasca',description:'Revisamos la cerradura para localizar el problema. Te explicamos qué puede repararse y si hay algún elemento que convenga sustituir.',label:'Revisar la cerradura',href:'/servicios/reparacion_de_cerraduras'},
+] as const;
+const faqs = [
+ {question:'¿Cambiar las llaves de mi vivienda afecta a las del portal?',answerHtml:'<p>Si son cerraduras independientes, cambiar el bombillo de tu vivienda no cambia el del portal. Si una misma llave abre varios accesos mediante un amaestramiento, hay que tener en cuenta esa configuración antes de sustituir el bombillo.</p>'},
+ {question:'¿Puedo dejar una consulta fuera del horario telefónico?',answerHtml:'<p>Sí. Puedes escribir por WhatsApp o utilizar el <a href="/presupuesto/contacto">formulario de contacto</a> a cualquier hora para dejar tu consulta. La atención telefónica es todos los días de 7:00 a 24:00; dejar un mensaje fuera de ese horario no implica una respuesta inmediata.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalMasthead place="San Sebastián de los Reyes" title="Cerrajero en San Sebastián de los Reyes" introduction="Te ayudamos con llaves perdidas, puertas que no abren y cerraduras que necesitas cambiar. Atendemos aperturas, reparaciones e instalaciones en viviendas, comunidades y negocios de San Sebastián de los Reyes." />
+ <nav class="m-index" aria-label="Contenido de esta página"><div class="page-width"><a href="#cobertura-sanse">Cobertura municipal</a><a href="#llaves-sanse">Problemas con las llaves</a><a href="#compartidos-sanse">Portales y negocios</a></div></nav>
+ <CoverageDirectory id="cobertura-sanse" title="Del casco antiguo a Dehesa Vieja y Tempranales" introduction="Servicio en los barrios y urbanizaciones de San Sebastián de los Reyes, incluidos Rosa Luxemburgo, Fuente del Fresno y Club de Campo." {areas} {nearby} />
+ <section class="m-section" id="llaves-sanse" aria-labelledby="llaves-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">APERTURA, CAMBIO Y REPARACIÓN</p><h2 id="llaves-title">Qué ocurre con la llave y qué necesita la puerta</h2><p>No es lo mismo haber dejado las llaves dentro que haberlas perdido o que el mecanismo falle. Revisamos cada situación antes de proponerte el trabajo.</p></header>
+  <div class="m-three">{cases.map(item=><article class="m-panel"><Icon name={item.icon} /><h3>{item.title}</h3><p>{item.description}</p><a class="m-link" href={item.href}>{item.label}<Icon name="arrow" /></a></article>)}</div>
+  <aside class="m-note"><h3>También puedes preparar un cambio sin esperar a una avería</h3><p>Si te has mudado o quieres mejorar el cierre de la vivienda o del local, te orientamos sobre las opciones compatibles con la puerta. El trabajo y el presupuesto se explican antes de empezar, sin compromiso.</p></aside>
+ </div></section>
+ <section class="m-section m-light" id="compartidos-sanse" aria-labelledby="compartidos-title"><div class="page-width m-pair">
+  <div><p class="m-label">PUERTAS QUE UTILIZAN VARIAS PERSONAS</p><h2 id="compartidos-title">Reparaciones y cambios en portales, locales y oficinas</h2><p>Atendemos averías en puertas comunitarias y accesos de negocios. También podemos revisar cerraduras interiores o preparar cambios de llaves cuando se reorganizan las zonas de trabajo.</p><p>Si lo gestiona un administrador de fincas, puede facilitarnos los datos de una persona de contacto de la comunidad. Nos coordinamos con ella para organizar la intervención.</p><a class="m-link" href="/servicios/cerrajero_administradores_de_fincas">Servicio para administradores y comunidades <Icon name="arrow" /></a></div>
+  <div class="shared-options"><article class="m-rule"><h3>Definir qué puertas abre cada llave</h3><p>El amaestramiento permite organizar accesos individuales y compartidos. Comprobamos los bombillos y la configuración necesaria para la finca o el negocio.</p><a class="m-link" href="/servicios/amaestramiento_de_bombillos">Amaestramiento de bombillos <Icon name="arrow" /></a></article><article class="m-rule"><h3>Utilizar móvil o código, según el sistema</h3><p>Si necesitas gestionar quién puede acceder al local o a una zona de trabajo, podemos valorar una cerradura inteligente compatible con la puerta.</p><a class="m-link" href="/servicios/cerraduras_inteligentes">Opciones de cerraduras inteligentes <Icon name="arrow" /></a></article></div>
+ </div></section>
+ <FaqSection items={faqs} id="dudas-sanse" title="Dudas sobre las llaves y cómo contactar" introduction="Dos cuestiones prácticas al organizar un cambio o contactar con nosotros." />
+ <FinalCta title="¿Necesitas un cerrajero en San Sebastián de los Reyes?" description="Llama y habla directamente con el responsable del servicio. También puedes escribirnos por WhatsApp para consultar una apertura, reparación o instalación." />
+</MunicipalLayout>
+<style>.shared-options{display:grid;gap:1.5rem}</style>

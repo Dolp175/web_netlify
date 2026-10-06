@@ -1,0 +1,69 @@
+---
+title: 'Vista previa editorial — no publicar'
+description: 'Fixture de desarrollo para comprobar lectura, imágenes, navegación y componentes. No es un artículo comercial.'
+slug: vista-previa-editorial
+publishDate: 2026-01-10
+updatedDate: 2026-01-12
+category: Consejos
+draft: true
+toc: true
+related: false
+image: ./preview-assets/diagram.png
+imageAlt: 'Diagrama de prueba: tres bloques conectados con una línea azul.'
+---
+
+import EditorialCallout from '@blog-editorial/EditorialCallout.astro';
+import EditorialSteps from '@blog-editorial/EditorialSteps.astro';
+import EditorialComparison from '@blog-editorial/EditorialComparison.astro';
+import EditorialCta from '@blog-editorial/EditorialCta.astro';
+import EditorialImage from '@blog-editorial/EditorialImage.astro';
+import diagram from './preview-assets/diagram.png';
+
+## Lectura y enlaces
+
+Este documento comprueba la arquitectura del blog. **Es contenido de prueba**, sin recomendaciones comerciales ni afirmaciones sobre cerraduras. Solo se puede visitar durante el desarrollo y no aparece en el índice, la home, el RSS ni el sitemap.
+
+Un párrafo con un [enlace interno a contacto](/presupuesto/contacto) permite revisar el contraste y el foco. Los artículos reales se escribirán después de su revisión editorial.
+
+- Una lista breve para revisar el espaciado.
+- Un segundo elemento que ocupa más de una línea en pantallas pequeñas y conserva su sangría.
+
+<EditorialCallout title="Nota de desarrollo">
+  Este destacado admite texto **en negrita** y [enlaces internos](/blog/indice).
+</EditorialCallout>
+
+### Un subtítulo dentro del artículo
+
+Los títulos forman el índice automáticamente. Esta muestra comprueba también la jerarquía de H2 y H3 sin repetir el H1.
+
+## Pasos y comparativas
+
+<EditorialSteps title="Secuencia de prueba" items={[
+  { title: 'Primer paso', description: 'Comprueba la lectura del número, el título y su explicación.' },
+  { title: 'Segundo paso', description: 'Revisa cómo se apilan los elementos en móvil.' },
+]} />
+
+<EditorialComparison title="Dos alternativas de ejemplo" columns={[
+  { title: 'Alternativa A', items: ['Un primer aspecto.', 'Un segundo aspecto.'] },
+  { title: 'Alternativa B', items: ['Otra forma de presentar la información.', 'Una explicación breve.'] },
+]} />
+
+## Tablas e imágenes
+
+| Elemento | Qué se comprueba | Resultado esperado |
+| --- | --- | --- |
+| Imagen | Dimensiones y texto alternativo | Sin saltos de contenido |
+| Tabla | Lectura en una pantalla estrecha | Desplazamiento dentro de la tabla |
+| Enlaces | Foco visible y destino | Navegación por teclado |
+
+<EditorialImage src={diagram} alt="Tres bloques de ejemplo unidos por una línea azul." caption="Recurso gráfico de prueba; no pertenece al contenido legacy." />
+
+<EditorialCallout tone="caution" title="No publicar este fixture">
+  Conserva `draft: true`. No debe convertirse en un artículo público.
+</EditorialCallout>
+
+## CTA opcional
+
+El siguiente enlace prueba un CTA insertado expresamente en MDX. El layout no añade un CTA comercial por defecto.
+
+<EditorialCta title="Ejemplo de enlace contextual" description="El texto y el destino los decide quien escribe cada artículo." href="/presupuesto/contacto" label="Ir a contacto" />

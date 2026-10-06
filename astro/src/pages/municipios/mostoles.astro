@@ -1,0 +1,39 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalityHero from '../../components/MunicipalityHero.astro';
+import LocalServiceLinks from '../../components/LocalServiceLinks.astro';
+import PlaceList from '../../components/PlaceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Juntas vigentes, incluidos seis distritos: https://www.mostoles.es/es/ayuntamiento/concejalias/concejalia-participacion-ciudadana/atencion-ciudadana/juntas-distrito
+const areas = ['Centro', 'Norte–Universidad', 'Sur–Este', 'Oeste', 'Coimbra–Guadarrama', 'Sur'];
+const seo = {name:'Móstoles',slug:'mostoles',areas,title:'Cerrajero Mostoles',description:'Cerrajero en Mostoles, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras'};
+const services = [
+ {icon:'door',title:'Apertura de puertas en Móstoles',description:'Si te has quedado fuera por una llave perdida, olvidada dentro o partida, revisamos cómo ha quedado la puerta y el estado del mecanismo para valorar la apertura. Atendemos viviendas y accesos de negocios.',label:'Consultar apertura de puertas',href:'/servicios/apertura_de_puerta'},
+ {icon:'tools',title:'Reparación cuando el cierre falla',description:'Una cerradura que se atasca o no permite cerrar correctamente necesita una revisión. Localizamos el problema para explicar qué puede repararse y si conviene sustituir algún elemento.',label:'Ver reparación de cerraduras',href:'/servicios/reparacion_de_cerraduras'},
+ {icon:'lock',title:'Sustitución de cerraduras y bombillos',description:'Tras una mudanza o una pérdida de llaves, puede bastar con cambiar el bombillo. Si quieres mejorar el cierre o hay daños, estudiamos qué otros elementos conviene cambiar.',label:'Ver cambio de cerraduras',href:'/servicios/cambio_de_cerradura'},
+] as const;
+const faqs = [
+ {question:'¿Se puede saber antes de abrir si habrá que cambiar el bombillo?',answerHtml:'<p>Para saberlo, comprobamos cómo está cerrada la puerta y en qué estado se encuentra la cerradura. Te explicamos si será necesario sustituir el bombillo; una apertura no implica por sí sola cambiar toda la cerradura.</p>'},
+ {question:'¿Puedo consultar un cambio sin haber elegido una cerradura?',answerHtml:'<p>Sí. Puedes explicar qué quieres conseguir: anular las llaves anteriores, mejorar el cierre o cambiar la forma de acceso. Revisamos la puerta y el mecanismo instalado para orientarte sobre opciones compatibles y preparar una propuesta.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalityHero place="Móstoles" title="Cerrajero en Móstoles" introduction="Apertura de puertas, reparación y sustitución de cerraduras en Móstoles. Atendemos tanto averías que impiden entrar como cambios programados para tu vivienda o negocio." links={[{label:'Aperturas y cerraduras',href:'#servicios-mostoles'},{label:'Cobertura municipal',href:'#cobertura-mostoles'},{label:'Accesos comunes',href:'#compartidos-mostoles'}]} />
+ <section class="m-section" id="servicios-mostoles" aria-labelledby="servicios-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">RECUPERAR EL ACCESO O RENOVAR EL CIERRE</p><h2 id="servicios-title">Una puerta cerrada, una avería o un cambio de llaves</h2><p>Nos ocupamos de la apertura y de las cerraduras que han dejado de funcionar bien. También puedes preparar un cambio sin esperar a que se produzca una avería.</p></header>
+  <LocalServiceLinks items={services} />
+ </div></section>
+ <section class="m-section m-light" id="cobertura-mostoles" aria-labelledby="cobertura-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">COBERTURA MUNICIPAL</p><h2 id="cobertura-title">Servicio en los seis distritos de Móstoles</h2><p>Atendemos viviendas, comunidades y negocios del municipio. Puedes consultar una apertura o programar un cambio de cerradura en cualquiera de estos distritos.</p></header>
+  <PlaceList places={areas} columns={3} />
+  <nav class="m-nearby" aria-label="Municipios próximos"><span>También trabajamos en</span><a href="/municipios/alcorcon">Alcorcón <Icon name="arrow" /></a><a href="/municipios/arroyomolinos">Arroyomolinos <Icon name="arrow" /></a></nav>
+ </div></section>
+ <section class="m-section" id="compartidos-mostoles" aria-labelledby="compartidos-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">COMUNIDADES, LOCALES Y OFICINAS</p><h2 id="compartidos-title">Cuando una puerta la utilizan varias personas</h2></header>
+  <div class="m-split"><aside class="m-panel m-dark"><Icon name="building" /><h3>Coordinar la reparación del portal</h3><p>El administrador puede trasladarnos el problema y decirnos con quién coordinar la intervención. Atendemos averías en cierres comunitarios y cambios de cerradura o bombillo.</p><a class="m-link" href="/servicios/cerrajero_administradores_de_fincas">Administradores y comunidades <Icon name="arrow" /></a></aside><div><article class="m-rule"><h3>Organizar varias puertas con menos llaves</h3><p>Un amaestramiento puede permitir que cada persona abra con una llave los accesos que le corresponden. Antes de prepararlo definimos las puertas y comprobamos los bombillos que se pueden utilizar.</p><a class="m-link" href="/servicios/amaestramiento_de_bombillos">Amaestramiento de bombillos <Icon name="arrow" /></a></article><article class="m-rule" style="margin-top:1.4rem"><h3>Abrir con móvil o código</h3><p>Podemos estudiar una cerradura inteligente para la vivienda o el negocio. El acceso con móvil o código depende del modelo; comprobamos su compatibilidad y las funciones que necesitas.</p><a class="m-link" href="/servicios/cerraduras_inteligentes">Cerraduras inteligentes <Icon name="arrow" /></a></article></div></div>
+ </div></section>
+ <FaqSection items={faqs} id="dudas-mostoles" title="Qué conviene aclarar antes de cambiar una cerradura" introduction="Dudas sobre el bombillo tras una apertura y las opciones para cambiar la cerradura." />
+ <FinalCta title="Solicita tu servicio de cerrajería en Móstoles" description="Consulta la apertura o el cambio que necesitas por teléfono o WhatsApp. Te explicamos el trabajo y el presupuesto antes de que decidas, sin compromiso." />
+</MunicipalLayout>

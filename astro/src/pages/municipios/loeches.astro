@@ -1,0 +1,99 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import ServiceLinkRows from '../../components/ServiceLinkRows.astro';
+import PlaceList from '../../components/PlaceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+
+// Denominaciones del plano CRTM de Loeches, junio de 2025. No son barrios administrativos.
+// https://crtm.es/media/2ewcqapb/serie_6_loeches_plano.pdf
+// Municipios próximos y conexiones: https://loeches.es/transporte/
+const areas = ['Casco antiguo', 'Urbanización El Olivar', 'Urbanización El Balcón de Loeches'];
+const seo = {
+  name: 'Loeches', slug: 'loeches', title: 'Cerrajero Loeches',
+  description: 'Cerrajero en Loeches, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras', areas,
+};
+const services = [
+  { icon: 'door' as const, title: 'Apertura de puertas', href: '/servicios/apertura_de_puerta', description: 'Si has perdido las llaves, se han quedado dentro o la cerradura está bloqueada, revisamos la puerta para determinar cómo abrirla. Atendemos entradas de viviendas y negocios.' },
+  { icon: 'tools' as const, title: 'Reparación de cerraduras', href: '/servicios/reparacion_de_cerraduras', description: 'Si cuesta girar la llave o el cierre se atasca, comprobamos si la cerradura puede repararse o necesita algún recambio.' },
+  { icon: 'lock' as const, title: 'Cambio de cerraduras y bombillos', href: '/servicios/cambio_de_cerradura', description: 'Cambiamos bombillos tras una mudanza o una pérdida de llaves para que las anteriores dejen de abrir. También sustituimos cerraduras dañadas y te orientamos si quieres mejorar el cierre.' },
+];
+const faqs = [
+  { question: 'Se ha roto una llave en la cerradura. ¿Necesito una apertura o una reparación?', answerHtml: '<p>Si no puedes entrar, necesitaremos abrir la puerta. Después comprobamos si la cerradura puede seguir funcionando o necesita reparación. Una llave rota no implica por sí sola que haya que sustituir toda la cerradura; depende de cómo haya quedado el mecanismo.</p>' },
+  { question: '¿Qué cambia cuando se sustituye solo el bombillo?', answerHtml: '<p>El bombillo es la parte donde introduces la llave. Al sustituirlo, pasas a utilizar otras llaves, pero puede conservarse el resto de la cerradura si funciona bien y permite ese cambio. Si hay otros daños, valoramos la reparación o sustitución de las piezas afectadas.</p>' },
+];
+---
+
+<MunicipalLayout {...seo}>
+  <MunicipalMasthead place="Loeches" title="Cerrajero en Loeches" introduction="Aperturas, reparaciones y cambios de cerradura en Loeches. Atendemos puertas de viviendas, comunidades y negocios, tanto si se han bloqueado como si quieres preparar un cambio de llaves.">
+    <nav slot="aside" class="hero-index" aria-label="Contenido de esta página">
+      <a href="#puertas-loeches">Qué necesita tu puerta <Icon name="arrow" /></a>
+      <a href="#cobertura-loeches">Cobertura en Loeches <Icon name="arrow" /></a>
+      <a href="#accesos-loeches">Comunidades y negocios <Icon name="arrow" /></a>
+    </nav>
+  </MunicipalMasthead>
+
+  <section class="m-section" id="puertas-loeches" aria-labelledby="puertas-title">
+    <div class="page-width service-layout">
+      <div>
+        <p class="m-label">DE UNA LLAVE PERDIDA A UN CIERRE NUEVO</p>
+        <h2 id="puertas-title">Abrir la puerta y reparar la cerradura</h2>
+        <p>Si el bloqueo se debe a una avería, además de abrir la puerta puede hacer falta reparar la cerradura.</p>
+        <aside class="m-note" aria-label="Consulta de presupuesto">
+          <strong>La consulta es sin compromiso</strong>
+          <p>Hablas con el responsable del servicio para resolver tus dudas sobre el trabajo y su coste.</p>
+          <a class="m-link" href="/presupuesto/contacto">Consultar un presupuesto <Icon name="arrow" /></a>
+        </aside>
+      </div>
+      <ServiceLinkRows {services} />
+    </div>
+  </section>
+
+  <section class="m-section m-light" id="cobertura-loeches" aria-labelledby="cobertura-title">
+    <div class="page-width">
+      <header class="m-heading">
+        <p class="m-label">COBERTURA EN EL MUNICIPIO</p>
+        <h2 id="cobertura-title">Del casco de Loeches a El Olivar y El Balcón</h2>
+        <p>Prestamos servicio en el casco antiguo y en las urbanizaciones El Olivar y El Balcón de Loeches. Puedes solicitar una apertura, reparar una cerradura o programar una instalación en estas zonas.</p>
+      </header>
+      <PlaceList places={areas} columns={3} />
+      <nav class="m-nearby" aria-label="Municipios próximos a Loeches">
+        <span>También trabajamos en</span>
+        <a href="/municipios/mejorada-del-campo">Mejorada del Campo <Icon name="arrow" /></a>
+        <a href="/municipios/arganda-del-rey">Arganda del Rey <Icon name="arrow" /></a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="m-section" id="accesos-loeches" aria-labelledby="accesos-title">
+    <div class="page-width">
+      <header class="m-heading">
+        <p class="m-label">PORTALES, LOCALES Y OFICINAS</p>
+        <h2 id="accesos-title">Reparar una puerta común o cambiar las llaves del negocio</h2>
+      </header>
+      <div class="m-pair">
+        <article class="m-rule">
+          <Icon name="building" /><h3>Una avería en la comunidad</h3>
+          <p>Atendemos cerraduras y bombillos de portales y puertas comunitarias. Si el administrador nos facilita el contacto de quien puede recibirnos, acordamos la visita directamente con esa persona. Así, el administrador no tiene que hacer de enlace en cada llamada.</p>
+          <a class="m-link" href="/servicios/cerrajero_administradores_de_fincas">Atención a administradores y comunidades <Icon name="arrow" /></a>
+        </article>
+        <article class="m-rule">
+          <Icon name="key" /><h3>Renovar las llaves de un local</h3>
+          <p>Un relevo de personal o un cambio de uso de las oficinas puede hacer necesario cambiar las llaves. Si quieres que una misma llave abra determinados accesos, podemos preparar un <a href="/servicios/amaestramiento_de_bombillos">amaestramiento de bombillos</a>.</p>
+          <p>También instalamos <a href="/servicios/cerraduras_inteligentes">cerraduras inteligentes</a>. Comprobamos la compatibilidad con la puerta y te explicamos las funciones disponibles y su uso.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} id="dudas-loeches" title="Una llave rota o un cambio de bombillo" introduction="Aclaramos cuándo hace falta reparar la cerradura tras una apertura y qué supone cambiar el bombillo." />
+  <FinalCta title="¿Necesitas un cerrajero en Loeches?" description="Llama o escribe por WhatsApp para consultar el trabajo. Presupuesto previo y sin compromiso." />
+</MunicipalLayout>
+
+<style>
+  .hero-index{display:grid}.hero-index a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;border-bottom:1px solid #3e536e;font-size:.88rem;font-weight:600}.hero-index a:hover{text-decoration:underline;text-underline-offset:4px}.hero-index :global(.icon){--icon-size:17px}
+  .service-layout{display:grid;gap:1.8rem}.m-note strong{color:#10243e}.m-rule > :global(.icon){--icon-size:28px;color:#1958c3;margin-bottom:.8rem}
+  @media(min-width:960px){.service-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);gap:4rem}}
+</style>

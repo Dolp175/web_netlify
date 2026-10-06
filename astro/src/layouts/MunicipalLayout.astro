@@ -1,0 +1,43 @@
+---
+import ServiceLayout from './ServiceLayout.astro';
+import { businessProvider as provider, serviceHours } from '../data/businessSchema';
+import { business } from '../data/business';
+import '../styles/municipal.css';
+
+interface Props { name: string; slug: string; title: string; description: string; areas?: readonly string[]; }
+const { name, slug, title, description, areas = [] } = Astro.props;
+const canonical = `${business.url}/municipios/${slug}`;
+// Identidad global y servicio local; no describe una sede municipal.
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [provider, {
+    '@type': 'City', '@id': `${canonical}#municipio`, name,
+    containedInPlace: { '@type': 'AdministrativeArea', name: 'Comunidad de Madrid' },
+    containsPlace: areas.map(area => ({ '@type': 'Place', name: area })),
+  }, {
+    '@type': 'Service', hoursAvailable: serviceHours, '@id': `${canonical}#servicio`, name: `Cerrajería en ${name}`,
+    serviceType: 'Apertura de puertas, reparación y cambio de cerraduras', description, url: canonical,
+    provider: { '@id': provider['@id'] }, areaServed: { '@id': `${canonical}#municipio` },
+  }, {
+    '@type': 'WebPage', '@id': `${canonical}#pagina`, name: title, description, url: canonical, inLanguage: 'es-ES',
+    mainEntity: { '@id': `${canonical}#servicio` }, breadcrumb: { '@id': `${canonical}#breadcrumb` },
+  }, {
+    '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://tucerrajerolocal.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Municipios', item: 'https://tucerrajerolocal.com/#zonas-de-trabajo' },
+      { '@type': 'ListItem', position: 3, name, item: canonical },
+    ],
+  }],
+};
+---
+<!-- Solo envoltorio SEO. Cada página decide íntegramente su contenido y composición. -->
+<ServiceLayout {title} {description} {canonical} {schema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </Fragment>
+  <div class="municipal-flow"><slot /></div>
+</ServiceLayout>

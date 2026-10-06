@@ -1,0 +1,81 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import ServiceCases from '../../components/ServiceCases.astro';
+import ServiceSteps from '../../components/ServiceSteps.astro';
+import BenefitItem from '../../components/BenefitItem.astro';
+import KeyHierarchy from '../../components/KeyHierarchy.astro';
+import RelatedServices from '../../components/RelatedServices.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { services } from '../../data/services';
+import { masterKey as page } from '../../data/masterKey';
+import { masterKeyCases, masterKeySteps, masterKeyBenefits, masterKeyFaqs } from '../../data/masterKeyGuide';
+const related = services.filter(service => ['lock', 'tools', 'smart-lock'].includes(service.icon));
+---
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={page.schema}>
+  <Fragment slot="head">
+    <meta name="author" content="Tu Cerrajero Local" />
+    <meta name="title" content="Cerrajero en Madrid | Amaestramiento de bombillos Madrid" />
+    <meta name="keywords" content="cerrajero Madrid, apertura de Puertas, cambio de Cerraduras, cerrajero, bombillo, bombin, adiestramiento" />
+  </Fragment>
+  <ServiceHero title="Amaestramiento de bombillos en Madrid" icon="key" longTitle introduction="Organiza los accesos con una llave maestra y llaves con distintos permisos. Una solución para comunidades, oficinas y propiedades con varias puertas." />
+  <nav class="section-nav" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#que-es-amaestramiento">Qué es y cómo se organiza</a>
+      <a href="#usos-amaestramiento">Dónde resulta útil</a>
+      <a href="#planificar-accesos">Cómo solicitarlo</a>
+      <a href="#dudas-amaestramiento">Dudas frecuentes</a>
+    </div>
+  </nav>
+  <ServiceContentSection id="que-es-amaestramiento" title="¿Qué es el amaestramiento de bombillos?" wide>
+    <p class="section-intro">Es un sistema que permite abrir varias cerraduras con una llave maestra y mantener otras llaves con accesos limitados. La clave está en definir <strong>qué puertas puede abrir cada llave</strong>.</p>
+    <div class="concept-layout">
+      <div class="concept-copy">
+        <h3>Una llave para varias puertas no siempre significa lo mismo</h3>
+        <p>En un <strong>igualamiento</strong>, varios bombillos funcionan con la misma llave. En un <strong>amaestramiento</strong>, se combinan llaves que pueden abrir conjuntos diferentes de puertas.</p>
+        <ul class="benefit-list">{masterKeyBenefits.map(benefit => <BenefitItem benefit={benefit} />)}</ul>
+      </div>
+      <div class="example">
+        <p class="example-label">EJEMPLO · DOS GRUPOS DE OFICINAS</p>
+        <KeyHierarchy />
+      </div>
+    </div>
+  </ServiceContentSection>
+  <ServiceContentSection id="usos-amaestramiento" title="¿Cuándo utilizar un bombillo amaestrado?" tone="light" wide>
+    <p class="section-intro">Resulta útil cuando necesitas simplificar el manejo de llaves sin dar los mismos permisos a todas las personas. Estos son algunos de los usos que puedes plantearnos.</p>
+    <ServiceCases cases={masterKeyCases} />
+  </ServiceContentSection>
+  <ServiceContentSection id="planificar-accesos" title="De la lista de puertas al plan de llaves" wide>
+    <p class="section-intro process-intro">Antes de preparar el sistema, conviene acordar los accesos. En Tu Cerrajero Local puedes consultar la opción adecuada para tu hogar o negocio y solicitar un presupuesto previo y sin compromiso.</p>
+    <ServiceSteps steps={masterKeySteps} columns />
+    <div class="planning-note">
+      <p><strong>Para empezar:</strong> prepara una lista de puertas y de las personas o grupos que necesitan abrirlas. Los bombillos actuales y su compatibilidad deben valorarse; no todos los sistemas se pueden combinar.</p>
+      <a href="/presupuesto/contacto">Consultar el amaestramiento de mis accesos →</a>
+    </div>
+  </ServiceContentSection>
+  <RelatedServices items={related} eyebrow="OTRAS SOLUCIONES PARA TUS ACCESOS" title="Servicios relacionados" introduction="Si necesitas sustituir una cerradura, reparar un mecanismo o valorar un sistema inteligente, consulta estas opciones." />
+  <FaqSection items={masterKeyFaqs} id="dudas-amaestramiento" title="Dudas sobre el amaestramiento de bombillos" introduction="Permisos de las llaves, accesos comunes y asesoramiento para tu instalación." />
+  <FinalCta />
+</ServiceLayout>
+<style>
+  .section-nav { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-nav > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-nav a { display: flex; align-items: center; min-height: 44px; font-size: .8rem; font-weight: 600; color: #244669; }
+  .section-nav a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .section-intro { max-width: 54rem; }
+  .concept-layout { display: grid; gap: 1.75rem; margin-top: 1.75rem; }
+  .concept-copy h3 { font-size: 1.15rem; line-height: 1.4; font-weight: 700; color: #10243e; margin-bottom: .75rem; }
+  .concept-copy > p { font-size: .92rem; }
+  .benefit-list { padding: 0; list-style: none; margin: 1.5rem 0 0; }
+  .example { min-width: 0; padding: 1.25rem 1rem; background: #f3f6fa; border: 1px solid #e0e7f0; border-radius: 8px; }
+  .example-label { font-size: .61rem; letter-spacing: .1em; font-weight: 700; margin-bottom: 1rem; color: #52647b; }
+  .process-intro { margin-bottom: 1.75rem; }
+  .planning-note { margin-top: 1.75rem; border-left: 3px solid #2368df; padding: 1rem 1.25rem; background: #edf3fc; font-size: .9rem; line-height: 1.65; }
+  .planning-note a { display: inline-block; padding-block: .6rem .2rem; }
+  @media(min-width: 960px) {
+    .concept-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2.5rem; align-items: start; }
+    .example { padding: 1.5rem; }
+  }
+</style>

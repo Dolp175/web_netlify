@@ -1,0 +1,11 @@
+---
+interface Props { groups: readonly { title: string; places: readonly string[] }[]; }
+const { groups } = Astro.props;
+---
+<!-- Grupos de cobertura con categorías propias de cada municipio, sin jerarquía geográfica supuesta. -->
+<div class="territory-groups">{groups.map(group => <div class="territory-group"><h3>{group.title}</h3><ul>{group.places.map(place => <li>{place}</li>)}</ul></div>)}</div>
+<style>
+ .territory-groups{display:grid;gap:1rem;margin-top:1.5rem}.territory-group{border-top:3px solid #2368df;padding:1.2rem;background:white;border-radius:0 0 5px 5px}h3{font-size:1.1rem;font-weight:700;color:#10243e;line-height:1.4}ul{list-style:none;padding:0;margin:.65rem 0 0}li{padding-block:.45rem;border-bottom:1px solid #e0e7f0;font-size:.91rem;line-height:1.5;color:#52647b}li:last-child{border:0}
+ @media(min-width:640px){.territory-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(min-width:1100px){.territory-groups{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+</style>

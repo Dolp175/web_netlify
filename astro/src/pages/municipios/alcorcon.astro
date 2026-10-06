@@ -1,0 +1,47 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalityHero from '../../components/MunicipalityHero.astro';
+import ServiceComparison from '../../components/ServiceComparison.astro';
+import CoverageDirectory from '../../components/CoverageDirectory.astro';
+import ServiceSteps from '../../components/ServiceSteps.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Nombres y cartografía: PMUS municipal, octubre de 2025.
+// https://www.ayto-alcorcon.es/sites/default/files/2025-12/PMUS%20Alcorcon%202025_0.pdf
+const areas = ['Centro / Casco Antiguo', 'San José de Valderas', 'Parque de Lisboa', 'Parque Oeste', 'Ensanche Sur', 'Fuente Cisneros', 'Parque Ondarreta'];
+const seo = { name: 'Alcorcón', slug: 'alcorcon', title: 'Cerrajero Alcorcon', description: 'Cerrajero en Alcorcón, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras', areas };
+const options = [
+ { icon: 'key', title: 'Cambiar el bombillo', description: 'Puede ser suficiente si quieres que las llaves anteriores dejen de abrir, por ejemplo tras una pérdida o al mudarte a una vivienda.', note: 'Comprobamos el bombillo instalado y el funcionamiento del resto de la cerradura.' },
+ { icon: 'lock', title: 'Sustituir o mejorar la cerradura', description: 'Si hay daños, desgaste o quieres mejorar el cierre, puede convenir cambiar otros elementos además del bombillo.', note: 'La propuesta se ajusta a la puerta y a los elementos que se puedan conservar.' },
+] as const;
+const steps = [
+ { title: 'El administrador nos traslada la incidencia', content: 'Puede indicarnos qué puerta falla y facilitarnos un contacto de la comunidad.' },
+ { title: 'Coordinamos con la persona indicada', content: 'Organizamos con ella la revisión del portal o de la puerta comunitaria.' },
+ { title: 'Explicamos la solución y el coste', content: 'Con el presupuesto aceptado, realizamos el trabajo acordado.' },
+];
+const faqs = [
+ { question: '¿Podéis abrir si me he dejado una llave puesta por dentro?', answerHtml: '<p>Puedes consultarnos por esa situación. Para valorar la apertura, comprobamos la cerradura y cómo ha quedado cerrada la puerta, además de la llave que está puesta por dentro.</p>' },
+ { question: '¿Puedo pedir un cambio aunque la cerradura siga funcionando?', answerHtml: '<p>Sí. No hace falta esperar a una avería si quieres anular las llaves anteriores o mejorar el cierre. Podemos revisar las opciones compatibles con la puerta y darte un presupuesto para programar el trabajo.</p>' },
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalityHero place="Alcorcón" title="Cerrajero en Alcorcón" introduction="Si has perdido las llaves, no puedes abrir o necesitas cambiar una cerradura, atendemos viviendas, comunidades y negocios de Alcorcón. Puedes solicitar una apertura o consultar un trabajo programado." links={[{label:'Aperturas y averías',href:'#aperturas-alcorcon'},{label:'Cambios de cerradura',href:'#cambios-alcorcon'},{label:'Cobertura',href:'#cobertura-alcorcon'},{label:'Comunidades',href:'#comunidades-alcorcon'}]} />
+ <section class="m-section" id="aperturas-alcorcon" aria-labelledby="aperturas-title"><div class="page-width m-split">
+  <div><p class="m-label">CUANDO LA PUERTA NO ABRE</p><h2 id="aperturas-title">Apertura de puertas en Alcorcón</h2><p>Quedarte fuera por una llave perdida, olvidada dentro o rota no significa necesariamente que haya que cambiar la cerradura. Revisamos el estado de la puerta y del mecanismo para valorar cómo intervenir.</p><p>Atendemos puertas de viviendas y accesos de locales u oficinas. Al llamar, dinos si la puerta se ha cerrado sin echar la llave o si la habías cerrado con llave.</p><a class="m-link" href="/servicios/apertura_de_puerta">Consultar una apertura <Icon name="arrow" /></a></div>
+  <aside class="m-panel m-tint"><Icon name="tools" /><h3>Si abre, pero cada vez cuesta más</h3><p>Una llave que se atasca o un cierre que falla de forma intermitente también puede necesitar revisión. Localizamos el problema antes de proponer una reparación o sustituir algún elemento.</p><a class="m-link" href="/servicios/reparacion_de_cerraduras">Reparación de cerraduras <Icon name="arrow" /></a></aside>
+ </div></section>
+ <section class="m-section m-light" id="cambios-alcorcon" aria-labelledby="cambios-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">CAMBIOS PROGRAMADOS</p><h2 id="cambios-title">Cambiar las llaves o cambiar el cierre de la puerta</h2><p>Te ayudamos a distinguir qué necesita tu instalación. Sustituir el bombillo y cambiar la cerradura completa no son el mismo trabajo.</p></header>
+  <ServiceComparison {options} />
+  <a class="m-link" href="/servicios/cambio_de_cerradura">Consultar cambio de cerraduras <Icon name="arrow" /></a>
+  <div class="m-note"><p>Si prefieres gestionar el acceso mediante móvil o códigos, podemos estudiar una <a href="/servicios/cerraduras_inteligentes">cerradura inteligente</a>. Las formas de apertura disponibles dependen del modelo y de su compatibilidad con la puerta.</p></div>
+ </div></section>
+ <section class="m-section" id="comunidades-alcorcon" aria-labelledby="comunidades-title"><div class="page-width m-pair">
+  <div><p class="m-label">PORTALES Y PUERTAS COMUNES</p><h2 id="comunidades-title">Cerrajería para la comunidad, con menos gestiones</h2><p>El administrador no necesita encargarse de cada llamada para organizar la intervención. Puede trasladarnos el problema y facilitarnos los datos de la persona con la que debemos coordinarnos.</p><p>Para organizar las llaves de varios accesos comunes, también puedes consultar el <a href="/servicios/amaestramiento_de_bombillos">amaestramiento de bombillos</a>. Comprobamos qué configuración admite la instalación.</p><a class="m-link" href="/servicios/cerrajero_administradores_de_fincas">Servicio para administradores <Icon name="arrow" /></a></div>
+  <ServiceSteps {steps} />
+ </div></section>
+ <CoverageDirectory id="cobertura-alcorcon" title="Barrios y zonas de Alcorcón donde trabajamos" introduction="La cobertura incluye el casco urbano y zonas como Parque Oeste, Ensanche Sur y Fuente Cisneros. Puedes solicitar una apertura, una reparación o una instalación en el municipio." {areas} nearby={[{label:'Móstoles',href:'/municipios/mostoles'},{label:'Leganés',href:'/municipios/leganes'},{label:'Fuenlabrada',href:'/municipios/fuenlabrada'}]} />
+ <FaqSection items={faqs} id="dudas-alcorcon" title="Antes de abrir o cambiar una cerradura" introduction="Una llave puesta por dentro y un cambio sin avería son situaciones distintas. Estas respuestas te ayudan a plantear la consulta." />
+ <FinalCta title="Consulta tu apertura o cambio de cerradura en Alcorcón" description="Habla con el responsable del servicio por teléfono o deja tu consulta por WhatsApp. Presupuesto previo y sin compromiso." />
+</MunicipalLayout>

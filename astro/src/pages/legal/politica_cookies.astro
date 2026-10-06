@@ -1,0 +1,119 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { legalIdentity } from '../../data/legal';
+const sections = [
+  { id: 'tecnologias', label: 'Qué son estas tecnologías' },
+  { id: 'eleccion', label: 'Tu elección' },
+  { id: 'categorias', label: 'Categorías' },
+  { id: 'inventario', label: 'Cookies y almacenamiento' },
+  { id: 'retirada', label: 'Cambiar o retirar permisos' },
+  { id: 'atribucion', label: 'Publicidad e identificadores en la URL' },
+  { id: 'contacto', label: 'Formulario y contacto' },
+  { id: 'terceros', label: 'Proveedores y más información' },
+];
+---
+<LegalLayout title="Política de cookies Tu Cerrajero Local" description="Política de cookies de Tu Cerrajero Local en Madrid."
+  heading="Política de cookies" path="/legal/politica_cookies"
+  lastUpdated={{ date: '2026-10-06', label: '6 de octubre de 2026' }}
+  intro="Tú eliges si permites la analítica y la medición publicitaria. Rechazarlas no impide consultar la web ni contactar con nosotros." {sections}>
+  <section id="tecnologias">
+    <h2>Qué son las cookies y tecnologías similares</h2>
+    <p>Las cookies son pequeños datos que un sitio guarda en el navegador y puede leer en visitas posteriores. El almacenamiento local conserva información en el dispositivo; el de sesión se limita normalmente a una pestaña. Pueden servir para recordar una preferencia o asociar visitas e interacciones.</p>
+    <p>El responsable de esta web es {legalIdentity.name}, bajo el nombre comercial {legalIdentity.tradeName}. Sus datos de contacto y el tratamiento de datos personales se encuentran en la <a href="/legal/politica_privacidad">política de privacidad</a>.</p>
+  </section>
+  <section id="eleccion">
+    <h2>Elige qué permites</h2>
+    <p>En la primera visita, el aviso ofrece <strong>Aceptar todas</strong>, <strong>Rechazar no necesarias</strong> y <strong>Configurar</strong>. Aceptar y rechazar tienen el mismo nivel de visibilidad. Las categorías opcionales están desactivadas por defecto y puedes elegirlas por separado.</p>
+    <p>Antes de tu elección, y si rechazas las categorías opcionales, no cargamos Google Analytics 4, Microsoft Clarity ni Google Ads. Tampoco enviamos mediciones sin cookies a esos proveedores. Cerrar el panel sin guardar, continuar navegando o hacer scroll no equivale a consentir.</p>
+    <button class="legal-preferences" type="button" data-consent-action="configure" aria-haspopup="dialog" aria-controls="consent-preferences">Configurar cookies</button>
+    <noscript><p>Con JavaScript desactivado no se cargan los proveedores de medición. Para utilizar el panel de preferencias necesitas activarlo.</p></noscript>
+  </section>
+  <section id="categorias">
+    <h2>Las tres categorías de esta web</h2>
+    <h3>Necesarias · Siempre activas</h3>
+    <p>Permiten recordar tu decisión, comunicar sus cambios entre pestañas y evitar que se reactive una autorización antigua si falla el guardado. Se utilizan para estas funciones solicitadas, sin finalidad analítica o publicitaria, y no requieren consentimiento de cookies. No incluyen un permiso general para cualquier tercero.</p>
+    <h3>Analítica · Solo si la aceptas</h3>
+    <p><strong>Google Analytics 4</strong> mide visitas, desplazamientos, clics en enlaces externos y acciones de contacto. <strong>Microsoft Clarity</strong> analiza el uso de la página mediante grabaciones de interacción y mapas de clics y desplazamientos, con enmascaramiento Equilibrado. Los valores del formulario no se incluyen en nuestros eventos y Clarity no se carga en contacto. No usamos Google Signals, User-ID ni <code>clarity.identify</code>.</p>
+    <h3>Medición publicitaria · Solo si la aceptas</h3>
+    <p><strong>Google Ads</strong> utiliza señales de atribución para la medición de publicidad. La personalización permanece denegada; no hemos implementado remarketing ni conversiones mejoradas. Aceptar esta categoría no activa Analytics ni Clarity si has rechazado Analítica.</p>
+  </section>
+  <section id="inventario">
+    <h2>Cookies y almacenamiento de esta integración</h2>
+    <p>La preferencia propia está definida en nuestro código. Para los proveedores indicamos los elementos previstos por su documentación y nuestra configuración; su aparición depende del consentimiento, la visita y el navegador. No es una lista de todas las cookies de Google o Microsoft ni una afirmación de que todas estén instaladas en tu dispositivo.</p>
+    <dl class="storage-list">
+      <div>
+        <dt><code>tcl_consent</code></dt>
+        <dd><strong>Necesarias · Tu Cerrajero Local · Cookie propia.</strong> Guarda la versión de la decisión, si aceptas Analítica y Medición publicitaria, y la fecha. No contiene un identificador de usuario ni datos de contacto.</dd>
+        <dd><strong>Duración:</strong> 365 días desde que guardas tu elección. Se aplica a toda la web (<code>Path=/</code>), con <code>SameSite=Lax</code> y <code>Secure</code> cuando la conexión es HTTPS. No se renueva por el mero hecho de volver a visitar la página.</dd>
+      </div>
+      <div>
+        <dt><code>tcl_consent_blocked</code></dt>
+        <dd><strong>Necesarias · Tu Cerrajero Local · Almacenamiento propio excepcional.</strong> Solo si falla el guardado, una marca impide reutilizar un permiso antiguo. No guarda identidad, categorías ni atribución.</dd>
+        <dd><strong>Duración:</strong> sesión de la pestaña en <code>sessionStorage</code>; si no está disponible, se intenta conservar en la entrada actual del historial. Se elimina al guardar correctamente una nueva decisión. No se crea en el funcionamiento normal.</dd>
+      </div>
+      <div>
+        <dt><code>tcl_consent_signal</code></dt>
+        <dd><strong>Necesarias · Tu Cerrajero Local · Señal técnica en almacenamiento local.</strong> Si el canal habitual de comunicación entre pestañas no está disponible o falla, esta señal avisa de un cambio para que las demás pestañas vuelvan a leer la cookie de consentimiento. Solo contiene el texto fijo <code>changed</code>: no guarda preferencias completas, datos personales ni atribución publicitaria.</dd>
+        <dd><strong>Duración:</strong> efímera; se escribe y se elimina inmediatamente. Si el navegador impide borrarla, puede quedar esa señal constante, pero no se utiliza como permiso ni se lee como decisión al iniciar una página. No es una cookie analítica o publicitaria.</dd>
+      </div>
+      <div>
+        <dt><code>_ga</code> y <code>_ga_…</code></dt>
+        <dd><strong>Analítica · Google Analytics 4 · Cookies del proveedor en el dominio de esta web.</strong> Distinguen navegadores y mantienen información de la sesión para las estadísticas. El sufijo depende de la propiedad de Analytics.</dd>
+        <dd><strong>Duración:</strong> esta integración solicita 365 días, sin renovación automática por visita, aunque el navegador puede limitarla. Es un ajuste del almacenamiento en el navegador, no del plazo de los informes en Google.</dd>
+      </div>
+      <div>
+        <dt><code>_clck</code> y <code>_clsk</code></dt>
+        <dd><strong>Analítica · Microsoft Clarity · Cookies del proveedor en el dominio de esta web.</strong> La primera asocia la navegación a un identificador seudónimo; la segunda agrupa páginas de una misma sesión.</dd>
+        <dd><strong>Duración de referencia del proveedor:</strong> aproximadamente 1 año para <code>_clck</code> y 1 día para <code>_clsk</code>, según su código público y sujeta a restricciones del navegador. Son referencias del proveedor, no plazos comprobados mediante inspección del almacenamiento de esta instalación.</dd>
+      </div>
+      <div>
+        <dt><code>_cltk</code></dt>
+        <dd><strong>Analítica · Microsoft Clarity · Almacenamiento de sesión del proveedor.</strong> Su código público utiliza esta clave para identificar la pestaña en <code>sessionStorage</code>. La duración de referencia se limita a la sesión de la pestaña; su presencia efectiva en esta instalación queda pendiente de inspección.</dd>
+      </div>
+      <div>
+        <dt>Familia <code>_gcl_…</code></dt>
+        <dd><strong>Medición publicitaria · Google Ads · Cookies del proveedor en el dominio de esta web.</strong> Pueden conservar señales del clic publicitario para atribuir resultados. Los nombres y su aparición dependen de la configuración y de cómo llegues a la página.</dd>
+        <dd><strong>Duración:</strong> Google publica 90 días como referencia para esta familia. Nuestra configuración de Google tag solicita 365 días y no renovar por visita; la duración efectiva depende de la cookie y de si admite esos ajustes. No se ha confirmado aún mediante inspección del almacenamiento de esta instalación.</dd>
+      </div>
+      <div>
+        <dt><code>_gcl_ls</code>, si Google lo utiliza</dt>
+        <dd><strong>Medición publicitaria · Google Ads · Almacenamiento local del proveedor.</strong> Google documenta esta clave para información de clics. A diferencia de una cookie, <code>localStorage</code> no tiene una caducidad automática del navegador; su gestión corresponde al proveedor. No hemos verificado un plazo efectivo para esta instalación.</dd>
+      </div>
+    </dl>
+    <p>El proyecto Clarity tiene las cookies desactivadas por defecto. Solo cargamos su script tras aceptar Analítica y entonces comunicamos ese permiso mediante su API de consentimiento; por ello pueden utilizarse cookies analíticas tras tu elección. El almacenamiento publicitario de Clarity permanece denegado.</p>
+    <p>No instalamos indiscriminadamente el catálogo de cookies de terceros de estos proveedores. Las cookies de otros dominios que ya tengas por usar otros servicios no deben confundirse con las creadas por esta web.</p>
+    <p>Para comprobar el almacenamiento concreto puedes consultar las opciones de privacidad o datos del sitio de tu navegador. La duración de una cookie no indica cuánto tiempo conserva el proveedor la información ya recibida; consulta los <a href="/legal/politica_privacidad#conservacion">criterios de conservación de datos</a>.</p>
+  </section>
+  <section id="retirada">
+    <h2>Cambiar o retirar tu consentimiento</h2>
+    <p>Pulsa «Configurar cookies» en esta página o en el footer, cambia las categorías y guarda las preferencias. La elección se comunica a las otras pestañas de esta web. Al retirar un permiso que ya estaba activo, la página puede recargarse para detener el proveedor. En las páginas con formulario no cargamos Google Ads ni Clarity: Google Analytics puede detenerse sin recargar y el texto sin enviar permanece en el formulario, sin guardarlo en almacenamiento propio.</p>
+    <p>Intentamos eliminar las cookies y el almacenamiento accesibles de la categoría retirada. No podemos borrar desde esta web cookies de otros dominios, datos que el navegador no permita modificar ni información que ya haya recibido un proveedor mientras existía consentimiento. La cookie necesaria permanece para recordar el rechazo.</p>
+    <p>También puedes borrar o bloquear datos del sitio desde tu navegador. Si borras la decisión, volverá a aparecer el aviso. Si caduca o deja de ser válida, las categorías opcionales vuelven a estar bloqueadas hasta una nueva elección.</p>
+    <p>Si el navegador impide guardar la preferencia, mostramos un aviso y bloqueamos la medición opcional. Si tampoco permite los mecanismos de respaldo, no podemos asegurar que la decisión se recuerde al navegar o recargar; revisa entonces su configuración.</p>
+  </section>
+  <section id="atribucion">
+    <h2>Identificadores de publicidad en la URL</h2>
+    <p>El etiquetado automático de Google Ads puede añadir <code>gclid</code>, <code>gbraid</code> o <code>wbraid</code> a una URL. Son parámetros de atribución, no cookies. Nuestra aplicación no guarda ni reenvía su valor bruto mediante eventos, etiquetas o almacenamiento propios.</p>
+    <p>Con el consentimiento correspondiente, los proveedores pueden tratar la URL de llegada y sus señales de atribución de forma nativa. No eliminamos esos parámetros ni afirmamos que sean invisibles para ellos. Los eventos de contacto creados por nosotros utilizan la ruta de la página sin parámetros ni contenido del formulario.</p>
+  </section>
+  <section id="contacto">
+    <h2>El formulario y los canales de contacto</h2>
+    <p>Rechazar Analítica y Medición publicitaria no impide llamar, escribir por email o WhatsApp ni utilizar el <a href="/presupuesto/contacto#contact-form">formulario</a>. El envío voluntario a FormSubmit es una función de contacto, no una cookie de analítica, y no utiliza almacenamiento propio para guardar lo que escribes.</p>
+    <p>La información de privacidad del formulario y el consentimiento de cookies son distintos. Los datos de tu consulta se tratan conforme a la <a href="/legal/politica_privacidad#finalidades">política de privacidad</a>, sin requerir que aceptes la medición.</p>
+  </section>
+  <section id="terceros">
+    <h2>Proveedores y más información</h2>
+    <ul>
+      <li><a href="https://policies.google.com/technologies/cookies?hl=es">Cookies y tecnologías de Google</a> y <a href="https://support.google.com/analytics/answer/11397207?hl=es">cookies de Google Analytics 4</a>.</li>
+      <li><a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies">Cookies de Microsoft Clarity</a> y <a href="https://www.microsoft.com/en-us/privacy/privacystatement">privacidad de Microsoft</a>.</li>
+      <li><a href="https://www.aepd.es/recurso-multimedia/guia-sobre-el-uso-de-las-cookies">Información de la AEPD sobre cookies</a>.</li>
+    </ul>
+    <p>La identidad y los papeles de los proveedores, las posibles transferencias fuera del Espacio Económico Europeo y tus derechos se explican en <a href="/legal/politica_privacidad#proveedores">Privacidad</a>. Puedes consultar cualquier duda en <a href={`mailto:${legalIdentity.email}`}>{legalIdentity.email}</a>.</p>
+  </section>
+</LegalLayout>
+<style>
+  .storage-list > div { padding-block: 1rem 1.2rem; border-bottom: 1px solid #d3deeb; }
+  .storage-list > div:first-child { padding-top: 0; }
+  .storage-list dt { margin-top: 0; }
+  .storage-list dd + dd { margin-top: .55rem; }
+</style>

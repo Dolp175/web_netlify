@@ -1,0 +1,130 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import ServiceItem from '../../components/ServiceItem.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  chamberi as page, chamberiNeighborhoods, chamberiNearby,
+  chamberiServices, chamberiFaqs, chamberiSchema,
+} from '../../data/chamberi';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={chamberiSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Chamberí| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Chamberí, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Chamberí"
+    district="Chamberí"
+    introduction="En Tu Cerrajero Local te ayudamos con la apertura de puertas, la reparación y el cambio de cerraduras en Chamberí. Desde resolver un fallo hasta valorar una mejora de seguridad para tu casa, tu comunidad o tu negocio."
+    summary="Servicios en Gaztambide, Arapiles, Trafalgar, Almagro, Ríos Rosas y Vallehermoso."
+    coverageHref="#barrios-chamberi"
+    coverageLabel="Ver cobertura y distritos cercanos"
+  />
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#barrios-chamberi">Cobertura en Chamberí</a>
+      <a href="#servicios-chamberi">Apertura, reparación y cambio</a>
+      <a href="#seguridad-chamberi">Mejoras de seguridad</a>
+      <a href="#dudas-chamberi">Preguntas frecuentes</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="barrios-chamberi" title="Servicios en todos los barrios de Chamberí" wide>
+    <p class="intro coverage-intro">Atendemos avisos en los seis barrios del distrito, tanto en puertas particulares como en accesos de comunidades y negocios.</p>
+    <div class="coverage-layout">
+      <div class="district-neighborhoods">
+        <NeighborhoodCoverage id="chamberi-coverage" neighborhoods={chamberiNeighborhoods} />
+      </div>
+      <CoverageGroup group={chamberiNearby} sectionId="barrios-chamberi" />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="servicios-chamberi" title="Abrir la puerta, recuperar el cierre o renovar las llaves" tone="light" wide>
+    <p class="intro">Cuéntanos qué ha pasado y si puedes abrir y cerrar. Así orientamos la consulta hacia el trabajo que necesitas, sin dar por hecho que hay que cambiar todo el mecanismo.</p>
+    <ul class="service-options">
+      {chamberiServices.map(service => <li><ServiceItem service={service} /></li>)}
+    </ul>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="seguridad-chamberi" title="Mejorar la seguridad y organizar los accesos" wide>
+    <p class="intro">También puedes consultarnos cuando la cerradura funciona, pero quieres mejorar el cierre o gestionar de otra forma las llaves. Antes de elegir, revisamos qué hay instalado y qué necesitas conseguir.</p>
+    <div class="access-options">
+      <article>
+        <span class="access-icon"><Icon name="lock" /></span>
+        <h3>La puerta de tu vivienda o local</h3>
+        <p>Valoramos el bombillo, la cerradura y la posibilidad de incorporar un cerrojo adicional. La propuesta debe encajar con la puerta y con la mejora que buscas.</p>
+        <p>Si prefieres un acceso con móvil o código, puedes consultar las <a href="/servicios/cerraduras_inteligentes">cerraduras inteligentes</a>. Las funciones y la compatibilidad dependen del sistema elegido.</p>
+      </article>
+      <article>
+        <span class="access-icon"><Icon name="key" /></span>
+        <h3>Las llaves de la comunidad o la oficina</h3>
+        <p>El portal, el garaje, los trasteros o los despachos pueden requerir permisos distintos. Un <a href="/servicios/amaestramiento_de_bombillos">amaestramiento de bombillos</a> permite planificar qué puertas abre cada llave.</p>
+        <p>Conviene identificar los accesos comunes y los privados, y revisar los bombillos existentes antes de decidir qué se puede conservar o sustituir.</p>
+      </article>
+    </div>
+    <aside class="community-note" aria-labelledby="comunidades-chamberi">
+      <Icon name="building" />
+      <div>
+        <h3 id="comunidades-chamberi">¿Gestionas una comunidad en Chamberí?</h3>
+        <p>La administración puede pasarnos el aviso y un contacto de la finca para coordinar la intervención. Consulta cómo trabajamos con <a href="/servicios/cerrajero_administradores_de_fincas">administradores de fincas y comunidades</a> o <a href="/presupuesto/contacto">solicita presupuesto</a> para la reparación o mejora que estéis valorando.</p>
+      </div>
+    </aside>
+  </ServiceContentSection>
+
+  <FaqSection
+    items={chamberiFaqs}
+    id="dudas-chamberi"
+    title="Dudas sobre cerrajería en Chamberí"
+    introduction="Cobertura en Olavide, refuerzos de la puerta y cambios en cerraduras comunitarias."
+  />
+  <FinalCta
+    title="Hablemos de lo que necesita tu cerradura"
+    description="Llámanos o escríbenos por WhatsApp con la dirección en Chamberí y el motivo de la consulta. Te explicamos la solución y el presupuesto antes de realizar el trabajo."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 54rem; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .coverage-layout { display: grid; gap: 1.75rem; }
+  .district-neighborhoods { min-width: 0; }
+  .service-options { display: grid; gap: 1rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  .service-options li { min-width: 0; }
+  .service-options :global(.service-item > a) { color: inherit; text-decoration: none; }
+  .access-options { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+  .access-options article { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-content: start; gap: .75rem; padding-top: 1.25rem; border-top: 2px solid #2368df; }
+  .access-icon { display: grid; place-items: center; width: 36px; height: 36px; background: #edf3fc; color: #2368df; border-radius: 5px; }
+  .access-icon :global(.icon) { --icon-size: 25px; }
+  .access-options h3 { align-self: center; color: #10243e; font-size: 1.1rem; font-weight: 700; line-height: 1.4; }
+  .access-options p { grid-column: 1 / -1; font-size: .93rem; line-height: 1.7; }
+  .access-options p + p { margin: 0; }
+  .community-note { display: flex; align-items: flex-start; gap: .8rem; margin-top: 1.5rem; padding: 1.15rem; background: #f3f6fa; border-left: 3px solid #2368df; border-radius: 0 6px 6px 0; }
+  .community-note > :global(.icon) { --icon-size: 24px; margin-top: .1rem; color: #2368df; }
+  .community-note h3 { color: #10243e; font-size: .98rem; font-weight: 700; line-height: 1.5; margin-bottom: .4rem; }
+  .community-note p { font-size: .89rem; line-height: 1.7; }
+  @media(min-width: 960px) {
+    .coverage-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .district-neighborhoods :global(.neighborhood-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .service-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .access-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+    .community-note { margin-top: 2rem; }
+  }
+</style>

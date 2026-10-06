@@ -1,0 +1,91 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import TerritoryGroups from '../../components/TerritoryGroups.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+
+// Denominación y categorías: Plan Marco municipal, apartado 2.1.
+// https://www.paracuellosdejarama.es/sites/default/files/repositorio-archivos/plan_marco%5B1%5D.pdf
+// Cobertura y conexiones: https://crtm.es/media/n0wif03x/serie_6_paracuellosjarama_plano.pdf
+// El slug y la metadata histórica mantienen «del Jarama»; el texto usa el nombre municipal.
+const coverage = [
+  { title: 'Casco y Miramadrid', places: ['Casco urbano', 'Miramadrid'] },
+  { title: 'Urbanizaciones', places: ['Altos de Jarama', 'Los Berrocales de Jarama'] },
+  { title: 'Pedanía', places: ['Belvis de Jarama'] },
+];
+const seo = {
+  name: 'Paracuellos de Jarama', slug: 'paracuellos-del-jarama', title: 'Cerrajero Paracuellos del Jarama',
+  description: 'Cerrajero en Paracuellos del Jarama, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',
+  areas: coverage.flatMap(group => group.places),
+};
+const changes = [
+  { icon: 'door' as const, title: 'Cambiar las llaves de casa', description: 'Después de una mudanza o de perder una llave, puedes sustituir el bombillo para que las llaves anteriores dejen de abrir. Para mejorar el cierre, te orientamos sobre las opciones adecuadas para tu puerta.', links: [{ label: 'Cambio de cerraduras y bombillos', href: '/servicios/cambio_de_cerradura' }] },
+  { icon: 'building' as const, title: 'Una reparación en la comunidad', description: 'Para una avería en el portal o en otra puerta común, la administración puede encargarnos el trabajo y darnos el contacto de quien nos atenderá en la finca. Coordinamos la intervención directamente con esa persona.', links: [{ label: 'Administradores y comunidades', href: '/servicios/cerrajero_administradores_de_fincas' }] },
+  { icon: 'lock' as const, title: 'Organizar los accesos de un negocio', description: 'Puedes asignar a cada llave determinados accesos mediante un amaestramiento, o consultar una cerradura inteligente. Para preparar la instalación, comprobamos las cerraduras y concretamos quién podrá abrir cada puerta.', links: [{ label: 'Amaestramiento de bombillos', href: '/servicios/amaestramiento_de_bombillos' }, { label: 'Cerraduras inteligentes', href: '/servicios/cerraduras_inteligentes' }] },
+];
+const faqs = [
+  { question: 'He perdido una llave, pero tengo otra copia. ¿Necesito abrir la puerta?', answerHtml: '<p>Si puedes entrar con la copia, no necesitas una apertura. En ese caso, puedes solicitar un cambio de bombillo para que la llave perdida deje de abrir. Comprobamos si puede sustituirse sin cambiar el resto de la cerradura.</p>' },
+  { question: '¿Podéis revisar más de una cerradura en la misma vivienda?', answerHtml: '<p>Sí. Al solicitar el servicio, cuéntanos qué puertas necesitan atención y qué ocurre en cada una. Podemos valorar una reparación o un cambio en cada cerradura y explicarte el trabajo y su presupuesto.</p>' },
+];
+---
+
+<MunicipalLayout {...seo}>
+  <MunicipalMasthead light place="Paracuellos de Jarama" title="Cerrajero en Paracuellos de Jarama" introduction="¿La puerta no abre o necesitas cambiar la cerradura? Atendemos viviendas, comunidades y negocios de Paracuellos de Jarama, desde una llave perdida hasta una instalación programada." />
+  <nav class="m-index" aria-label="Contenido de esta página"><div class="page-width">
+    <a href="#averias-paracuellos">Puertas y averías</a>
+    <a href="#cobertura-paracuellos">Dónde trabajamos</a>
+    <a href="#cambios-paracuellos">Cambios e instalaciones</a>
+  </div></nav>
+
+  <section id="averias-paracuellos" class="m-section" aria-labelledby="averias-title">
+    <div class="page-width m-split">
+      <div>
+        <p class="m-label">APERTURA DE PUERTAS</p>
+        <h2 id="averias-title">Si la llave se ha quedado dentro o no puedes abrir</h2>
+        <p>Las llaves olvidadas en casa, una llave dañada o una cerradura atascada pueden dejarte fuera. Comprobamos el estado de la puerta y la cerradura para valorar la apertura.</p>
+        <p>Si además hay una avería, una vez abierta la puerta valoramos si la cerradura necesita reparación o algún recambio. El presupuesto se concreta antes de realizar el trabajo.</p>
+        <a class="m-link" href="/servicios/apertura_de_puerta">Consultar la apertura de una puerta <Icon name="arrow" /></a>
+      </div>
+      <aside class="m-panel m-tint" aria-labelledby="reparacion-title">
+        <Icon name="tools" />
+        <h3 id="reparacion-title">¿Puedes entrar, pero la cerradura falla?</h3>
+        <p>Si cuesta girar la llave o cerrar la puerta, puedes solicitar una reparación antes de que el mecanismo se bloquee. Valoramos si la cerradura puede repararse o necesita algún recambio.</p>
+        <a class="m-link" href="/servicios/reparacion_de_cerraduras">Reparación de cerraduras <Icon name="arrow" /></a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="cobertura-paracuellos" class="m-section m-light" aria-labelledby="cobertura-title">
+    <div class="page-width">
+      <header class="m-heading">
+        <p class="m-label">COBERTURA MUNICIPAL</p>
+        <h2 id="cobertura-title">Del casco urbano a las urbanizaciones y Belvis</h2>
+        <p>Trabajamos en el casco de Paracuellos y en Miramadrid, así como en Altos de Jarama, Los Berrocales de Jarama y la pedanía de Belvis de Jarama. Atendemos aperturas, averías y cambios de cerradura en estas zonas del municipio.</p>
+      </header>
+      <TerritoryGroups groups={coverage} />
+      <nav class="m-nearby" aria-label="Municipios próximos a Paracuellos de Jarama">
+        <span>Servicio también en</span>
+        <a href="/municipios/torrejon-de-ardoz">Torrejón de Ardoz <Icon name="arrow" /></a>
+        <a href="/municipios/san-sebastian-de-los-reyes">San Sebastián de los Reyes <Icon name="arrow" /></a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="cambios-paracuellos" class="m-section" aria-labelledby="cambios-title">
+    <div class="page-width">
+      <header class="m-heading">
+        <p class="m-label">VIVIENDA, FINCA O NEGOCIO</p>
+        <h2 id="cambios-title">Cambios y reparaciones en viviendas, fincas y negocios</h2>
+        <p>Además de las aperturas, puedes consultarnos por una cerradura nueva, las puertas de la comunidad o las llaves del local.</p>
+      </header>
+      <PropertyServiceList groups={changes} />
+      <a class="m-link" href="/presupuesto/contacto">Dejar una consulta sobre el trabajo <Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} id="dudas-paracuellos" title="Consultas sobre las cerraduras de casa" introduction="Qué hacer si pierdes una llave y cómo solicitar la revisión de varias cerraduras." />
+  <FinalCta title="Cerrajería en Paracuellos de Jarama" description="Habla con el responsable del servicio por teléfono o escribe por WhatsApp. Consulta y presupuesto sin compromiso." />
+</MunicipalLayout>

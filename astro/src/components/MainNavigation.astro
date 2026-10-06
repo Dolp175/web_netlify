@@ -1,6 +1,10 @@
 ---
 import Icon from './Icon.astro';
 import { navigationGroups } from '../data/navigation';
+import { navigationHref } from '../utils/navigationHref';
+interface Props { internalNavigation?: boolean; }
+const { internalNavigation = false } = Astro.props;
+const hrefFor = (href: string) => navigationHref(href, Astro.site, internalNavigation);
 ---
 <nav aria-label="Navegación principal" class="main-navigation">
   <div class="page-width navigation-inner">
@@ -9,16 +13,18 @@ import { navigationGroups } from '../data/navigation';
         <summary>{group.label}<Icon name="chevron" /></summary>
         <div class="navigation-dropdown">
           <p>{group.label}</p>
-          <ul>{group.links.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+          <ul>{group.links.map(link => <li><a href={hrefFor(link.href)}>{link.label}</a></li>)}</ul>
         </div>
       </details>
     ))}
-    <a href="https://tucerrajerolocal.com/presupuesto/contacto">Contacto</a>
-    <a href="https://tucerrajerolocal.com/blog/indice">Blog</a>
+    <a href={hrefFor('/presupuesto/contacto')}>Contacto</a>
+    <a href={hrefFor('/blog/indice')}>Blog</a>
   </div>
 </nav>
 <script>
+  import { initNavigationViewport } from '../scripts/navigationViewport';
   const navigation = document.querySelector<HTMLElement>('.main-navigation');
+  if (navigation) initNavigationViewport(navigation);
   const groups = navigation?.querySelectorAll<HTMLDetailsElement>('details');
   document.addEventListener('click', (event) => {
     if (event.target instanceof Node && !navigation?.contains(event.target)) {

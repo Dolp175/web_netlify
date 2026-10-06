@@ -1,0 +1,82 @@
+---
+import Icon from './Icon.astro';
+import FooterLinkGroup from './FooterLinkGroup.astro';
+import { business } from '../data/business';
+import { services } from '../data/services';
+import { coverageGroups } from '../data/coverage';
+import { navigationHref } from '../utils/navigationHref';
+interface Props { internalNavigation?: boolean; }
+const { internalNavigation = false } = Astro.props;
+const hrefFor = (href: string) => navigationHref(href, Astro.site, internalNavigation);
+const linkFor = (link: { label: string; href: string }) => ({ ...link, href: hrefFor(link.href) });
+const serviceLinks = [
+  ...services.map(service => ({ label: service.title, href: service.href })),
+  { label: 'Administradores y comunidades', href: '/servicios/cerrajero_administradores_de_fincas' },
+];
+const legalLinks = [
+  { label: 'Aviso legal', href: '/legal/aviso_legal' },
+  { label: 'Política de privacidad', href: '/legal/politica_privacidad' },
+  { label: 'Política de cookies', href: '/legal/politica_cookies' },
+];
+---
+<!-- Organización de identidad, contacto y enlaces inspirada en paginasamedida/Footer.astro. -->
+<footer class="site-footer">
+  <div class="page-width">
+    <div class="footer-grid">
+      <div class="footer-identity">
+        <a class="footer-brand" href="/">{business.name}</a>
+        <div class="footer-contact">
+          <a href={business.phoneHref} aria-label={`Llamar al ${business.phone}`}><Icon name="phone" />{business.phone}</a>
+          <a href={business.whatsappHref}><Icon name="whatsapp" />WhatsApp</a>
+          <p><Icon name="clock" /><span>Todos los días<br />7:00–24:00</span></p>
+        </div>
+        <nav class="general-links" aria-label="Enlaces de contacto y blog">
+          <a href={hrefFor('/presupuesto/contacto')}>Contacto<Icon name="arrow" /></a>
+          <a href={hrefFor('/blog/indice')}>Blog<Icon name="arrow" /></a>
+        </nav>
+      </div>
+      <div class="footer-services"><FooterLinkGroup title="Servicios" links={serviceLinks.map(linkFor)} /></div>
+      {coverageGroups.map(group => <FooterLinkGroup title={group.title} links={group.featured.slice(0, 4).map(linkFor)} />)}
+    </div>
+    <div class="footer-bottom">
+      <p>© {new Date().getFullYear()} {business.name}</p>
+      <nav aria-label="Información legal">
+        {legalLinks.map(link => <a href={hrefFor(link.href)}>{link.label}</a>)}
+        <button class="footer-cookies" type="button" data-consent-action="configure" aria-haspopup="dialog" aria-controls="consent-preferences">Configurar cookies</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { background: #0c1d32; color: #bccbdd; padding-top: 2rem; }
+  .footer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; padding-bottom: 1.75rem; }
+  .footer-identity, .footer-services { grid-column: 1 / -1; }
+  .footer-brand { display: inline-block; color: white; font-size: 1.25rem; font-weight: 700; letter-spacing: -.03em; }
+  .footer-contact { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 1rem; margin-top: .65rem; }
+  .footer-contact a, .footer-contact p { display: flex; gap: .6rem; align-items: center; min-height: 44px; font-size: .85rem; }
+  .footer-contact p { grid-column: 1 / -1; line-height: 1.5; margin-block: .25rem; }
+  .footer-contact :global(.icon) { --icon-size: 18px; color: #8ab6ff; }
+  .general-links { display: flex; gap: 1.5rem; margin-top: .5rem; }
+  .general-links a { display: flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .85rem; color: #fff; }
+  .general-links :global(.icon) { --icon-size: 14px; color: #8ab6ff; }
+  .footer-bottom { border-top: 1px solid #2c3e55; padding-block: 1rem; font-size: .75rem; }
+  .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .5rem; }
+  .footer-bottom a, .footer-cookies { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-cookies { font: inherit; color: inherit; cursor: pointer; }
+  .footer-cookies:hover { color: white; text-decoration: underline; text-underline-offset: 4px; }
+  .footer-cookies:focus-visible { outline: 3px solid #438bff; outline-offset: 4px; }
+  a:hover { color: white; text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 640px) {
+    .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .footer-services { grid-column: auto; }
+    .footer-contact { max-width: 26rem; }
+  }
+  @media (min-width: 960px) {
+    .site-footer { padding-top: 2.5rem; }
+    .footer-grid { grid-template-columns: 1.3fr 1.2fr .8fr .8fr; gap: 2rem; padding-bottom: 2rem; }
+    .footer-identity { grid-column: auto; }
+    .footer-contact { grid-template-columns: 1fr; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .footer-bottom nav { margin: 0; }
+  }
+</style>

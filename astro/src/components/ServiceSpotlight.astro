@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+import type { Service } from '../data/services';
+
+interface Props {
+  primary: Service & { situations?: readonly string[] };
+  secondary: readonly Service[];
+  primaryLinkLabel?: string;
+}
+const { primary, secondary, primaryLinkLabel = 'Consultar este servicio' } = Astro.props;
+---
+
+<!-- Jerarquía editorial de BlogCards.astro (paginasamedida): un servicio destacado
+     y otros complementarios. Sin imponer un número fijo de servicios a la página. -->
+<div class="service-spotlight">
+  <a class="spotlight-primary" href={primary.href}>
+    <span class="service-symbol"><Icon name={primary.icon} /></span>
+    <h3>{primary.title}</h3>
+    <p>{primary.description}</p>
+    {primary.situations && <ul>{primary.situations.map(situation => <li><span aria-hidden="true"></span>{situation}</li>)}</ul>}
+    <span class="service-link">{primaryLinkLabel} <Icon name="arrow" /></span>
+  </a>
+  <div class="spotlight-secondary">
+    {secondary.map(service => <a href={service.href}>
+      <span class="service-symbol"><Icon name={service.icon} /></span>
+      <div><h3>{service.title}</h3><p>{service.description}</p></div>
+      <Icon name="arrow" class="service-arrow" />
+    </a>)}
+  </div>
+</div>
+
+<style>
+  .service-spotlight { display: grid; gap: 1rem; }
+  a { display: block; color: #10243e; border: 1px solid #cfdae8; border-radius: 8px; text-decoration: none; transition: border-color .15s ease, background-color .15s ease; }
+  a:hover { border-color: #2368df; }
+  a:focus-visible { outline: 3px solid #2368df; outline-offset: 4px; }
+  .spotlight-primary { display: flex; flex-direction: column; align-items: flex-start; padding: 1.35rem; background: #edf3fc; border-top: 3px solid #2368df; }
+  .service-symbol { display: flex; color: #1958c3; }
+  .service-symbol :global(.icon) { --icon-size: 29px; }
+  h3 { font-size: 1.16rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+  p { margin-top: .6rem; color: #52647b; font-size: .93rem; line-height: 1.7; }
+  .spotlight-primary h3 { margin-top: .85rem; font-size: 1.45rem; }
+  ul { display: grid; gap: .5rem; margin: 1rem 0 1.25rem; padding: 0; list-style: none; }
+  li { display: flex; align-items: baseline; gap: .55rem; color: #244669; font-size: .84rem; line-height: 1.5; }
+  li > span { width: 5px; height: 5px; flex-shrink: 0; background: #2368df; border-radius: 50%; }
+  .service-link { display: inline-flex; align-items: center; gap: .7rem; margin-top: auto; color: #1958c3; font-size: .83rem; font-weight: 700; }
+  .service-link :global(.icon), :global(.service-arrow) { --icon-size: 18px; }
+  .spotlight-secondary { display: grid; gap: 1rem; }
+  .spotlight-secondary a { display: grid; grid-template-columns: 29px minmax(0, 1fr); align-content: start; gap: .85rem; padding: 1.25rem; background: white; }
+  .spotlight-secondary :global(.service-arrow) { grid-column: 2; color: #1958c3; }
+  @media(min-width: 800px) {
+    .service-spotlight { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.4rem; }
+    .spotlight-primary { padding: 1.75rem; }
+    .spotlight-primary h3 { font-size: 1.7rem; }
+    .spotlight-secondary a { grid-template-columns: 29px minmax(0, 1fr) 18px; padding: 1.5rem; gap: 1.1rem; }
+    .spotlight-secondary :global(.service-arrow) { grid-column: 3; align-self: center; }
+  }
+  @media(prefers-reduced-motion: reduce) { a { transition: none; } }
+</style>

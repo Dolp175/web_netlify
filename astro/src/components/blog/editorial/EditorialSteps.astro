@@ -1,0 +1,35 @@
+---
+interface Props {
+  title?: string;
+  items: { title: string; description: string }[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<div class="editorial-block editorial-steps" data-editorial>
+  {title && <p class="steps-title"><strong>{title}</strong></p>}
+  <ol role="list">
+    {items.map((item, index) => (
+      <li>
+        <span class="step-number" aria-hidden="true">{index + 1}</span>
+        <div class="step-copy">
+          <p class="step-title"><strong>{item.title}</strong></p>
+          <p class="step-description">{item.description}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .editorial-steps { margin-block: 2rem; }
+  .steps-title { margin: 0 0 1rem; color: #10243e; font-size: 1.1rem; line-height: 1.5; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .85rem; padding-block: 1rem; border-top: 1px solid #dce4ef; }
+  li:last-child { border-bottom: 1px solid #dce4ef; }
+  .step-number { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #c4d6ef; border-radius: 50%; background: #edf4ff; color: #174fad; font-size: .9rem; font-weight: 700; }
+  .step-title { margin: .1rem 0 .35rem; color: #10243e; font-size: 1rem; line-height: 1.5; }
+  .step-description { margin: 0; color: #43556d; font-size: .96rem; line-height: 1.7; overflow-wrap: anywhere; }
+  @media (min-width: 640px) { li { gap: 1.15rem; padding-block: 1.2rem; } }
+</style>

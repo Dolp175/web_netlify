@@ -1,0 +1,52 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import TerritoryGroups from '../../components/TerritoryGroups.astro';
+import ServiceSpotlight from '../../components/ServiceSpotlight.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Fuentes municipales: zonas residenciales y urbanizaciones, sin atribuirles un mismo rango.
+// https://ayuntamientoboadilladelmonte.org/boadilla-actualidad/noticias/comienza-la-campana-de-reposicion-de-arbolado-viario-en-boadilla
+// https://www.ayuntamientoboadilladelmonte.org/sites/default/files/documentos/empleo/planproteccioncivil2.pdf
+const groups = [
+ {title:'Casco y zonas residenciales',places:['Casco histórico','Sector B','Viñas Viejas']},
+ {title:'Urbanizaciones',places:['Las Lomas','Montepríncipe','Valdepastores']},
+];
+const areas = groups.flatMap(group => group.places);
+const seo = {name:'Boadilla del Monte',slug:'boadilla-del-monte',title:'Cerrajero Boadilla del Monte',description:'Cerrajero en Boadilla del Monte, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',areas};
+const opening = {title:'Apertura de puertas',icon:'door' as const,description:'Si te has quedado fuera de casa o del negocio, atendemos aperturas por llaves perdidas, olvidadas dentro o rotas. Revisamos la puerta para concretar el trabajo.',href:'/servicios/apertura_de_puerta',situations:['Puerta cerrada con las llaves dentro','Pérdida de la llave de entrada','Cerradura bloqueada']};
+const services = [
+ {title:'Cambiar la cerradura o el bombillo',icon:'lock' as const,description:'Después de una mudanza o pérdida de llaves, puedes solicitar un cambio para que las antiguas dejen de abrir. Si quieres mejorar el cierre de la puerta, te orientamos sobre las opciones disponibles.',href:'/servicios/cambio_de_cerradura'},
+ {title:'Reparar un mecanismo que falla',icon:'tools' as const,description:'Si notas resistencia al girar la llave o la puerta no queda bien cerrada, revisamos la avería. Puede bastar con una reparación sin cambiar toda la cerradura.',href:'/servicios/reparacion_de_cerraduras'},
+];
+const faqs = [
+ {question:'¿Podéis revisar la puerta de casa y un acceso comunitario en la misma consulta?',answerHtml:'<p>Sí. Puedes plantearnos ambos trabajos, indicando cuál corresponde a la vivienda y cuál a la comunidad. Para la puerta común necesitaremos concretar la intervención con la persona de contacto de la finca o con su administrador.</p>'},
+ {question:'¿Es mejor cambiar todas las cerraduras si quiero usar menos llaves?',answerHtml:'<p>No necesariamente. Primero hay que definir qué puertas quieres abrir con cada llave y comprobar los bombillos instalados. A partir de ahí se puede estudiar un <a href="/servicios/amaestramiento_de_bombillos">amaestramiento</a> y determinar qué cambios requiere.</p>'},
+ {question:'¿Una cerradura inteligente se puede instalar sobre la que ya tengo?',answerHtml:'<p>Algunos sistemas aprovechan parte de la instalación existente; otros requieren cambios. Hay que revisar la puerta, el bombillo y el dispositivo que te interesa antes de confirmar la instalación. Puedes consultarlo sin haber comprado todavía el sistema.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalMasthead light place="Boadilla del Monte" title="Cerrajero en Boadilla del Monte" introduction="Apertura de puertas, reparación y cambio de cerraduras para viviendas, comunidades y empresas de Boadilla del Monte. Atendemos averías y trabajos programados, con presupuesto previo.">
+  <nav slot="aside" class="local-index" aria-label="Contenido de esta página"><a href="#servicios-boadilla">Resolver un problema con la puerta <Icon name="arrow" /></a><a href="#cobertura-boadilla">Casco, sectores y urbanizaciones <Icon name="arrow" /></a><a href="#accesos-boadilla">Organizar varios accesos <Icon name="arrow" /></a></nav>
+ </MunicipalMasthead>
+ <section class="m-section" id="servicios-boadilla" aria-labelledby="servicios-title"><div class="page-width"><header class="m-heading"><p class="m-label">AVERÍAS Y CAMBIOS PROGRAMADOS</p><h2 id="servicios-title">Aperturas y trabajos en la cerradura de entrada</h2><p>Puedes llamarnos si la puerta no abre o no cierra bien, o consultarnos si estás pensando en cambiar la cerradura.</p></header><ServiceSpotlight primary={opening} secondary={services} primaryLinkLabel="Solicitar una apertura" /></div></section>
+ <section class="m-section m-light" id="cobertura-boadilla" aria-labelledby="cobertura-title"><div class="page-width">
+  <div class="m-split"><header><p class="m-label">COBERTURA EN BOADILLA</p><h2 id="cobertura-title">Servicio en el casco, los sectores y las urbanizaciones</h2></header><p>Trabajamos en Boadilla del Monte, incluidos Sector B, Viñas Viejas, Las Lomas, Montepríncipe y Valdepastores. La cobertura incluye puertas particulares, portales y accesos de negocios.</p></div>
+  <TerritoryGroups {groups} />
+  <nav class="m-nearby" aria-label="Municipios próximos a Boadilla"><span>Municipios próximos</span><a href="/municipios/majadahonda">Majadahonda <Icon name="arrow" /></a><a href="/municipios/pozuelo-de-alarcon">Pozuelo de Alarcón <Icon name="arrow" /></a></nav>
+ </div></section>
+ <section class="m-section" id="accesos-boadilla" aria-labelledby="accesos-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">VIVIENDAS, FINCAS Y NEGOCIOS</p><h2 id="accesos-title">Organizar el acceso a varias puertas</h2><p>Además de resolver averías, podemos preparar cambios en las llaves o en la forma de acceder. Conviene partir de las puertas que utilizas y de quién necesita abrir cada una.</p></header>
+  <div class="m-pair"><article class="m-rule"><h3>Accesos comunes e individuales</h3><p>Un amaestramiento permite combinar accesos comunes e individuales. Comprobamos los bombillos para saber cómo se puede configurar y qué sustituciones hacen falta.</p><a class="m-link" href="/servicios/amaestramiento_de_bombillos">Estudiar un amaestramiento <Icon name="arrow" /></a></article><article class="m-rule"><h3>Cambiar la forma de abrir</h3><p>Si estás pensando en una cerradura inteligente, revisamos la instalación y las funciones que te interesan. No todas las puertas ni todos los sistemas admiten las mismas opciones.</p><a class="m-link" href="/servicios/cerraduras_inteligentes">Consultar instalación de cerraduras inteligentes <Icon name="arrow" /></a></article></div>
+  <aside class="community-line"><Icon name="building" /><div><h3>Nos coordinamos con la comunidad</h3><p>El administrador nos traslada el problema y nos facilita una persona de contacto en la finca. Organizamos directamente con ella la intervención para reducir las gestiones de seguimiento del administrador.</p></div><a href="/servicios/cerrajero_administradores_de_fincas">Servicio para comunidades <Icon name="arrow" /></a></aside>
+  <p>Si quieres preparar un trabajo en una vivienda, local u oficina, puedes enviar tu consulta mediante el <a href="/presupuesto/contacto">formulario de presupuesto</a>.</p>
+ </div></section>
+ <FaqSection items={faqs} id="dudas-boadilla" title="Consultas sobre puertas particulares y compartidas" introduction="Aclaramos cómo plantear varios trabajos y qué conviene comprobar antes de cambiar las llaves o la forma de abrir." />
+ <FinalCta title="¿Qué necesitas resolver en Boadilla del Monte?" description="Contacta por teléfono o WhatsApp para consultar tu puerta. Atención directa y presupuesto sin compromiso antes de realizar el trabajo." />
+</MunicipalLayout>
+<style>
+ .local-index{display:grid}.local-index a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;border-bottom:1px solid #c6d5e8;color:#1958c3;font-weight:600;font-size:.85rem}.local-index :global(.icon){--icon-size:18px}
+ .community-line{display:grid;gap:1rem;margin-top:2rem;padding:1.4rem;background:#edf3fc;border-left:3px solid #2368df}.community-line > :global(.icon){--icon-size:30px;color:#1958c3}.community-line a{display:flex;align-items:center;gap:1rem;min-height:44px;font-size:.87rem;font-weight:600}.community-line a :global(.icon){--icon-size:18px}
+ @media(min-width:960px){.community-line{grid-template-columns:36px minmax(0,1fr) minmax(180px,.35fr);align-items:center;padding:1.6rem;gap:1.5rem}}
+</style>

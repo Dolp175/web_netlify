@@ -1,0 +1,89 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import LocalServiceLinks from '../../components/LocalServiceLinks.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { business } from '../../data/business';
+import {
+  vicalvaro as page, vicalvaroNeighborhoods, vicalvaroServices,
+  vicalvaroProperties, vicalvaroNearby, vicalvaroFaqs, vicalvaroSchema,
+} from '../../data/vicalvaro';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={vicalvaroSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Vicálvaro| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Vicálvaro, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Vicálvaro"
+    district="Vicálvaro"
+    introduction="Servicio de cerrajería en Vicálvaro para abrir una puerta bloqueada, reparar una avería o cambiar la cerradura. Atendemos viviendas, comunidades y comercios. Puedes llamarnos por una urgencia o consultarnos si quieres cambiar las llaves o mejorar el cierre de la puerta."
+    summary="Cobertura en los cuatro barrios del distrito. Atención directa para averías y trabajos programados en puertas particulares y comunitarias."
+    coverageHref="#barrios-vicalvaro"
+    coverageLabel="Consultar los barrios atendidos"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#servicios-vicalvaro">Apertura y cerraduras</a>
+      <a href="#barrios-vicalvaro">Barrios y cobertura</a>
+      <a href="#inmuebles-vicalvaro">Viviendas y comunidades</a>
+      <a href="#dudas-vicalvaro">Dudas antes del trabajo</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="servicios-vicalvaro" title="Desde una apertura urgente hasta el cambio de cerradura" wide>
+    <p class="intro">Si te has quedado fuera, la llave empieza a atascarse o quieres cambiar las llaves, podemos revisar qué necesita la puerta.</p>
+    <LocalServiceLinks items={vicalvaroServices} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="barrios-vicalvaro" title="Cerrajería en los cuatro barrios de Vicálvaro" tone="light" wide>
+    <p class="intro coverage-intro">Puedes solicitar aperturas, reparaciones y nuevas instalaciones en cualquiera de estos barrios, tanto para una vivienda como para una comunidad o un negocio.</p>
+    <div class="coverage-layout">
+      <NeighborhoodCoverage id="vicalvaro-coverage" neighborhoods={vicalvaroNeighborhoods} />
+      <CoverageGroup group={vicalvaroNearby} sectionId="barrios-vicalvaro" />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="inmuebles-vicalvaro" title="Puertas de vivienda y accesos de uso compartido" wide>
+    <p class="intro">Además de la puerta de casa, atendemos cerraduras de portales y accesos a negocios. Si varias personas necesitan acceder a distintas zonas, te ayudamos a organizar qué puertas puede abrir cada una.</p>
+    <PropertyServiceList groups={vicalvaroProperties} />
+  </ServiceContentSection>
+
+  <FaqSection
+    items={vicalvaroFaqs}
+    id="dudas-vicalvaro"
+    title="Preguntas sobre aperturas y cambios de llaves"
+    introduction="Qué ocurre con la cerradura después de una apertura y qué conviene comprobar antes de organizar las llaves de una comunidad."
+  />
+  <FinalCta
+    title="¿Buscas un cerrajero en Vicálvaro?"
+    description="Contacta por teléfono o WhatsApp para solicitar una apertura, reparar una cerradura o consultar una instalación. Te explicamos el trabajo y el presupuesto antes de empezar."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 56rem; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .coverage-layout { display: grid; gap: 1.75rem; }
+  .coverage-layout :global(.neighborhood-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media(min-width: 960px) {
+    .coverage-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  }
+</style>

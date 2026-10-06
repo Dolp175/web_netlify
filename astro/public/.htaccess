@@ -1,0 +1,65 @@
+# Tu Cerrajero Local: URLs publicas sin extension ni slash final.
+# Apache 2.4, document root = dist. Ver docs/raiola-routing-audit.md.
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+RewriteEngine On
+
+# Consolidacion editorial. Inactiva mientras el destino siga fuera del build.
+# BEGIN blog-legacy-redirects
+RewriteCond %{DOCUMENT_ROOT}/blog/mejores-bombines.html -f
+RewriteRule ^blog/mejores-bombines-2024(?:\.html|/)?$ https://tucerrajerolocal.com/blog/mejores-bombines [R=301,L]
+# END blog-legacy-redirects
+
+# Home: THE_REQUEST evita redirigir la resolucion interna de DirectoryIndex.
+RewriteCond %{THE_REQUEST} \s/+index(?:\.html|/)?[?\s]
+RewriteRule ^index(?:\.html|/)?$ https://tucerrajerolocal.com/ [R=301,L]
+
+# .html solicitado por el cliente; nunca la reescritura interna de una URL limpia.
+RewriteCond %{THE_REQUEST} \s/+[^?\s]*\.html[?\s]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.+)\.html$ https://tucerrajerolocal.com/$1 [R=301,L]
+
+# Slash de pagina: no tocar directorios reales ni inventar destinos inexistentes.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/+$ https://tucerrajerolocal.com/$1 [R=301,L]
+
+# Host/protocolo restantes. Destino fijo, sin reflejar un Host arbitrario.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^tucerrajerolocal\.com$ [NC]
+RewriteRule ^ https://tucerrajerolocal.com%{REQUEST_URI} [R=301,L,NE]
+
+# Resolucion interna: solo rutas sin slash final y con HTML realmente existente.
+# END impide nuevas rondas de .htaccess; el candidato se calcula desde la ruta.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^((?:[^/]+/)*[^/]+)$ $1.html [END]
+
+# Compresion textual; no recomprimir imagenes ni fuentes WOFF2.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/plain text/html text/css text/javascript application/javascript application/json application/xml text/xml application/xhtml+xml application/rss+xml image/svg+xml
+</IfModule>
+
+# Assets sin version explicita: cache moderada, sin heredar el ano del legacy.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/avif "access plus 1 week"
+  ExpiresByType image/webp "access plus 1 week"
+  ExpiresByType image/jpeg "access plus 1 week"
+  ExpiresByType image/png "access plus 1 week"
+  ExpiresByType image/gif "access plus 1 week"
+  ExpiresByType image/svg+xml "access plus 1 week"
+  ExpiresByType font/woff2 "access plus 1 week"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # HTML, feeds, sitemaps y robots se revalidan antes de reutilizarlos.
+  <FilesMatch "\.(?:html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Nombres versionados por hash de contenido emitidos por Astro.
+  <FilesMatch "\.[A-Za-z0-9_-]{8,}\.(?:css|js|avif|webp|png|jpe?g|gif|svg|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

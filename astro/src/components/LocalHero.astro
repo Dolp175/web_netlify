@@ -1,0 +1,71 @@
+---
+import ContactActions from './ContactActions.astro';
+import Icon from './Icon.astro';
+interface Props {
+  title: string; introduction: string; district: string; coverageHref: string;
+  audience?: string; summary?: string; coverageLabel?: string;
+}
+const {
+  title, introduction, district, coverageHref,
+  audience = 'Viviendas · Comunidades · Locales',
+  summary = 'Para ubicar tu aviso, indícanos la calle, el número y qué puerta necesita atención.',
+  coverageLabel = 'Consultar cobertura del distrito',
+} = Astro.props;
+---
+<section class="local-hero" aria-labelledby="local-title">
+  <div class="page-width">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/#zonas-de-trabajo">Madrid</a><span aria-hidden="true">/</span><span aria-current="page">{district}</span>
+    </nav>
+    <p class="local-eyebrow"><span aria-hidden="true"></span>CERRAJERÍA · DISTRITO {district.toUpperCase()}</p>
+    <h1 id="local-title">{title}</h1>
+    <div class="local-hero-grid">
+      <div>
+        <p class="local-introduction">{introduction}</p>
+        <div class="local-contact">
+          <ContactActions />
+          <p class="local-hours"><Icon name="clock" />Todos los días · 7:00–24:00</p>
+          <p class="local-promise"><Icon name="check" />Presupuesto previo y sin compromiso</p>
+        </div>
+      </div>
+      <aside class="district-summary" aria-label={`Atención en el distrito ${district}`}>
+        <div class="district-heading"><span class="district-icon"><Icon name="building" /></span><div><span class="district-label">MADRID · DISTRITO</span><p>{district}</p></div></div>
+        <p class="district-audience">{audience}</p>
+        <p class="district-note">{summary}</p>
+        <a href={coverageHref}>{coverageLabel} <Icon name="arrow" /></a>
+      </aside>
+    </div>
+  </div>
+</section>
+<style>
+  .local-hero { background: #10243e; color: white; padding-block: 1rem 2rem; border-bottom: 3px solid #2368df; }
+  .breadcrumbs { display: flex; flex-wrap: wrap; gap: .4rem .65rem; color: #b3c5db; font-size: .73rem; line-height: 1.6; margin-bottom: 1.35rem; }
+  .breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
+  .local-eyebrow { display: flex; gap: .55rem; align-items: center; font-size: .62rem; font-weight: 700; letter-spacing: .13em; color: #8ab6ff; margin-bottom: .8rem; }
+  .local-eyebrow span { width: 22px; height: 3px; background: #4383ed; }
+  h1 { max-width: 20ch; font-size: clamp(2.4rem, 5.1vw, 4.1rem); font-weight: 700; line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
+  .local-hero-grid { display: grid; gap: 2rem; margin-top: 1rem; }
+  .local-introduction { max-width: 38rem; color: #c8d4e4; font-size: .96rem; line-height: 1.65; }
+  .local-contact { max-width: 500px; margin-top: 1.2rem; }
+  .local-hours, .local-promise { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: #b3c5db; margin-top: .85rem; }
+  .local-promise { color: #d7e4f5; margin-top: .6rem; }
+  .local-hours :global(.icon), .local-promise :global(.icon) { --icon-size: 17px; color: #8ab6ff; }
+  .district-summary { display: none; }
+  @media(min-width: 960px) {
+    .local-hero { padding-block: 1.2rem 2.75rem; }
+    .breadcrumbs { margin-bottom: 1.75rem; }
+    h1 { max-width: none; }
+    .local-hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; margin-top: 1.5rem; }
+    .district-summary { display: block; border-left: 1px solid #355373; padding-left: 2.5rem; }
+    .district-heading { display: flex; gap: 1rem; align-items: center; }
+    .district-icon { display: grid; place-items: center; width: 60px; height: 70px; color: #8ab6ff; background: #173759; border: 1px solid #355373; border-radius: 5px; }
+    .district-icon :global(.icon) { --icon-size: 38px; }
+    .district-label { font-size: .6rem; color: #b3c5db; letter-spacing: .14em; font-weight: 700; }
+    .district-heading p { font-size: 2rem; letter-spacing: -.03em; font-weight: 700; line-height: 1.2; margin-top: .25rem; }
+    .district-audience { font-size: .85rem; color: #d7e4f5; margin-top: 1.2rem; }
+    .district-note { max-width: 26rem; color: #b3c5db; font-size: .88rem; line-height: 1.65; margin-top: .75rem; }
+    .district-summary a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-size: .84rem; font-weight: 600; color: #9fc4ff; margin-top: .25rem; }
+    .district-summary a:hover { color: white; text-decoration: underline; text-underline-offset: 4px; }
+    .district-summary a :global(.icon) { --icon-size: 17px; }
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import LocalServiceLinks from '../../components/LocalServiceLinks.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  tetuan as page, tetuanNeighborhoods, tetuanServices,
+  tetuanProperties, tetuanNearby, tetuanFaqs, tetuanSchema,
+} from '../../data/tetuan';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={tetuanSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Tetuán| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Tetuán, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Tetuán"
+    district="Tetuán"
+    introduction="Apertura de puertas, reparación y cambio de cerraduras en Tetuán. Te ayudamos si no puedes entrar, si la cerradura ha empezado a fallar o si quieres mejorar el cierre de tu vivienda o negocio. Atención directa, sin intermediarios."
+    summary="Nuestro cerrajero trabaja desde Tetuán y atiende viviendas, comunidades y negocios de todo el distrito."
+    coverageHref="#desde-tetuan"
+    coverageLabel="Conoce la atención en tu zona"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#desde-tetuan">Trabajamos desde Tetuán</a>
+      <a href="#servicios-tetuan">Servicios de cerrajería</a>
+      <a href="#accesos-tetuan">Comunidades y negocios</a>
+      <a href="#dudas-tetuan">Preguntas frecuentes</a>
+    </div>
+  </nav>
+
+  <!-- Composición local: acento y lista de los componentes ya existentes. -->
+  <section id="desde-tetuan" class="local-base" aria-labelledby="base-title">
+    <div class="page-width base-layout">
+      <div class="base-copy">
+        <span class="base-symbol"><Icon name="key" /></span>
+        <h2 id="base-title">Trabajamos desde Tetuán</h2>
+        <p>El cerrajero trabaja desde Tetuán y conoce bien la zona. Atiende avisos de viviendas, comunidades y negocios en los seis barrios del distrito.</p>
+        <p>Cuando llamas, hablas directamente con el responsable del servicio, tanto si necesitas resolver una avería como si quieres preparar una instalación.</p>
+      </div>
+      <div class="base-coverage">
+        <h3>Atención en los seis barrios</h3>
+        <NeighborhoodCoverage id="tetuan-coverage" neighborhoods={tetuanNeighborhoods} />
+      </div>
+    </div>
+  </section>
+
+  <ServiceContentSection id="servicios-tetuan" title="Para abrir, reparar o mejorar el cierre de tu puerta" tone="light" wide>
+    <p class="intro">Atendemos puertas de entrada, cerraduras, bombillos y cerrojos. Puedes solicitar ayuda por una puerta bloqueada o consultar un cambio para mejorar la seguridad o la forma de acceso.</p>
+    <LocalServiceLinks items={tetuanServices} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="accesos-tetuan" title="Trabajos en portales, locales y oficinas" wide>
+    <p class="intro">Atendemos averías en puertas comunitarias y accesos de negocios, además de cambios de cerradura o de llaves que necesites organizar.</p>
+    <PropertyServiceList groups={tetuanProperties} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="cerca-tetuan" title="También atendemos en los distritos colindantes" tone="light" wide>
+    <p class="intro">Si necesitas el servicio fuera de Tetuán, consulta la cobertura de estas zonas próximas.</p>
+    <nav aria-labelledby="cerca-tetuan-title">
+      <ul class="nearby-links">
+        {tetuanNearby.map(link => <li><a href={link.href}>{link.label}<Icon name="arrow" /></a></li>)}
+      </ul>
+    </nav>
+  </ServiceContentSection>
+
+  <FaqSection
+    items={tetuanFaqs}
+    id="dudas-tetuan"
+    title="Consultas antes de pedir un trabajo de cerrajería"
+    introduction="También puedes contactar para preparar una mejora de la puerta o coordinar un trabajo con tu comunidad."
+  />
+  <FinalCta
+    title="Habla con tu cerrajero en Tetuán"
+    description="Llámanos si necesitas ayuda con una puerta o escríbenos por WhatsApp para consultar un cambio de cerradura. Te orientamos y te damos presupuesto sin compromiso."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 56rem; }
+  .local-base { background: white; padding-block: 2.25rem; border-bottom: 1px solid #e0e7f0; scroll-margin-top: 1rem; }
+  .base-layout { display: grid; gap: 1.75rem; }
+  .base-copy { border-left: 3px solid #2368df; padding: 1.25rem; background: #edf3fc; border-radius: 0 6px 6px 0; }
+  .base-symbol { display: inline-flex; color: #2368df; margin-bottom: .75rem; }
+  .base-symbol :global(.icon) { --icon-size: 30px; }
+  .base-copy h2 { color: #10243e; font-size: clamp(1.7rem, 3vw, 2.15rem); line-height: 1.2; font-weight: 700; letter-spacing: -.03em; }
+  .base-copy p { color: #52647b; font-size: .93rem; line-height: 1.7; margin-top: .8rem; }
+  .base-coverage { min-width: 0; }
+  .base-coverage > h3 { color: #10243e; font-size: 1.1rem; font-weight: 700; line-height: 1.4; margin-bottom: .9rem; }
+  .nearby-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+  .nearby-links a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; padding-block: .5rem; border-bottom: 1px solid #cfdae8; font-size: .88rem; line-height: 1.5; }
+  .nearby-links :global(.icon) { --icon-size: 16px; }
+  @media(min-width: 960px) {
+    .local-base { padding-block: 3rem; }
+    .base-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem; align-items: center; }
+    .base-copy { padding: 1.5rem; }
+    .base-coverage :global(.neighborhood-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nearby-links { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; }
+  }
+</style>

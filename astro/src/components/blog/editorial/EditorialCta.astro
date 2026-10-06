@@ -1,0 +1,35 @@
+---
+import Icon from '../../Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  href: `/${string}`;
+  label: string;
+}
+
+const { title, description, href, label } = Astro.props;
+if (!/^\/(?!\/)[^\s\\]*$/.test(href)) {
+  throw new Error('EditorialCta necesita una ruta interna que empiece por una sola barra.');
+}
+---
+
+<aside class="editorial-block editorial-cta" data-editorial aria-label={title}>
+  <div class="cta-copy">
+    <p class="cta-title"><strong>{title}</strong></p>
+    <p class="cta-description">{description}</p>
+  </div>
+  <a href={href}><span>{label}</span><Icon name="arrow" /></a>
+</aside>
+
+<style>
+  .editorial-cta { display: grid; gap: 1.1rem; margin-block: 2rem; padding: 1.4rem; border-radius: 6px; background: #10243e; color: white; }
+  .cta-copy { min-width: 0; }
+  .cta-title { margin: 0 0 .45rem; font-size: 1.15rem; line-height: 1.35; letter-spacing: -.015em; }
+  .cta-description { margin: 0; color: #c8d4e4; font-size: .94rem; line-height: 1.7; }
+  a { display: inline-flex; align-items: center; justify-content: space-between; justify-self: start; gap: .9rem; min-height: 44px; padding: .7rem 1rem; border: 1px solid #8ab6ff; border-radius: 4px; background: #2368df; color: white; font-size: .9rem; line-height: 1.4; font-weight: 700; text-decoration: none; }
+  a:hover { background: #1958c3; }
+  a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+  a :global(.icon) { --icon-size: 18px; }
+  @media (min-width: 640px) { .editorial-cta { padding: 1.7rem; } }
+</style>

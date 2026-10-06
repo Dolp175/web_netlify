@@ -1,0 +1,38 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import ServiceLinkRows from '../../components/ServiceLinkRows.astro';
+import PlaceList from '../../components/PlaceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// https://coslada.es/transparencia/2025/02/02/poblacion-de-coslada/
+// Valleaguado se utiliza como zona, sin confundir sus divisiones Norte y Sur.
+const areas = ['Casco', 'Barrio del Puerto', 'Valleaguado', 'Ciudad 70', 'La Espinilla / Parque Blanco', 'La Cañada', 'Barrio de la Estación'];
+const seo = {name:'Coslada',slug:'coslada',title:'Cerrajero Coslada',description:'Cerrajero en Coslada, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',areas};
+const services = [
+ {icon:'door' as const,title:'Apertura de puertas',description:'Si has perdido las llaves o se han quedado dentro, puedes pedir una apertura. Comprobamos la puerta y la cerradura antes de intervenir.',href:'/servicios/apertura_de_puerta'},
+ {icon:'tools' as const,title:'Reparación de cerraduras',description:'Revisamos atascos, fallos al girar la llave o problemas al cerrar. También trabajamos con cerraduras de puertas interiores de locales y oficinas.',href:'/servicios/reparacion_de_cerraduras'},
+ {icon:'lock' as const,title:'Cambio de cerraduras y bombillos',description:'Sustituimos cerraduras dañadas o desgastadas. Si has perdido una llave o acabas de mudarte, podemos cambiar el bombillo para que las llaves anteriores dejen de abrir.',href:'/servicios/cambio_de_cerradura'},
+];
+const faqs = [
+ {question:'¿Podéis reparar una cerradura que solo falla a veces?',answerHtml:'<p>Sí. Puedes consultar un atasco ocasional o una llave que empieza a girar con dificultad. Cuéntanos cuándo sucede y si ocurre por dentro, por fuera o en ambos lados. Revisaremos el mecanismo para valorar si necesita una reparación o una sustitución.</p>'},
+ {question:'¿Una llave rota obliga a sustituir toda la cerradura?',answerHtml:'<p>No necesariamente. Hay que comprobar el estado del bombillo y del resto del mecanismo. Si necesitas entrar, primero valoramos la apertura; después te explicamos si hace falta reparar o cambiar alguna parte.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalMasthead place="Coslada" title="Cerrajero en Coslada" introduction="Una puerta que no abre, una cerradura averiada o un cambio de llaves: atendemos servicios de cerrajería para viviendas y negocios de Coslada, además de portales y accesos comunitarios." />
+ <nav class="m-index" aria-label="Contenido de esta página"><div class="page-width"><a href="#servicios-coslada">Qué necesitas resolver</a><a href="#cobertura-coslada">Barrios y zonas</a><a href="#fincas-coslada">Comunidades y negocios</a></div></nav>
+ <section class="m-section" id="servicios-coslada" aria-labelledby="servicios-title"><div class="page-width m-split service-layout">
+  <div><p class="m-label">APERTURA, REPARACIÓN Y CAMBIO</p><h2 id="servicios-title">Si la puerta no abre o necesitas cambiar las llaves</h2><p>Revisamos la cerradura para recomendarte una apertura, una reparación o un cambio y explicarte cuánto cuesta.</p><p>Para una sustitución programada, puedes enviar una <a href="/presupuesto/contacto">consulta de presupuesto</a>.</p></div>
+  <ServiceLinkRows {services} />
+ </div></section>
+ <section class="m-section m-light" id="cobertura-coslada" aria-labelledby="cobertura-title"><div class="page-width m-pair"><div><p class="m-label">COBERTURA MUNICIPAL</p><h2 id="cobertura-title">Del Casco al Barrio del Puerto y Ciudad 70</h2><p>Atendemos en Coslada, incluidos Valleaguado, La Espinilla / Parque Blanco, La Cañada y el Barrio de la Estación.</p><nav class="m-nearby" aria-label="Municipio próximo a Coslada"><span>También trabajamos en</span><a href="/municipios/san-fernando-henares">San Fernando de Henares <Icon name="arrow" /></a></nav></div><PlaceList places={areas} /></div></section>
+ <section class="m-section" id="fincas-coslada" aria-labelledby="fincas-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">PUERTAS DE USO COMPARTIDO</p><h2 id="fincas-title">Reparaciones en la finca y cambios en el negocio</h2><p>Una avería en el portal y un cambio de llaves en una oficina pueden necesitar formas distintas de organizar el trabajo.</p></header>
+  <div class="m-pair"><article class="m-panel m-dark"><Icon name="building" /><h3>Si lo gestiona un administrador</h3><p>Puede trasladarnos la incidencia y el contacto del presidente, conserje o persona indicada. Coordinamos con esa persona el acceso a la finca y la intervención.</p><a class="m-link" href="/servicios/cerrajero_administradores_de_fincas">Cerrajería para comunidades <Icon name="arrow" /></a></article><article class="m-rule"><h3>Cuando cambia el personal o se reorganizan los accesos</h3><p>Podemos sustituir bombillos u organizar qué puertas abre cada llave mediante un <a href="/servicios/amaestramiento_de_bombillos">amaestramiento</a>. Revisamos la instalación para saber qué configuración admite.</p><p>Si el negocio necesita otra forma de controlar las entradas, puedes consultar una <a href="/servicios/cerraduras_inteligentes">cerradura inteligente</a>. Se valoran las funciones necesarias y la puerta donde irá instalada.</p></article></div>
+ </div></section>
+ <FaqSection items={faqs} id="dudas-coslada" title="Dudas sobre atascos y llaves rotas" introduction="Puedes llamar aunque la puerta todavía abra o no sepas por qué ha empezado a fallar." />
+ <FinalCta title="¿La cerradura te está dando problemas en Coslada?" description="Consulta una reparación o una apertura por teléfono o WhatsApp. Te atendemos directamente y te explicamos el trabajo y su presupuesto, sin compromiso." />
+</MunicipalLayout>
+<style>@media(min-width:960px){.service-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:4rem}}</style>

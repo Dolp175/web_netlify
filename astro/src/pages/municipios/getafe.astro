@@ -1,0 +1,153 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import MunicipalityHero from '../../components/MunicipalityHero.astro';
+import ServiceSpotlight from '../../components/ServiceSpotlight.astro';
+import CoverageDirectory from '../../components/CoverageDirectory.astro';
+import ServiceSteps from '../../components/ServiceSteps.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  getafe as page, getafeOpening, getafeMainServices, getafeAreas, getafeNearby,
+  getafeAccessOptions, getafeSteps, getafeFaqs, getafeSchema,
+} from '../../data/getafe';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={getafeSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero Getafe | Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Getafe, apertura Getafe, cambio cerradura Getafe," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <MunicipalityHero
+    place="Getafe"
+    title="Cerrajero en Getafe"
+    introduction="Apertura de puertas, reparación y cambio de cerraduras para viviendas, comunidades y negocios. Te ayudamos tanto si no puedes entrar como si quieres preparar un cambio de llaves o una nueva instalación."
+    links={[
+      { label: 'Servicios', href: '#servicios-getafe' },
+      { label: 'Barrios y cobertura', href: '#cobertura-getafe' },
+      { label: 'Comunidades y negocios', href: '#accesos-getafe' },
+      { label: 'Solicitar presupuesto', href: '#presupuesto-getafe' },
+    ]}
+  />
+
+  <section id="servicios-getafe" class="municipal-section services-section" aria-labelledby="servicios-getafe-title">
+    <div class="page-width">
+      <header class="section-heading">
+        <p class="eyebrow">PUERTAS Y CERRADURAS</p>
+        <h2 id="servicios-getafe-title">Apertura, reparación y cambio de cerraduras</h2>
+        <p>Si no puedes entrar, la cerradura falla o necesitas cambiar las llaves, podemos ayudarte.</p>
+      </header>
+      <ServiceSpotlight primary={getafeOpening} secondary={getafeMainServices} primaryLinkLabel="Consultar apertura de puertas" />
+    </div>
+  </section>
+
+  <CoverageDirectory
+    id="cobertura-getafe"
+    title="Cerrajería en los barrios y zonas de Getafe"
+    introduction="Atendemos en todo el municipio, incluidos El Bercial, Los Molinos, Buenavista y Perales del Río. Puedes solicitar los servicios de apertura, reparación o instalación en cualquiera de estas zonas."
+    areas={getafeAreas}
+    nearby={getafeNearby}
+  />
+
+  <section id="accesos-getafe" class="municipal-section access-section" aria-labelledby="accesos-getafe-title">
+    <div class="page-width">
+      <header class="section-heading">
+        <p class="eyebrow">CAMBIOS E INSTALACIONES</p>
+        <h2 id="accesos-getafe-title">Llaves y accesos de viviendas, comunidades y negocios</h2>
+        <p>Cuando varias personas necesitan acceder a distintas puertas, cambiar una cerradura no es la única opción. Podemos ayudarte a organizar las llaves o estudiar otra forma de apertura.</p>
+      </header>
+
+      <div class="access-layout">
+        <div class="access-options">
+          {getafeAccessOptions.map(service => <article class="access-option">
+            <span class="access-icon"><Icon name={service.icon} /></span>
+            <div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <a href={service.href}>{service.icon === 'key' ? 'Amaestramiento de bombillos' : 'Cerraduras inteligentes'}<Icon name="arrow" /></a>
+            </div>
+          </article>)}
+        </div>
+
+        <!-- Contraste editorial inspirado en los CTA de sobre-mi.astro y software.astro
+             de paginasamedida. El contenido es específico del servicio de comunidades. -->
+        <aside class="community-panel" aria-labelledby="comunidades-getafe-title">
+          <Icon name="building" />
+          <p class="panel-label">COMUNIDADES DE GETAFE</p>
+          <h3 id="comunidades-getafe-title">Un contacto para organizar el trabajo en la finca</h3>
+          <p>Atendemos averías en portales y puertas comunitarias. Si lo gestiona un administrador, puede trasladarnos la incidencia y facilitarnos una persona de contacto de la comunidad para coordinar la intervención.</p>
+          <p>También puedes consultarnos por cambios de bombillos o por las llaves de los accesos comunes.</p>
+          <a href="/servicios/cerrajero_administradores_de_fincas">Servicio para administradores y comunidades <Icon name="arrow" /></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="presupuesto-getafe" class="municipal-section budget-section" aria-labelledby="presupuesto-getafe-title">
+    <div class="page-width budget-layout">
+      <div class="budget-intro">
+        <p class="eyebrow">ANTES DE DECIDIR</p>
+        <h2 id="presupuesto-getafe-title">El trabajo y el presupuesto, claros desde el principio</h2>
+        <p>Consúltanos sin compromiso. Te explicamos qué trabajo proponemos y cuánto cuesta antes de que decidas.</p>
+        <a class="text-link" href="/presupuesto/contacto">Solicitar presupuesto <Icon name="arrow" /></a>
+      </div>
+      <ServiceSteps steps={getafeSteps} />
+    </div>
+  </section>
+
+  <FaqSection
+    items={getafeFaqs}
+    id="dudas-getafe"
+    title="Dudas antes de pedir un cerrajero en Getafe"
+    introduction="Te explicamos cuándo puede hacer falta cambiar la cerradura tras una apertura, qué puertas atendemos y cómo contactar fuera del horario telefónico."
+  />
+  <FinalCta
+    title="¿Necesitas ayuda con una cerradura en Getafe?"
+    description="Llámanos o escríbenos por WhatsApp. Habla con el responsable del servicio para consultar una avería o preparar una instalación."
+  />
+</ServiceLayout>
+
+<style>
+  .municipal-section { padding-block: 2.5rem; scroll-margin-top: 1rem; }
+  .services-section, .access-section { background: white; }
+  .section-heading { max-width: 49rem; margin-bottom: 1.5rem; }
+  .eyebrow { display: flex; align-items: center; gap: .6rem; margin-bottom: .75rem; color: #245dae; font-size: .64rem; letter-spacing: .12em; font-weight: 700; }
+  .eyebrow::before { content: ''; width: 24px; height: 3px; background: #2368df; }
+  h2 { font-size: clamp(1.85rem, 3.2vw, 2.6rem); font-weight: 700; color: #10243e; line-height: 1.13; letter-spacing: -.035em; text-wrap: pretty; }
+  .section-heading > p:last-child, .budget-intro > p:not(.eyebrow) { margin-top: 1rem; color: #52647b; font-size: .97rem; line-height: 1.75; }
+  .access-layout { display: grid; gap: 1.75rem; }
+  .access-option { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 1rem; padding-block: 1.3rem; border-top: 1px solid #dce3ed; }
+  .access-icon { color: #1958c3; }
+  .access-icon :global(.icon) { --icon-size: 28px; }
+  h3 { color: #10243e; font-size: 1.2rem; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; }
+  .access-option p { margin-top: .6rem; color: #52647b; font-size: .94rem; line-height: 1.75; }
+  .access-option a, .text-link { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; margin-top: .35rem; color: #1958c3; font-weight: 600; font-size: .87rem; text-decoration: underline; text-underline-offset: 4px; }
+  .access-option a:hover, .text-link:hover { color: #10243e; }
+  .access-option a :global(.icon), .text-link :global(.icon) { --icon-size: 18px; }
+  .community-panel { padding: 1.5rem; border-radius: 8px; background: #10243e; color: #d0deef; }
+  .community-panel > :global(.icon) { --icon-size: 32px; color: #8ab6ff; margin-bottom: 1rem; }
+  .panel-label { margin-bottom: .7rem; font-size: .6rem; color: #aac7f4; font-weight: 700; letter-spacing: .12em; }
+  .community-panel h3 { max-width: 26ch; color: white; font-size: 1.5rem; line-height: 1.25; }
+  .community-panel > p:not(.panel-label) { margin-top: 1rem; font-size: .9rem; line-height: 1.75; }
+  .community-panel a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.35rem; padding-top: 1rem; min-height: 44px; border-top: 1px solid #37506e; color: white; font-size: .85rem; font-weight: 600; line-height: 1.5; }
+  .community-panel a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .community-panel a :global(.icon) { --icon-size: 19px; }
+  .budget-section { background: #f3f6fa; border-block: 1px solid #dce3ed; }
+  .budget-layout { display: grid; gap: 1.75rem; }
+  .budget-intro .text-link { margin-top: 1rem; }
+  @media(min-width: 960px) {
+    .municipal-section { padding-block: 3.5rem; }
+    .section-heading { margin-bottom: 2rem; }
+    .access-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .community-panel { padding: 1.75rem; }
+    .access-option { padding-block: 1.5rem; }
+    .budget-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 4rem; align-items: start; }
+  }
+</style>

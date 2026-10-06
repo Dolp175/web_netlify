@@ -1,0 +1,44 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import PlaceList from '../../components/PlaceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Zonas de cobertura, no una división administrativa exhaustiva; Los Almendros forma parte del casco urbano.
+// https://www.argandadelrey.es/noticias/el-ayuntamiento-instala-5-nuevos-pipi-canes-en-el-casco-urbano/
+// https://www.argandadelrey.es/noticias/en-funcionamiento-el-ascensor-del-barrio-de-los-almendros/
+// https://datosabiertos.ayto-arganda.es/dataset/directorio-de-servicios-municipales
+// https://digiarchivo.ayto-arganda.es/portalArchivo/registro?adj=S3-R00004618%2FPleno_2009_10_07.pdf&id=00004618
+const areas = ['Casco urbano', 'La Poveda', 'Los Villares', 'Los Almendros'];
+const seo = { name: 'Arganda del Rey', slug: 'arganda-del-rey', title: 'Cerrajero Arganda del Rey', description: 'Cerrajero en Arganda del Rey, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras', areas };
+const faqs = [
+ { question: 'He perdido las llaves: ¿basta con abrir la puerta?', answerHtml: '<p>La apertura te permite volver a entrar, pero las llaves perdidas podrían seguir abriendo la puerta. Por eso conviene consultar el cambio del bombillo. Comprobamos si se puede sustituir sin cambiar toda la cerradura.</p>' },
+ { question: '¿Puedo consultar un cambio aunque aún no haya elegido cerradura?', answerHtml: '<p>Sí. Puedes explicarnos qué quieres mejorar o por qué necesitas cambiarla. Comprobamos la puerta y te orientamos sobre las opciones de instalación. Conocerás el trabajo y el presupuesto antes de contratarlo.</p>' },
+ { question: '¿También revisáis cerraduras de oficinas?', answerHtml: '<p>Sí, tanto en la entrada como en puertas interiores. Podemos atender un fallo del cierre o estudiar un cambio de llaves si necesitas limitar el acceso a un despacho. Si son varias puertas, también puedes consultar el <a href="/servicios/amaestramiento_de_bombillos">amaestramiento de bombillos</a>.</p>' },
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalMasthead place="Arganda del Rey" title="Cerrajero en Arganda del Rey" introduction="Apertura de puertas y cambio de cerraduras en Arganda del Rey. Si te has quedado fuera o el cierre de tu vivienda o negocio empieza a fallar, podemos ayudarte a resolverlo.">
+  <p slot="aside">También puedes preparar un cambio de bombillo tras una mudanza o consultar una mejora de la cerradura sin esperar a que se averíe.</p>
+ </MunicipalMasthead>
+ <nav class="m-index" aria-label="Contenido de esta página"><div class="page-width"><a href="#puertas-arganda">Puertas y averías</a><a href="#cobertura-arganda">Cobertura en Arganda</a><a href="#cambios-arganda">Cambios e instalaciones</a></div></nav>
+ <section class="m-section" id="puertas-arganda" aria-labelledby="puertas-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">APERTURA Y REPARACIÓN</p><h2 id="puertas-title">Si la puerta no abre o la cerradura falla</h2><p>Una llave olvidada dentro, perdida o rota puede impedirte entrar. Revisamos cómo ha quedado la puerta y el estado del cierre para concretar la intervención.</p></header>
+  <div class="m-pair"><article class="m-rule"><Icon name="door" /><h3>Recuperar el acceso</h3><p>Atendemos aperturas de puertas de viviendas y negocios. Si además de abrir hace falta reparar una avería o cambiar el bombillo, te explicamos el motivo y el presupuesto.</p><a class="m-link" href="/servicios/apertura_de_puerta">Consultar apertura de puertas <Icon name="arrow" /></a></article><article class="m-rule"><Icon name="tools" /><h3>Si la cerradura falla al abrir o cerrar</h3><p>Una cerradura que se atasca o una llave que gira con dificultad no siempre obliga a cambiar todo el mecanismo. Revisamos el funcionamiento para plantear la reparación cuando sea posible.</p><a class="m-link" href="/servicios/reparacion_de_cerraduras">Reparación de cerraduras <Icon name="arrow" /></a></article></div>
+ </div></section>
+ <section class="m-section m-light" id="cobertura-arganda" aria-labelledby="cobertura-title"><div class="page-width m-split">
+  <div><p class="m-label">SERVICIO EN EL MUNICIPIO</p><h2 id="cobertura-title">Del casco urbano a La Poveda</h2><p>Trabajamos en Arganda del Rey, incluidos Los Villares y Los Almendros. Abrimos puertas bloqueadas y realizamos reparaciones y cambios programados en viviendas, comunidades y negocios.</p><nav class="m-nearby" aria-label="Municipios próximos a Arganda"><span>También trabajamos en</span><a href="/municipios/rivas">Rivas-Vaciamadrid <Icon name="arrow" /></a></nav></div>
+  <PlaceList places={areas} />
+ </div></section>
+ <section class="m-section" id="cambios-arganda" aria-labelledby="cambios-title"><div class="page-width m-split">
+  <div><p class="m-label">RENOVAR EL CIERRE</p><h2 id="cambios-title">Cambiar las llaves o mejorar la cerradura</h2><p>Si has perdido las llaves o acabas de mudarte, sustituir el bombillo permite que las anteriores dejen de abrir. Si quieres mejorar el cierre, revisamos qué opciones admite la puerta y qué cambio tiene sentido en tu caso.</p><a class="m-link" href="/servicios/cambio_de_cerradura">Cambio de cerraduras y bombillos <Icon name="arrow" /></a><div class="m-note"><h3>¿Te interesa una cerradura inteligente?</h3><p>Antes de comprarla, puedes consultarnos si se puede instalar en tu puerta y qué funciones necesitas. <a href="/servicios/cerraduras_inteligentes">Asesoramiento e instalación</a>.</p></div></div>
+  <aside class="m-panel m-dark"><Icon name="building" /><h3>Portales y puertas de uso común</h3><p>Reparamos cerraduras comunitarias y preparamos cambios de bombillos. Para organizar varias puertas, el amaestramiento permite definir qué accesos abre cada llave, siempre que los bombillos admitan la configuración.</p><p>El administrador puede trasladarnos la incidencia y los datos de una persona de contacto de la finca. Coordinamos con ella la intervención.</p><a class="m-link" href="/servicios/cerrajero_administradores_de_fincas">Servicio para administradores <Icon name="arrow" /></a></aside>
+ </div></section>
+ <section class="m-section m-light" aria-labelledby="consulta-title"><div class="page-width m-pair"><div><p class="m-label">SIN COMPROMISO</p><h2 id="consulta-title">Consulta el trabajo antes de decidir</h2></div><div><p>Hablas con el responsable del servicio para conocer las opciones y el presupuesto. Si estás preparando una instalación, puedes dejar los detalles en el <a href="/presupuesto/contacto">formulario de contacto</a>. Puedes escribirnos por WhatsApp a cualquier hora. Si lo haces fuera de 7:00–24:00, te responderemos cuando retomemos la atención.</p></div></div></section>
+ <FaqSection items={faqs} id="dudas-arganda" title="Dudas sobre aperturas y cambios de llaves" introduction="Te explicamos qué conviene tener en cuenta si has perdido las llaves o quieres cambiar una cerradura." />
+ <FinalCta title="¿Te ayudamos con una puerta en Arganda?" description="Llama o escribe por WhatsApp para solicitar una apertura, una reparación o preparar un cambio de cerradura. Presupuesto previo y sin compromiso." />
+</MunicipalLayout>
+<style>
+ .m-rule > :global(.icon){--icon-size:28px;color:#1958c3;margin-bottom:.85rem}
+</style>

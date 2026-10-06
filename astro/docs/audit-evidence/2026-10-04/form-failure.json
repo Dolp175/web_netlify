@@ -1,0 +1,17 @@
+{
+  "disabled": false,
+  "focus": "contact-failure",
+  "rect": {
+    "bottom": 508.046875,
+    "height": 181.640625,
+    "left": 37,
+    "right": 268,
+    "top": 326.40625,
+    "width": 231,
+    "x": 37,
+    "y": 326.40625
+  },
+  "retained": "PRUEBA LOCAL. Texto de consulta que debe conservarse si la respuesta simulada devuelve error.",
+  "state": "error",
+  "text": "No hemos podido confirmar el envío\n\nTu mensaje sigue en el formulario. Puedes intentarlo más tarde o escribirnos por WhatsApp o email."
+}

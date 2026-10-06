@@ -1,0 +1,125 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import ServiceCases from '../../components/ServiceCases.astro';
+import ServiceSteps from '../../components/ServiceSteps.astro';
+import BenefitItem from '../../components/BenefitItem.astro';
+import AccessMethods from '../../components/AccessMethods.astro';
+import AccessControlDiagram from '../../components/AccessControlDiagram.astro';
+import RelatedServices from '../../components/RelatedServices.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { smartLock as page } from '../../data/smartLock';
+import { accessMethods, smartLockCases, installationChecks, installationConsiderations, smartLockSteps, accessManagement, smartLockFaqs } from '../../data/smartLockGuide';
+import { services } from '../../data/services';
+const related = services.filter(service => ['lock', 'tools', 'key'].includes(service.icon));
+---
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={page.schema}>
+  <Fragment slot="head">
+    <meta name="author" content="Tu Cerrajero Local" />
+    <meta name="title" content="Cerrajero en Madrid | Cerraduras inteligentes Madrid" />
+    <meta name="keywords" content="cerrajero Madrid, cerraduras inteligentes, cambio de Cerraduras, reparación de cerraduras, cerrajero, smart lock" />
+  </Fragment>
+  <ServiceHero title="Cerraduras inteligentes en Madrid" icon="smart-lock" introduction="Otra forma de acceder a tu hogar o negocio. Te asesoramos sobre la cerradura inteligente adecuada y su instalación, partiendo de tu puerta y de cómo necesitas utilizarla." />
+  <nav class="section-nav" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#formas-de-acceso">Formas de acceso</a>
+      <a href="#antes-de-instalar">Antes de instalar</a>
+      <a href="#gestion-de-accesos">Control de accesos</a>
+      <a href="#solicitar-instalacion">Cómo solicitarlo</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="formas-de-acceso" title="¿Cómo funcionan las cerraduras inteligentes?" wide>
+    <div class="concept-intro">
+      <p>Una cerradura inteligente o <strong>smart lock</strong> utiliza tecnología digital para controlar el acceso. Puede reducir el uso de llaves físicas y facilitar la entrada desde un dispositivo o mediante otros métodos, según el modelo.</p>
+      <div class="connection-note">
+        <span class="small-label">CONEXIÓN SEGÚN EL SISTEMA</span>
+        <ul aria-label="Tecnologías de conexión posibles"><li>Bluetooth</li><li>Wi-Fi</li><li>Z-Wave</li></ul>
+        <p>La conexión local, el acceso a distancia y la integración con el hogar inteligente requieren soluciones compatibles.</p>
+      </div>
+    </div>
+    <AccessMethods methods={accessMethods} />
+    <p class="secondary-note">También existen soluciones con comandos de voz o reconocimiento facial. Cada función depende del dispositivo y de su integración; se comprueba al valorar la instalación.</p>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="usos-cerradura-inteligente" title="¿En qué situaciones puede tener sentido?" tone="light" wide>
+    <p class="intro">La elección empieza por el uso que le darás: entrar a diario, recibir visitas o gestionar el acceso a un negocio.</p>
+    <ServiceCases cases={smartLockCases} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="antes-de-instalar" title="Qué valorar antes de instalarla" wide>
+    <p class="intro">Las ventajas e inconvenientes de una cerradura inteligente dependen de la instalación. Además de la comodidad, conviene revisar la compatibilidad, el mantenimiento y las alternativas de apertura.</p>
+    <div class="assessment-grid">
+      <div>
+        <p class="group-title"><Icon name="door" />La puerta y tus necesidades</p>
+        <ul class="benefit-list">{installationChecks.map(benefit => <BenefitItem benefit={benefit} />)}</ul>
+      </div>
+      <div>
+        <p class="group-title"><Icon name="tools" />El uso y el mantenimiento</p>
+        <ul class="benefit-list">{installationConsiderations.map(benefit => <BenefitItem benefit={benefit} />)}</ul>
+      </div>
+    </div>
+    <aside class="mechanical-backup" aria-labelledby="respaldo-title">
+      <span class="backup-icon"><Icon name="key" /></span>
+      <div>
+        <h3 id="respaldo-title">La llave física también forma parte de la valoración</h3>
+        <p>Conviene revisar la alternativa de apertura si el dispositivo falla o se queda sin batería. Puede ser recomendable un <strong>bombillo de doble embrague</strong>, según la cerradura y la compatibilidad del conjunto. Su funcionamiento se comprueba en cada instalación.</p>
+      </div>
+    </aside>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="gestion-de-accesos" title="Control y gestión de accesos, según tu sistema" tone="light" wide>
+    <p class="intro">Abrir la puerta es una parte. También puedes valorar cómo facilitar entradas y consultar la actividad, de acuerdo con las funciones del modelo elegido.</p>
+    <div class="management-grid">
+      <AccessControlDiagram />
+      <ul class="benefit-list management-benefits">{accessManagement.map(benefit => <BenefitItem benefit={benefit} />)}</ul>
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="solicitar-instalacion" title="Cómo solicitar la instalación en Madrid" wide>
+    <p class="intro process-intro">En Tu Cerrajero Local ofrecemos asesoramiento, instalación y mantenimiento de cerraduras inteligentes para hogares y negocios.</p>
+    <ServiceSteps steps={smartLockSteps} columns />
+    <a class="consultation-link" href="/presupuesto/contacto">Consultar mi instalación y pedir presupuesto <Icon name="arrow" /></a>
+  </ServiceContentSection>
+
+  <RelatedServices items={related} eyebrow="OTRAS SOLUCIONES PARA TU PUERTA" title="Servicios relacionados" introduction="Si necesitas sustituir el mecanismo, reparar una cerradura o gestionar varios accesos con llaves, consulta estas opciones." />
+  <FaqSection items={smartLockFaqs} id="dudas-cerraduras-inteligentes" title="Preguntas sobre cerraduras inteligentes" introduction="Compatibilidad, formas de apertura y aspectos que conviene aclarar antes de elegir un sistema." />
+  <FinalCta />
+</ServiceLayout>
+
+<style>
+  .section-nav { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-nav > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-nav a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-nav a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 54rem; }
+  .concept-intro { display: grid; gap: 1.25rem; }
+  .connection-note { border-left: 2px solid #2368df; padding: .1rem 0 .1rem 1rem; }
+  .small-label { display: block; color: #52647b; font-size: .62rem; font-weight: 700; letter-spacing: .08em; margin-bottom: .55rem; }
+  .connection-note ul { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin-bottom: .65rem; }
+  .connection-note li { padding: .18rem .65rem; background: #edf3fc; border: 1px solid #d5e3f6; border-radius: 4px; color: #1958c3; font-size: .77rem; font-weight: 600; }
+  .connection-note p { font-size: .85rem; line-height: 1.6; }
+  .secondary-note { max-width: 57rem; margin-top: 1rem; font-size: .84rem; line-height: 1.65; }
+  .assessment-grid { display: grid; gap: 1.75rem; margin-top: 1.6rem; }
+  .group-title { display: flex; gap: .65rem; align-items: center; font-weight: 700; font-size: 1.05rem; line-height: 1.35; color: #10243e; margin-bottom: 1rem; }
+  .group-title :global(.icon) { color: #2368df; --icon-size: 24px; }
+  .benefit-list { list-style: none; padding: 0; margin: 0; }
+  .mechanical-backup { display: flex; align-items: flex-start; gap: .85rem; border-left: 3px solid #2368df; border-radius: 0 6px 6px 0; background: #edf3fc; margin-top: 1.75rem; padding: 1.15rem; }
+  .backup-icon { color: #2368df; padding-top: .2rem; }
+  .backup-icon :global(.icon) { --icon-size: 24px; }
+  .mechanical-backup h3 { font-size: 1rem; line-height: 1.4; font-weight: 700; color: #10243e; margin-bottom: .5rem; }
+  .mechanical-backup p { font-size: .87rem; line-height: 1.7; }
+  .management-grid { display: grid; gap: 1.5rem; align-items: center; margin-top: 1.5rem; }
+  .process-intro { margin-bottom: 1.75rem; }
+  .consultation-link { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 600; margin-top: 1.1rem; }
+  @media(min-width: 800px) {
+    .concept-intro { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+    .assessment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+  }
+  @media(min-width: 1100px) {
+    .management-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2.5rem; }
+  }
+</style>

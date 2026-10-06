@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  cases: readonly { icon: 'door' | 'key' | 'lock'; title: string; description: string }[];
+  columns?: 2 | 3;
+}
+const { cases, columns = 3 } = Astro.props;
+---
+<!-- FeatureCard.astro: acento superior, icono y texto; sin efectos de tarjeta interactiva. -->
+<ul class:list={['cases', { 'two-columns': columns === 2 }]}>
+  {cases.map(item => <li>
+    <span class="case-icon"><Icon name={item.icon} /></span>
+    <h3>{item.title}</h3>
+    <p>{item.description}</p>
+  </li>)}
+</ul>
+<style>
+  .cases { display: grid; gap: .85rem; list-style: none; padding: 0; margin-top: 1.6rem; }
+  li { display: grid; grid-template-columns: 40px 1fr; gap: .75rem; padding: 1.15rem; border: 1px solid #d8e1ed; border-top: 3px solid #2368df; border-radius: 8px; background: white; }
+  .case-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #edf3fc; color: #2368df; }
+  .case-icon :global(.icon) { --icon-size: 25px; }
+  h3 { align-self: center; color: #10243e; font-size: 1.07rem; line-height: 1.35; font-weight: 700; }
+  p { grid-column: 1 / -1; font-size: .91rem; line-height: 1.65; color: #52647b; }
+  @media(min-width: 960px) {
+    .cases { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .cases.two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-columns li { grid-template-columns: 40px 1fr; grid-template-rows: auto 1fr; }
+    li { grid-template-columns: 1fr; grid-template-rows: 40px auto 1fr; gap: 1rem; padding: 1.5rem; }
+  }
+</style>

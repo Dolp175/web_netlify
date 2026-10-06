@@ -1,0 +1,12 @@
+---
+import { legalIdentity } from '../data/legal';
+---
+<ul>
+  <li><strong>Titular y responsable:</strong> {legalIdentity.name}.</li>
+  <li><strong>Nombre comercial:</strong> {legalIdentity.tradeName}.</li>
+  <li><strong>NIF:</strong> {legalIdentity.taxId}.</li>
+  <li><strong>Domicilio a efectos legales:</strong> {legalIdentity.address}.</li>
+  <li><strong>Email:</strong> <a href={`mailto:${legalIdentity.email}`}>{legalIdentity.email}</a>.</li>
+  <li><strong>Teléfono:</strong> <a href={legalIdentity.phoneHref}>{legalIdentity.phone}</a>.</li>
+</ul>
+<p>El domicilio se facilita para comunicaciones legales; no es un establecimiento de atención al público.</p>

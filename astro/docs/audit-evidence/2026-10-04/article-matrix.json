@@ -1,0 +1,857 @@
+[
+  {
+    "client": 1425,
+    "images": [
+      {
+        "attr": [
+          "1180",
+          "664"
+        ],
+        "h": 560,
+        "loaded": true,
+        "natural": [
+          1180,
+          663
+        ],
+        "w": 1180
+      },
+      {
+        "attr": [
+          "960",
+          "540"
+        ],
+        "h": 416.25,
+        "loaded": false,
+        "natural": [
+          0,
+          0
+        ],
+        "w": 740
+      },
+      {
+        "attr": [
+          "960",
+          "540"
+        ],
+        "h": 416.25,
+        "loaded": false,
+        "natural": [
+          0,
+          0
+        ],
+        "w": 740
+      }
+    ],
+    "scroll": 1425,
+    "size": [
+      1440,
+      900
+    ],
+    "tables": [
+      {
+        "client": 740,
+        "overflow": "auto",
+        "scroll": 740,
+        "tab": -1
+      },
+      {
+        "client": 740,
+        "overflow": "auto",
+        "scroll": 740,
+        "tab": -1
+      }
+    ],
+    "toc": [
+      {
+        "cls": "toc-column",
+        "position": "static",
+        "rect": {
+          "bottom": 8034.015625,
+          "height": 6825.75,
+          "left": 193,
+          "right": 428,
+          "top": 1208.265625,
+          "width": 235,
+          "x": 193,
+          "y": 1208.265625
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "article-toc",
+        "position": "sticky",
+        "rect": {
+          "bottom": 1862.375,
+          "height": 654.109375,
+          "left": 193,
+          "right": 428,
+          "top": 1208.265625,
+          "width": 235,
+          "x": 193,
+          "y": 1208.265625
+        },
+        "tag": "NAV"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--info",
+        "position": "static",
+        "rect": {
+          "bottom": 1725.5,
+          "height": 97.890625,
+          "left": 492,
+          "right": 1232,
+          "top": 1627.609375,
+          "width": 740,
+          "x": 492,
+          "y": 1627.609375
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--caution",
+        "position": "static",
+        "rect": {
+          "bottom": 3392.9375,
+          "height": 123.734375,
+          "left": 492,
+          "right": 1232,
+          "top": 3269.203125,
+          "width": 740,
+          "x": 492,
+          "y": 3269.203125
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-cta",
+        "position": "static",
+        "rect": {
+          "bottom": 3762.515625,
+          "height": 174.109375,
+          "left": 492,
+          "right": 1232,
+          "top": 3588.40625,
+          "width": 740,
+          "x": 492,
+          "y": 3588.40625
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--tip",
+        "position": "static",
+        "rect": {
+          "bottom": 5223.359375,
+          "height": 149.578125,
+          "left": 492,
+          "right": 1232,
+          "top": 5073.78125,
+          "width": 740,
+          "x": 492,
+          "y": 5073.78125
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-cta",
+        "position": "static",
+        "rect": {
+          "bottom": 7848.484375,
+          "height": 199.6875,
+          "left": 492,
+          "right": 1232,
+          "top": 7648.796875,
+          "width": 740,
+          "x": 492,
+          "y": 7648.796875
+        },
+        "tag": "ASIDE"
+      }
+    ],
+    "url": "/blog/auditoria-visual-editorial"
+  },
+  {
+    "client": 1009,
+    "images": [
+      {
+        "attr": [
+          "1180",
+          "664"
+        ],
+        "h": 540.5625,
+        "loaded": true,
+        "natural": [
+          992,
+          558
+        ],
+        "w": 961
+      },
+      {
+        "attr": [
+          "960",
+          "540"
+        ],
+        "h": 416.25,
+        "loaded": true,
+        "natural": [
+          760,
+          427
+        ],
+        "w": 740
+      },
+      {
+        "attr": [
+          "960",
+          "540"
+        ],
+        "h": 416.25,
+        "loaded": true,
+        "natural": [
+          760,
+          427
+        ],
+        "w": 740
+      }
+    ],
+    "scroll": 1009,
+    "size": [
+      1024,
+      768
+    ],
+    "tables": [
+      {
+        "client": 740,
+        "overflow": "auto",
+        "scroll": 740,
+        "tab": -1
+      },
+      {
+        "client": 740,
+        "overflow": "auto",
+        "scroll": 740,
+        "tab": -1
+      }
+    ],
+    "toc": [
+      {
+        "cls": "toc-column",
+        "position": "static",
+        "rect": {
+          "bottom": 1753.6875,
+          "height": 612.359375,
+          "left": 24,
+          "right": 985,
+          "top": 1141.328125,
+          "width": 961,
+          "x": 24,
+          "y": 1141.328125
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "article-toc",
+        "position": "static",
+        "rect": {
+          "bottom": 1753.6875,
+          "height": 612.359375,
+          "left": 24,
+          "right": 985,
+          "top": 1141.328125,
+          "width": 961,
+          "x": 24,
+          "y": 1141.328125
+        },
+        "tag": "NAV"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--info",
+        "position": "static",
+        "rect": {
+          "bottom": 2296.671875,
+          "height": 97.890625,
+          "left": 134.5,
+          "right": 874.5,
+          "top": 2198.78125,
+          "width": 740,
+          "x": 134.5,
+          "y": 2198.78125
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--caution",
+        "position": "static",
+        "rect": {
+          "bottom": 3951.609375,
+          "height": 123.734375,
+          "left": 134.5,
+          "right": 874.5,
+          "top": 3827.875,
+          "width": 740,
+          "x": 134.5,
+          "y": 3827.875
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-cta",
+        "position": "static",
+        "rect": {
+          "bottom": 4314.9375,
+          "height": 174.109375,
+          "left": 134.5,
+          "right": 874.5,
+          "top": 4140.828125,
+          "width": 740,
+          "x": 134.5,
+          "y": 4140.828125
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--tip",
+        "position": "static",
+        "rect": {
+          "bottom": 5763.28125,
+          "height": 149.578125,
+          "left": 134.5,
+          "right": 874.5,
+          "top": 5613.703125,
+          "width": 740,
+          "x": 134.5,
+          "y": 5613.703125
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-cta",
+        "position": "static",
+        "rect": {
+          "bottom": 8375.90625,
+          "height": 199.6875,
+          "left": 134.5,
+          "right": 874.5,
+          "top": 8176.21875,
+          "width": 740,
+          "x": 134.5,
+          "y": 8176.21875
+        },
+        "tag": "ASIDE"
+      }
+    ],
+    "url": "/blog/auditoria-visual-editorial"
+  },
+  {
+    "client": 753,
+    "images": [
+      {
+        "attr": [
+          "1180",
+          "664"
+        ],
+        "h": 396.5625,
+        "loaded": true,
+        "natural": [
+          736,
+          414
+        ],
+        "w": 705
+      },
+      {
+        "attr": [
+          "960",
+          "540"
+        ],
+        "h": 396.5625,
+        "loaded": true,
+        "natural": [
+          736,
+          414
+        ],
+        "w": 705
+      },
+      {
+        "attr": [
+          "960",
+          "540"
+        ],
+        "h": 396.5625,
+        "loaded": true,
+        "natural": [
+          736,
+          414
+        ],
+        "w": 705
+      }
+    ],
+    "scroll": 753,
+    "size": [
+      768,
+      1024
+    ],
+    "tables": [
+      {
+        "client": 705,
+        "overflow": "auto",
+        "scroll": 705,
+        "tab": -1
+      },
+      {
+        "client": 705,
+        "overflow": "auto",
+        "scroll": 705,
+        "tab": -1
+      }
+    ],
+    "toc": [
+      {
+        "cls": "toc-column",
+        "position": "static",
+        "rect": {
+          "bottom": 1572.6875,
+          "height": 612.359375,
+          "left": 24,
+          "right": 729,
+          "top": 960.328125,
+          "width": 705,
+          "x": 24,
+          "y": 960.328125
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "article-toc",
+        "position": "static",
+        "rect": {
+          "bottom": 1572.6875,
+          "height": 612.359375,
+          "left": 24,
+          "right": 729,
+          "top": 960.328125,
+          "width": 705,
+          "x": 24,
+          "y": 960.328125
+        },
+        "tag": "NAV"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--info",
+        "position": "static",
+        "rect": {
+          "bottom": 2144.375,
+          "height": 97.890625,
+          "left": 24,
+          "right": 729,
+          "top": 2046.484375,
+          "width": 705,
+          "x": 24,
+          "y": 2046.484375
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--caution",
+        "position": "static",
+        "rect": {
+          "bottom": 3775.46875,
+          "height": 123.734375,
+          "left": 24,
+          "right": 729,
+          "top": 3651.734375,
+          "width": 705,
+          "x": 24,
+          "y": 3651.734375
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-cta",
+        "position": "static",
+        "rect": {
+          "bottom": 4136.71875,
+          "height": 174.109375,
+          "left": 24,
+          "right": 729,
+          "top": 3962.609375,
+          "width": 705,
+          "x": 24,
+          "y": 3962.609375
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--tip",
+        "position": "static",
+        "rect": {
+          "bottom": 5611.6875,
+          "height": 149.578125,
+          "left": 24,
+          "right": 729,
+          "top": 5462.109375,
+          "width": 705,
+          "x": 24,
+          "y": 5462.109375
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-cta",
+        "position": "static",
+        "rect": {
+          "bottom": 8309.578125,
+          "height": 199.6875,
+          "left": 24,
+          "right": 729,
+          "top": 8109.890625,
+          "width": 705,
+          "x": 24,
+          "y": 8109.890625
+        },
+        "tag": "ASIDE"
+      }
+    ],
+    "url": "/blog/auditoria-visual-editorial"
+  },
+  {
+    "client": 375,
+    "images": [
+      {
+        "attr": [
+          "1180",
+          "664"
+        ],
+        "h": 192.9375,
+        "loaded": true,
+        "natural": [
+          357,
+          201
+        ],
+        "w": 343
+      },
+      {
+        "attr": [
+          "960",
+          "540"
+        ],
+        "h": 192.9375,
+        "loaded": true,
+        "natural": [
+          357,
+          201
+        ],
+        "w": 343
+      },
+      {
+        "attr": [
+          "960",
+          "540"
+        ],
+        "h": 192.9375,
+        "loaded": true,
+        "natural": [
+          357,
+          201
+        ],
+        "w": 343
+      }
+    ],
+    "scroll": 375,
+    "size": [
+      390,
+      844
+    ],
+    "tables": [
+      {
+        "client": 343,
+        "overflow": "auto",
+        "scroll": 433,
+        "tab": -1
+      },
+      {
+        "client": 343,
+        "overflow": "auto",
+        "scroll": 577,
+        "tab": -1
+      }
+    ],
+    "toc": [
+      {
+        "cls": "toc-column",
+        "position": "static",
+        "rect": {
+          "bottom": 1507.6875,
+          "height": 612.359375,
+          "left": 16,
+          "right": 359,
+          "top": 895.328125,
+          "width": 343,
+          "x": 16,
+          "y": 895.328125
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "article-toc",
+        "position": "static",
+        "rect": {
+          "bottom": 1507.6875,
+          "height": 612.359375,
+          "left": 16,
+          "right": 359,
+          "top": 895.328125,
+          "width": 343,
+          "x": 16,
+          "y": 895.328125
+        },
+        "tag": "NAV"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--info",
+        "position": "static",
+        "rect": {
+          "bottom": 2281.90625,
+          "height": 115.734375,
+          "left": 16,
+          "right": 359,
+          "top": 2166.171875,
+          "width": 343,
+          "x": 16,
+          "y": 2166.171875
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--caution",
+        "position": "static",
+        "rect": {
+          "bottom": 4146.53125,
+          "height": 167.421875,
+          "left": 16,
+          "right": 359,
+          "top": 3979.109375,
+          "width": 343,
+          "x": 16,
+          "y": 3979.109375
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-cta",
+        "position": "static",
+        "rect": {
+          "bottom": 4554.546875,
+          "height": 190.09375,
+          "left": 16,
+          "right": 359,
+          "top": 4364.453125,
+          "width": 343,
+          "x": 16,
+          "y": 4364.453125
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--tip",
+        "position": "static",
+        "rect": {
+          "bottom": 7010.4375,
+          "height": 268.21875,
+          "left": 16,
+          "right": 359,
+          "top": 6742.21875,
+          "width": 343,
+          "x": 16,
+          "y": 6742.21875
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-cta",
+        "position": "static",
+        "rect": {
+          "bottom": 10536.6875,
+          "height": 241.25,
+          "left": 16,
+          "right": 359,
+          "top": 10295.4375,
+          "width": 343,
+          "x": 16,
+          "y": 10295.4375
+        },
+        "tag": "ASIDE"
+      }
+    ],
+    "url": "/blog/auditoria-visual-editorial"
+  },
+  {
+    "client": 305,
+    "images": [
+      {
+        "attr": [
+          "1180",
+          "664"
+        ],
+        "h": 153.5625,
+        "loaded": true,
+        "natural": [
+          288,
+          162
+        ],
+        "w": 273
+      },
+      {
+        "attr": [
+          "960",
+          "540"
+        ],
+        "h": 153.5625,
+        "loaded": true,
+        "natural": [
+          288,
+          162
+        ],
+        "w": 273
+      },
+      {
+        "attr": [
+          "960",
+          "540"
+        ],
+        "h": 153.5625,
+        "loaded": true,
+        "natural": [
+          288,
+          162
+        ],
+        "w": 273
+      }
+    ],
+    "scroll": 305,
+    "size": [
+      320,
+      568
+    ],
+    "tables": [
+      {
+        "client": 273,
+        "overflow": "auto",
+        "scroll": 433,
+        "tab": -1
+      },
+      {
+        "client": 273,
+        "overflow": "auto",
+        "scroll": 577,
+        "tab": -1
+      }
+    ],
+    "toc": [
+      {
+        "cls": "toc-column",
+        "position": "static",
+        "rect": {
+          "bottom": 1545.09375,
+          "height": 612.359375,
+          "left": 16,
+          "right": 289,
+          "top": 932.734375,
+          "width": 273,
+          "x": 16,
+          "y": 932.734375
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "article-toc",
+        "position": "static",
+        "rect": {
+          "bottom": 1545.09375,
+          "height": 612.359375,
+          "left": 16,
+          "right": 289,
+          "top": 932.734375,
+          "width": 273,
+          "x": 16,
+          "y": 932.734375
+        },
+        "tag": "NAV"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--info",
+        "position": "static",
+        "rect": {
+          "bottom": 2437.5,
+          "height": 141.578125,
+          "left": 16,
+          "right": 289,
+          "top": 2295.921875,
+          "width": 273,
+          "x": 16,
+          "y": 2295.921875
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--caution",
+        "position": "static",
+        "rect": {
+          "bottom": 4344.953125,
+          "height": 193.265625,
+          "left": 16,
+          "right": 289,
+          "top": 4151.6875,
+          "width": 273,
+          "x": 16,
+          "y": 4151.6875
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-cta",
+        "position": "static",
+        "rect": {
+          "bottom": 4808.59375,
+          "height": 214.9375,
+          "left": 16,
+          "right": 289,
+          "top": 4593.65625,
+          "width": 273,
+          "x": 16,
+          "y": 4593.65625
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-callout editorial-callout--tip",
+        "position": "static",
+        "rect": {
+          "bottom": 7799.359375,
+          "height": 345.75,
+          "left": 16,
+          "right": 289,
+          "top": 7453.609375,
+          "width": 273,
+          "x": 16,
+          "y": 7453.609375
+        },
+        "tag": "ASIDE"
+      },
+      {
+        "cls": "editorial-block editorial-cta",
+        "position": "static",
+        "rect": {
+          "bottom": 11771.390625,
+          "height": 311.828125,
+          "left": 16,
+          "right": 289,
+          "top": 11459.5625,
+          "width": 273,
+          "x": 16,
+          "y": 11459.5625
+        },
+        "tag": "ASIDE"
+      }
+    ],
+    "url": "/blog/auditoria-visual-editorial"
+  }
+]

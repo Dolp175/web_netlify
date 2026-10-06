@@ -1,0 +1,54 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import TerritoryGroups from '../../components/TerritoryGroups.astro';
+import ServiceMethods from '../../components/ServiceMethods.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Fases urbanas, desarrollo norte y urbanización: categorías de cobertura diferentes.
+// https://web.trescantos.es/publicacion/planes-parciales/
+// https://transparencia.trescantos.es/documentos/yvdzsbbqp/ssmemoria2015.pdf
+const groups = [
+ {title:'Fases urbanas',places:['Primera Fase','Segunda Fase']},
+ {title:'Zona norte',places:['Nuevo Tres Cantos']},
+ {title:'Urbanización',places:['Soto de Viñuelas']},
+];
+const seo = {name:'Tres Cantos',slug:'tres-cantos',title:'Cerrajero Tres Cantos',description:'Cerrajero en Tres Cantos, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',areas:groups.flatMap(group=>group.places)};
+const methods = [
+ {title:'Definir qué abre cada llave',content:'El amaestramiento permite combinar llaves para una sola puerta con otras que abren varios accesos. Primero definimos qué accesos necesita cada persona y después comprobamos si los bombillos son compatibles con el amaestramiento propuesto.'},
+ {title:'Elegir las funciones de una cerradura inteligente',content:'Revisamos la puerta y el cierre existente para valorar la instalación. Las formas de apertura disponibles dependen del dispositivo, por lo que comprobamos que ofrezca las funciones que necesitas.'},
+];
+const faqs = [
+ {question:'¿Puedo utilizar una llave para mi vivienda y algunos accesos comunes?',answerHtml:'<p>Se puede estudiar mediante un <a href="/servicios/amaestramiento_de_bombillos">amaestramiento</a>. Hay que comprobar los bombillos y definir con la comunidad qué accesos se incluirán. No basta con copiar una llave ni se puede confirmar que la instalación actual sirva sin revisarla.</p>'},
+ {question:'¿Conviene cambiar el bombillo al mudarme aunque funcione?',answerHtml:'<p>Es una opción si quieres que las llaves anteriores dejen de abrir. Cuando el resto del cierre está en buen estado y admite la sustitución, puede ser suficiente cambiar el bombillo. Te explicamos el trabajo que recomendamos sin dar por hecho que sea necesario cambiar toda la cerradura.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalMasthead light place="Tres Cantos" title="Cerrajero en Tres Cantos" introduction="Atendemos aperturas, reparaciones y cambios de cerradura en viviendas, comunidades y empresas de Tres Cantos. Puedes consultar tanto una puerta bloqueada como una instalación que quieras preparar con antelación." />
+ <nav class="m-index" aria-label="Contenido de esta página"><div class="page-width"><a href="#servicios-tres-cantos">Trabajos en puertas</a><a href="#llaves-tres-cantos">Llaves y nuevas instalaciones</a><a href="#cobertura-tres-cantos">Zonas de cobertura</a></div></nav>
+ <section class="m-section" id="servicios-tres-cantos" aria-labelledby="servicios-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">SERVICIOS DE CERRAJERÍA</p><h2 id="servicios-title">Aperturas, averías y cambios de cerradura</h2><p>Una llave olvidada dentro, un mecanismo que se atasca o una mudanza pueden requerir trabajos diferentes.</p></header>
+  <div class="m-three service-columns">
+   <article class="m-rule"><Icon name="door" /><h3>Apertura de puertas</h3><p>Si no puedes entrar por pérdida de llaves, porque se han quedado dentro o porque la cerradura está bloqueada, valoramos la apertura a partir del estado de la puerta.</p><a class="m-link" href="/servicios/apertura_de_puerta">Consultar una apertura <Icon name="arrow" /></a></article>
+   <article class="m-rule"><Icon name="tools" /><h3>Reparación de cerraduras</h3><p>Revisamos la cerradura cuando cuesta girar la llave o la puerta no cierra bien. Te explicamos si puede repararse o si conviene cambiarla.</p><a class="m-link" href="/servicios/reparacion_de_cerraduras">Consultar una reparación <Icon name="arrow" /></a></article>
+   <article class="m-rule"><Icon name="lock" /><h3>Cambio de cerraduras y bombillos</h3><p>Cambiamos bombillos para que las llaves anteriores dejen de abrir y sustituimos cerraduras dañadas. Si quieres mejorar el cierre, te orientamos sobre las opciones para tu puerta.</p><a class="m-link" href="/servicios/cambio_de_cerradura">Consultar un cambio <Icon name="arrow" /></a></article>
+  </div>
+ </div></section>
+ <section class="m-section m-light" id="llaves-tres-cantos" aria-labelledby="llaves-title"><div class="page-width planning-layout">
+  <div><p class="m-label">TRABAJOS PROGRAMADOS</p><h2 id="llaves-title">Organizar las llaves y elegir cómo abrir cada puerta</h2><p>Para organizar los accesos de una oficina o una comunidad, tenemos en cuenta qué puertas utiliza cada persona y si prefieres abrir con llave u otro sistema.</p><a class="m-link" href="/presupuesto/contacto">Plantear una consulta de presupuesto <Icon name="arrow" /></a></div>
+  <div><ServiceMethods {methods} /><div class="access-links"><a class="m-link" href="/servicios/amaestramiento_de_bombillos">Amaestramiento <Icon name="arrow" /></a><a class="m-link" href="/servicios/cerraduras_inteligentes">Cerraduras inteligentes <Icon name="arrow" /></a></div></div>
+ </div><aside class="page-width community-note"><Icon name="building" /><p><strong>Coordinación con la comunidad.</strong> El administrador nos comunica la incidencia y nos facilita una persona de contacto en la finca. Organizamos la intervención directamente con ella. <a href="/servicios/cerrajero_administradores_de_fincas">Ver el servicio para administradores y comunidades</a>.</p></aside></section>
+ <section class="m-section" id="cobertura-tres-cantos" aria-labelledby="cobertura-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">DÓNDE PRESTAMOS SERVICIO</p><h2 id="cobertura-title">Sectores, Nuevo Tres Cantos y Soto de Viñuelas</h2><p>La cobertura incluye los sectores de la Primera y Segunda Fase, la zona de Nuevo Tres Cantos y la urbanización Soto de Viñuelas. Atendemos puertas de viviendas, portales, locales y oficinas en estas zonas.</p></header>
+  <TerritoryGroups {groups} />
+  <nav class="m-nearby" aria-label="Otras localidades del norte de Madrid"><span>También trabajamos en</span><a href="/municipios/alcobendas">Alcobendas <Icon name="arrow" /></a><a href="/municipios/san-sebastian-de-los-reyes">San Sebastián de los Reyes <Icon name="arrow" /></a></nav>
+ </div></section>
+ <FaqSection items={faqs} id="dudas-tres-cantos" title="Llaves de casa: accesos comunes y cambios tras una mudanza" introduction="Aclaramos dos consultas sobre llaves comunes y cambios al mudarte a una vivienda." />
+ <FinalCta title="¿Qué trabajo necesitas en Tres Cantos?" description="Consulta por teléfono o WhatsApp. Te atendemos directamente y te damos presupuesto previo, sin compromiso." />
+</MunicipalLayout>
+<style>
+ .service-columns .m-rule{display:flex;flex-direction:column;align-items:flex-start}.service-columns .m-link{margin-top:auto}
+ .service-columns > article > :global(.icon){--icon-size:28px;color:#1958c3}.service-columns h3{margin-top:.85rem}.planning-layout{display:grid;gap:1.5rem}.access-links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.community-note{display:flex;align-items:flex-start;gap:1rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid #cad8eb}.community-note > :global(.icon){--icon-size:27px;color:#1958c3;margin-top:.4rem}.community-note p{margin:0}.community-note a{text-decoration:underline;text-underline-offset:3px}
+ @media(min-width:960px){.planning-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);gap:4rem}.service-columns{gap:2.2rem}}
+</style>

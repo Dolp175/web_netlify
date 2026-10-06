@@ -1,0 +1,101 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalityHero from '../../components/MunicipalityHero.astro';
+import LocalServiceLinks from '../../components/LocalServiceLinks.astro';
+import ServiceSteps from '../../components/ServiceSteps.astro';
+import PlaceList from '../../components/PlaceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+
+// Casco y urbanizaciones: Ayuntamiento, Operación Asfalto 2026 (12/03/2026).
+// https://aytovillaviciosadeodon.es/es/noticias/villaviciosa-de-odon-aprueba-el-proyecto-de-la-operacion-asfalto-2026-con-un-presupuesto-de-licitacion-de-4-millones-de-euros
+// Conexiones próximas: https://www.crtm.es/media/ahbd1ckz/seri_6_villaviciosaodon_plano.pdf
+const areas = ['Casco urbano', 'Urbanización El Bosque', 'Urbanización Campodón', 'Urbanización El Castillo'];
+const seo = {
+  name: 'Villaviciosa de Odón', slug: 'villaviciosa-de-odon', title: 'Cerrajero Villaviciosa de Odón',
+  description: 'Cerrajero en Villaviciosa de Odón, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras', areas,
+};
+const services = [
+  { icon: 'door' as const, title: 'Apertura de puertas', description: 'Si has dejado las llaves puestas por dentro, las has perdido o una cerradura dañada te impide entrar, puedes solicitar una apertura. Revisamos la puerta y su cerradura antes de intervenir.', label: 'Solicitar una apertura', href: '/servicios/apertura_de_puerta' },
+  { icon: 'tools' as const, title: 'Reparación de cerraduras', description: 'Si la cerradura se atasca o no cierra correctamente, valoramos si es posible repararla.', label: 'Consultar una reparación', href: '/servicios/reparacion_de_cerraduras' },
+  { icon: 'lock' as const, title: 'Cambio de cerraduras y bombillos', description: 'Al mudarte o perder una llave, puedes cambiar el bombillo para que las llaves anteriores dejen de abrir. También sustituimos cerraduras deterioradas o te orientamos si quieres mejorar el cierre de la puerta.', label: 'Preparar un cambio de cerradura', href: '/servicios/cambio_de_cerradura' },
+];
+const steps = [
+  { title: 'Revisamos la instalación actual', content: 'Comprobamos la puerta y la cerradura para determinar qué cambios requiere la instalación que te interesa.' },
+  { title: 'Concretamos el trabajo y su coste', content: 'Te explicamos el trabajo y su coste antes de que decidas. La consulta es sin compromiso y solo empezamos si aceptas el presupuesto.' },
+];
+const faqs = [
+  { question: '¿Podéis abrir si la llave se ha quedado puesta por dentro?', answerHtml: '<p>Puedes solicitarnos una apertura por ese motivo. Comprobamos el tipo de cerradura y cómo ha quedado cerrada la puerta para saber cómo abrirla.</p>' },
+  { question: '¿Para cambiar la cerradura de un local hay que sustituir la puerta?', answerHtml: '<p>No necesariamente. Podemos cambiar una cerradura o un bombillo conservando la puerta si su estado y la instalación lo permiten. También atendemos cerraduras de puertas interiores de locales y oficinas.</p>' },
+];
+---
+
+<MunicipalLayout {...seo}>
+  <MunicipalityHero place="Villaviciosa de Odón" title="Cerrajero en Villaviciosa de Odón" introduction="Apertura de puertas, reparación y cambio de cerraduras en Villaviciosa de Odón. Puedes llamarnos por una puerta bloqueada o consultar una instalación para tu vivienda, comunidad o negocio." links={[
+    { label: 'Servicios de cerrajería', href: '#servicios-villaviciosa' },
+    { label: 'Instalaciones y presupuesto', href: '#instalaciones-villaviciosa' },
+    { label: 'Casco y urbanizaciones', href: '#cobertura-villaviciosa' },
+  ]} />
+
+  <section id="servicios-villaviciosa" class="m-section" aria-labelledby="servicios-title">
+    <div class="page-width">
+      <header class="m-heading">
+        <p class="m-label">LLAVES PERDIDAS, AVERÍAS Y CERRADURAS NUEVAS</p>
+        <h2 id="servicios-title">Abrir una puerta, reparar o cambiar su cerradura</h2>
+        <p>Si te has quedado fuera, puedes solicitar una apertura. También reparamos cerraduras averiadas y cambiamos bombillos para que las llaves anteriores dejen de abrir.</p>
+      </header>
+      <LocalServiceLinks items={services} />
+    </div>
+  </section>
+
+  <section id="instalaciones-villaviciosa" class="m-section m-light" aria-labelledby="instalaciones-title">
+    <div class="page-width">
+      <header class="m-heading">
+        <p class="m-label">CAMBIOS PROGRAMADOS</p>
+        <h2 id="instalaciones-title">Cambios de cerradura con presupuesto previo</h2>
+        <p>Puedes consultar un cambio de cerradura, un amaestramiento para la finca o una cerradura inteligente para el negocio.</p>
+      </header>
+      <div class="installation-layout">
+        <div>
+          <ServiceSteps {steps} />
+          <p>Si buscas que una llave abra varios accesos, consulta el <a href="/servicios/amaestramiento_de_bombillos">amaestramiento de bombillos</a>. Para otras formas de apertura, puedes consultar la <a href="/servicios/cerraduras_inteligentes">instalación de cerraduras inteligentes</a>.</p>
+          <a class="m-link" href="/presupuesto/contacto">Consultar el trabajo y su presupuesto <Icon name="arrow" /></a>
+        </div>
+        <aside class="m-panel" aria-labelledby="comunidades-title">
+          <Icon name="building" />
+          <h3 id="comunidades-title">Cuando el trabajo lo encarga la administración de la finca</h3>
+          <p>El administrador puede trasladarnos una avería o un cambio en las cerraduras comunes. Nos coordinamos con el presidente, conserje o vecino que indique para acceder a la finca y realizar la intervención.</p>
+          <p>El administrador puede dejar en nuestras manos la organización del trabajo.</p>
+          <a class="m-link" href="/servicios/cerrajero_administradores_de_fincas">Cerrajería para administradores <Icon name="arrow" /></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="cobertura-villaviciosa" class="m-section" aria-labelledby="cobertura-title">
+    <div class="page-width">
+      <div class="m-pair">
+        <div>
+          <p class="m-label">DÓNDE PRESTAMOS SERVICIO</p>
+          <h2 id="cobertura-title">En el casco de Villaviciosa y sus urbanizaciones</h2>
+          <p>Trabajamos en el casco urbano y en las urbanizaciones El Bosque, Campodón y El Castillo. La cobertura incluye puertas de viviendas, comunidades, comercios y oficinas.</p>
+        </div>
+        <PlaceList places={areas} />
+      </div>
+      <nav class="m-nearby" aria-label="Municipios próximos a Villaviciosa de Odón">
+        <span>Otras localidades donde trabajamos</span>
+        <a href="/municipios/mostoles">Móstoles <Icon name="arrow" /></a>
+        <a href="/municipios/alcorcon">Alcorcón <Icon name="arrow" /></a>
+      </nav>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} id="dudas-villaviciosa" title="Dudas sobre aperturas y cambios de cerradura" introduction="Dos consultas habituales sobre la apertura de una puerta y la sustitución de su cerradura." />
+  <FinalCta title="¿Necesitas un cerrajero en Villaviciosa de Odón?" description="Llama o escribe por WhatsApp. Hablas con el responsable del servicio y recibes un presupuesto previo, sin compromiso." />
+</MunicipalLayout>
+
+<style>
+  .installation-layout{display:grid;gap:1.6rem}
+  @media(min-width:960px){.installation-layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3.5rem}}
+</style>

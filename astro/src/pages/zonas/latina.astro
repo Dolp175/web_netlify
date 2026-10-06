@@ -1,0 +1,101 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import ServiceItem from '../../components/ServiceItem.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  latina as page, latinaNeighborhoods, latinaAreas, latinaServices,
+  latinaNearby, latinaFaqs, latinaSchema,
+} from '../../data/latina';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={latinaSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en La Latina| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero La Latina, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Latina"
+    district="Latina"
+    introduction="Tu Cerrajero Local ofrece apertura de puertas, cambio y reparación de cerraduras en el distrito de Latina. Atendemos viviendas, comunidades y negocios que necesitan recuperar el acceso o resolver un problema con su cerradura."
+    summary="Desde Los Cármenes y Puerta del Ángel hasta Campamento, Cuatro Vientos y Las Águilas: cobertura en los siete barrios del distrito."
+    coverageHref="#cobertura-latina"
+    coverageLabel="Ver barrios y zonas atendidas"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#cobertura-latina">Barrios de Latina</a>
+      <a href="#cerraduras-latina">Apertura y reparación</a>
+      <a href="#dudas-latina">Cobertura y portales</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="cobertura-latina" title="Dónde trabajamos en el distrito de Latina" wide>
+    <p class="intro coverage-intro">Estos siete barrios forman parte de nuestra cobertura. También atendemos en las zonas conocidas como Batán y Caño Roto, incluidas en el distrito.</p>
+    <NeighborhoodCoverage
+      id="latina-coverage"
+      neighborhoods={latinaNeighborhoods}
+      aliases={latinaAreas}
+      aliasesTitle="Zonas que también atendemos"
+      aliasesNote=""
+    />
+    <div class="nearby-districts">
+      <CoverageGroup group={latinaNearby} sectionId="cobertura-latina" />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="cerraduras-latina" title="Apertura, cambio y reparación de cerraduras" tone="light" wide>
+    <p class="intro">Puedes pedir ayuda por una puerta cerrada o una cerradura que falla. También puedes consultar una revisión si notas que el cierre empieza a funcionar de forma irregular, aunque todavía puedas utilizar la llave.</p>
+    <ul class="service-options">
+      {latinaServices.map(service => <li><ServiceItem service={service} /></li>)}
+    </ul>
+    <div class="access-note">
+      <Icon name="key" />
+      <p>Para organizar varias puertas con un mismo sistema de llaves, consulta el <a href="/servicios/amaestramiento_de_bombillos">amaestramiento de bombillos</a>. Si prefieres valorar otra forma de acceso, también puedes informarte sobre <a href="/servicios/cerraduras_inteligentes">cerraduras inteligentes</a>, según la compatibilidad de tu puerta y las funciones del modelo.</p>
+    </div>
+  </ServiceContentSection>
+
+  <FaqSection
+    items={latinaFaqs}
+    id="dudas-latina"
+    title="Dudas sobre la cobertura y el servicio"
+    introduction="Una aclaración sobre Latina y La Latina, y cómo solicitar la revisión de una cerradura comunitaria."
+  />
+  <FinalCta
+    title="Cerrajería para tu vivienda o negocio en Latina"
+    description="Llámanos o escríbenos para consultar una apertura, un cambio de cerradura o una reparación. Te atendemos sin intermediarios."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 53rem; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .nearby-districts { margin-top: 1.75rem; }
+  .service-options { display: grid; gap: 1rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .service-options li { min-width: 0; }
+  .service-options :global(.service-item > a) { color: inherit; text-decoration: none; }
+  .access-note { display: flex; align-items: flex-start; gap: .8rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #cfdae8; }
+  .access-note > :global(.icon) { --icon-size: 24px; color: #2368df; margin-top: .2rem; }
+  .access-note p { max-width: 60rem; color: #52647b; font-size: .9rem; line-height: 1.7; }
+  @media(min-width: 960px) {
+    .service-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .nearby-districts :global(.location-links) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

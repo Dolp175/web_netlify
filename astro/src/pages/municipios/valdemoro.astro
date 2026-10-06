@@ -1,0 +1,46 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalityHero from '../../components/MunicipalityHero.astro';
+import PlaceList from '../../components/PlaceList.astro';
+import ServiceComparison from '../../components/ServiceComparison.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Cobertura por barrios y zonas, sin atribuirles una categoría administrativa única.
+// https://www.valdemoro.es/gobiernomunicipal
+// https://www.valdemoro.es/actualidad-valdemoro/-/asset_publisher/IPh3ZPGpVJFr/content/brezo-siguiente-objetivo-del-plan-de-limpieza-integral-de-barrios/maximized
+// https://www.valdemoro.es/temas/-/asset_publisher/qJiOaInH705S/content/el-ayuntamiento-tramita-la-licencia-para-una-zona-comercial-y-de-servicios-en-el-toro/maximized
+const areas = ['Centro','El Restón','El Caracol','La Estación','Brezo'];
+const seo = {name:'Valdemoro',slug:'valdemoro',title:'Cerrajero Valdemoro',description:'Cerrajero en Valdemoro, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',areas};
+const options = [
+ {icon:'tools' as const,title:'Reparar un cierre que falla',description:'Cuando la llave gira con dificultad o la puerta no queda cerrada, revisamos el mecanismo para comprobar si puede repararse.',note:'Una avería no implica necesariamente sustituir toda la cerradura.'},
+ {icon:'lock' as const,title:'Cambiar el bombillo o la cerradura',description:'Puede ser necesario por desgaste o daños, o para que las llaves anteriores dejen de abrir tras una pérdida o una mudanza.',note:'Revisamos la cerradura instalada para proponerte un bombillo o un cierre compatible.'},
+];
+const faqs = [
+ {question:'¿Es igual abrir una puerta cerrada de golpe que una cerrada con llave?',answerHtml:'<p>No necesariamente. Cómo ha quedado cerrada la puerta, el tipo de cerradura y su estado influyen en la intervención. Por eso conviene aclarar si se ha echado la llave o si hay una avería; te explicamos el trabajo recomendado antes de empezar.</p>'},
+ {question:'¿Puedo dejar una consulta fuera del horario de llamadas?',answerHtml:'<p>Sí. Puedes escribir por WhatsApp o usar el <a href="/presupuesto/contacto">formulario de contacto</a> a cualquier hora. La atención telefónica es todos los días de 7:00 a 24:00. Fuera de ese horario puedes dejar el mensaje para que te respondamos después.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalityHero place="Valdemoro" title="Cerrajero en Valdemoro" introduction="Apertura de puertas, reparación y cambio de cerraduras en Valdemoro. Atendemos viviendas, comunidades y negocios, tanto para resolver averías como para realizar trabajos programados." links={[{label:'Si no puedes entrar',href:'#aperturas-valdemoro'},{label:'Reparar o cambiar',href:'#cerraduras-valdemoro'},{label:'Barrios y zonas',href:'#cobertura-valdemoro'}]} />
+ <section class="m-section" id="aperturas-valdemoro" aria-labelledby="aperturas-title"><div class="page-width m-split">
+  <div><p class="m-label">APERTURA DE PUERTAS EN VALDEMORO</p><h2 id="aperturas-title">Cuando las llaves se quedan dentro o la puerta no abre</h2><p>Puedes llamarnos si has perdido las llaves, se han quedado dentro de casa o se ha roto una llave en la cerradura. También atendemos bloqueos que impiden entrar en un local u oficina.</p><p>Revisamos el estado de la puerta y cómo ha quedado cerrada para valorar la apertura. Si el cierre presenta daños, te indicamos qué reparación o cambio puede necesitar.</p><a class="m-link" href="/servicios/apertura_de_puerta">Ver el servicio de apertura de puertas <Icon name="arrow" /></a></div>
+  <aside class="m-panel m-tint budget-panel"><Icon name="check" /><h3>Conoce el trabajo y su precio antes de decidir</h3><p>Una consulta no te obliga a contratar el servicio. Te explicamos la intervención y el presupuesto para que puedas decidir antes de realizarla.</p><a class="m-link" href="/presupuesto/contacto">Solicitar presupuesto sin compromiso <Icon name="arrow" /></a></aside>
+ </div></section>
+ <section class="m-section m-light" id="cerraduras-valdemoro" aria-labelledby="cerraduras-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">AVERÍAS Y CAMBIOS PROGRAMADOS</p><h2 id="cerraduras-title">Reparar la cerradura o cambiar el bombillo</h2><p>Revisamos el cierre para saber si puede repararse o si conviene sustituir algún elemento. Si necesitas que las llaves anteriores dejen de abrir, valoramos el cambio del bombillo.</p></header>
+  <ServiceComparison {options} />
+  <div class="service-links"><a class="m-link" href="/servicios/reparacion_de_cerraduras">Reparación de cerraduras <Icon name="arrow" /></a><a class="m-link" href="/servicios/cambio_de_cerradura">Cambio de cerraduras y bombillos <Icon name="arrow" /></a></div>
+  <div class="shared-access"><div><Icon name="building" /><h3>Portales y comunidades</h3><p>El administrador puede comunicarnos la avería y facilitar una persona de contacto en la finca. Coordinamos con esa persona la intervención, reduciendo las gestiones que tiene que hacer la administración.</p><a class="m-link" href="/servicios/cerrajero_administradores_de_fincas">Servicio para comunidades <Icon name="arrow" /></a></div><div><Icon name="key" /><h3>Llaves y accesos de uso compartido</h3><p>Para organizar qué puertas abre cada persona, puedes consultar un <a href="/servicios/amaestramiento_de_bombillos">amaestramiento de bombillos</a>. También estudiamos la instalación de <a href="/servicios/cerraduras_inteligentes">cerraduras inteligentes</a> cuando buscas otra forma de gestionar el acceso a una vivienda o negocio.</p></div></div>
+ </div></section>
+ <section class="m-section" id="cobertura-valdemoro" aria-labelledby="cobertura-title"><div class="page-width m-split">
+  <div><p class="m-label">COBERTURA MUNICIPAL</p><h2 id="cobertura-title">Cerrajería en los barrios y zonas de Valdemoro</h2><p>Trabajamos en el Centro y en zonas como El Restón, El Caracol, La Estación y Brezo. La cobertura comprende viviendas, puertas comunitarias, locales y oficinas.</p><nav class="m-nearby" aria-label="Municipio próximo a Valdemoro"><span>También en</span><a href="/municipios/pinto">Pinto <Icon name="arrow" /></a></nav></div>
+  <PlaceList places={areas} columns={2} />
+ </div></section>
+ <FaqSection items={faqs} id="dudas-valdemoro" title="Sobre la apertura y cómo contactar" introduction="Te explicamos qué influye en una apertura y qué canales puedes usar para dejar una consulta fuera del horario telefónico." />
+ <FinalCta title="¿Necesitas ayuda con una cerradura en Valdemoro?" description="Llámanos o escribe por WhatsApp para consultar el trabajo. Atención directa y presupuesto previo sin compromiso." />
+</MunicipalLayout>
+<style>
+ .budget-panel > :global(.icon){--icon-size:29px;color:#1958c3}.budget-panel h3{margin-top:.85rem}.service-links{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:.6rem}.shared-access{display:grid;gap:1.6rem;margin-top:1.8rem;padding-top:1.7rem;border-top:1px solid #c8d8ec}.shared-access > div > :global(.icon){--icon-size:26px;color:#1958c3}.shared-access h3{margin-top:.7rem}
+ @media(min-width:760px){.shared-access{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}}
+</style>

@@ -1,0 +1,99 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import LocalServiceLinks from '../../components/LocalServiceLinks.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { business } from '../../data/business';
+import {
+  sanBlas as page, sanBlasNeighborhoods, sanBlasServices,
+  sanBlasProperties, sanBlasNearby, sanBlasFaqs, sanBlasSchema,
+} from '../../data/sanBlas';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={sanBlasSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en San Blas-Canillejas| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero San Blas-Canillejas, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en San Blas-Canillejas"
+    district="San Blas-Canillejas"
+    introduction="En Tu Cerrajero Local abrimos puertas, reparamos cerraduras y cambiamos bombillos en el distrito madrileño de San Blas-Canillejas. Atendemos averías y también te asesoramos si quieres mejorar el cierre de tu vivienda, comunidad o negocio."
+    summary="Servicio de cerrajería en los ocho barrios del distrito. Puedes solicitar ayuda por una puerta bloqueada o consultarnos sobre una nueva instalación."
+    coverageHref="#barrios-san-blas"
+    coverageLabel="Consultar los barrios atendidos"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#barrios-san-blas">Barrios atendidos</a>
+      <a href="#servicios-san-blas">Servicios</a>
+      <a href="#comunidades-san-blas">Comunidades y negocios</a>
+      <a href="#dudas-san-blas">Preguntas frecuentes</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="barrios-san-blas" title="Cerrajería en los ocho barrios de San Blas-Canillejas" wide>
+    <p class="intro coverage-intro">Atendemos viviendas, comunidades y negocios en los ocho barrios de San Blas-Canillejas, tanto para resolver una avería como para instalar una cerradura.</p>
+    <div class="neighborhoods">
+      <NeighborhoodCoverage id="san-blas-coverage" neighborhoods={sanBlasNeighborhoods} />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="servicios-san-blas" title="Aperturas, averías y nuevas cerraduras" tone="light" wide>
+    <p class="intro">Si no puedes entrar o cerrar la puerta, podemos ayudarte. Si el cierre funciona pero quieres cambiarlo, te orientamos sobre las opciones compatibles con tu puerta.</p>
+    <LocalServiceLinks items={sanBlasServices} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="comunidades-san-blas" title="Atención a las puertas de la comunidad y del negocio" wide>
+    <p class="intro">Una avería en el portal o en la entrada de un local puede afectar a varias personas. Atendemos estos avisos y también los cambios de cerradura o de llaves que la comunidad o la empresa quiera preparar.</p>
+    <PropertyServiceList groups={sanBlasProperties} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="cerca-san-blas" title="También trabajamos en los distritos cercanos" tone="light" wide>
+    <div class="nearby-layout">
+      <p>Si necesitas el servicio fuera del distrito, también atendemos avisos en estas zonas próximas de Madrid.</p>
+      <CoverageGroup group={sanBlasNearby} sectionId="cerca-san-blas" />
+    </div>
+  </ServiceContentSection>
+
+  <FaqSection
+    items={sanBlasFaqs}
+    id="dudas-san-blas"
+    title="Qué puedes consultar para mejorar tu cerradura"
+    introduction="Antes de elegir una cerradura, te ayudamos a entender qué cambios se pueden hacer en tu puerta y qué opción encaja con lo que necesitas."
+  />
+  <FinalCta
+    title="¿Necesitas ayuda con una cerradura en San Blas-Canillejas?"
+    description="Llámanos si la puerta no abre o la cerradura falla. Para preparar un cambio o una instalación, también puedes escribirnos por WhatsApp y consultar el presupuesto sin compromiso."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 56rem; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .nearby-layout { display: grid; gap: 1.5rem; }
+  /* El título de la sección sustituye al subtítulo visual del listado;
+     su texto sigue dando nombre accesible a la navegación. */
+  .nearby-layout :global(.coverage-group > h3),
+  .nearby-layout :global(.coverage-group > p:empty) { display: none; }
+  @media(min-width: 960px) {
+    .neighborhoods :global(.neighborhood-list) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .nearby-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: start; }
+  }
+</style>

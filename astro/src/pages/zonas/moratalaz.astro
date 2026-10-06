@@ -1,0 +1,126 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import LocalServiceLinks from '../../components/LocalServiceLinks.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import ServiceCases from '../../components/ServiceCases.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  moratalaz as page, moratalazNeighborhoods, moratalazNeeds,
+  moratalazProperties, moratalazNearby, moratalazFaqs, moratalazSchema,
+} from '../../data/moratalaz';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={moratalazSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Moratalaz| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Moratalaz, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Moratalaz"
+    district="Moratalaz"
+    introduction="¿Te has quedado fuera o la cerradura ha dejado de funcionar bien? En Tu Cerrajero Local atendemos aperturas urgentes, reparación y cambio de cerraduras en Moratalaz. Trabajamos en viviendas, comunidades y negocios, y también te orientamos si quieres cambiar o mejorar el cierre."
+    summary="Atendemos en Pavones, Horcajo, Marroquina, Media Legua, Fontarrón y Vinateros. La cobertura incluye los seis barrios del distrito."
+    coverageHref="#barrios-moratalaz"
+    coverageLabel="Consultar barrios y zonas próximas"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#ayuda-moratalaz">Puertas y cerraduras</a>
+      <a href="#barrios-moratalaz">Cobertura</a>
+      <a href="#comunidades-moratalaz">Portales y llaves</a>
+      <a href="#dudas-moratalaz">Preguntas frecuentes</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="ayuda-moratalaz" title="¿La puerta no abre o no cierra bien?" wide>
+    <p class="intro">Una puerta bloqueada o una cerradura que falla puede impedirte entrar o cerrar al salir. Te ayudamos con la apertura, la reparación o el cambio de cerradura, según lo que necesites.</p>
+    <LocalServiceLinks items={moratalazNeeds} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="barrios-moratalaz" title="Cerrajería en todos los barrios de Moratalaz" tone="light" wide>
+    <p class="intro coverage-intro">Atendemos avisos en los seis barrios del distrito, tanto en puertas de viviendas y locales como en los accesos de las comunidades. Si el inmueble está en una zona colindante, también puedes consultar su página.</p>
+    <div class="coverage-layout">
+      <NeighborhoodCoverage id="moratalaz-coverage" neighborhoods={moratalazNeighborhoods} />
+      <CoverageGroup group={moratalazNearby} sectionId="barrios-moratalaz" />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="viviendas-negocios-moratalaz" title="Un cierre adecuado para tu vivienda o negocio" wide>
+    <p class="intro">Además de atender averías, puedes pedir asesoramiento antes de <a href="/servicios/cambio_de_cerradura">cambiar una cerradura o un bombillo</a>. La elección depende de la puerta, del estado del mecanismo y de cómo necesitas utilizarlo.</p>
+    <ServiceCases cases={moratalazProperties} columns={2} />
+    <aside class="smart-note" aria-labelledby="smart-moratalaz-title">
+      <span class="note-icon"><Icon name="smart-lock" /></span>
+      <div>
+        <h3 id="smart-moratalaz-title">Si estás pensando en abrir con el móvil o un código</h3>
+        <p>También instalamos <a href="/servicios/cerraduras_inteligentes">cerraduras inteligentes</a>. Antes de elegir una, comprobamos si encaja con tu puerta y qué funciones ofrece. El acceso desde el móvil o mediante códigos depende del modelo; no todas las cerraduras incorporan las mismas opciones.</p>
+      </div>
+    </aside>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="comunidades-moratalaz" title="Portales, garajes y llaves de la comunidad" tone="light" wide>
+    <p class="intro">Atendemos cerraduras y bombillos de portales, puertas comunitarias y accesos a garajes y trasteros. Puedes consultarnos por un fallo puntual o por la necesidad de organizar mejor las llaves de las zonas comunes.</p>
+    <div class="community-options">
+      <article>
+        <div class="option-heading"><Icon name="building" /><h3>Un aviso a través de la administración</h3></div>
+        <p>Si la administración nos facilita el contacto de alguien de la comunidad, podemos coordinarnos con esa persona. Puede ser el presidente, el conserje o el vecino que nos vaya a atender. Así, la administración no tiene que hacer de enlace en cada llamada.</p>
+        <a class="text-action" href="/servicios/cerrajero_administradores_de_fincas">Servicio para administradores y comunidades <Icon name="arrow" /></a>
+      </article>
+      <article>
+        <div class="option-heading"><Icon name="key" /><h3>Menos llaves, con los accesos bien definidos</h3></div>
+        <p>Con un amaestramiento se puede organizar qué puertas abre cada llave. Por ejemplo, combinar zonas comunes y puertas privadas sin que todos los usuarios accedan a todas ellas. Primero revisamos los bombillos y quién necesita abrir cada puerta para comprobar qué sistema se puede instalar.</p>
+        <a class="text-action" href="/servicios/amaestramiento_de_bombillos">Consultar el amaestramiento de bombillos <Icon name="arrow" /></a>
+      </article>
+    </div>
+  </ServiceContentSection>
+
+  <FaqSection
+    items={moratalazFaqs}
+    id="dudas-moratalaz"
+    title="Dudas sobre puertas bloqueadas y cambios de cerradura"
+    introduction="Qué puede ocurrir si hay una llave por dentro, si falla el portal o si quieres mejorar el cierre de tu puerta."
+  />
+  <FinalCta
+    title="¿Necesitas ayuda con una puerta en Moratalaz?"
+    description="Llámanos para solicitar una apertura o consultar una reparación o instalación. También puedes escribirnos por WhatsApp."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 55rem; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .coverage-layout { display: grid; gap: 1.75rem; }
+  .smart-note { display: flex; align-items: flex-start; gap: .85rem; margin-top: 1.5rem; padding: 1.2rem; border-left: 3px solid #2368df; background: #edf3fc; border-radius: 0 6px 6px 0; }
+  .note-icon, .option-heading > :global(.icon) { color: #2368df; flex-shrink: 0; }
+  .note-icon :global(.icon) { --icon-size: 26px; margin-top: .1rem; }
+  .smart-note h3, .option-heading h3 { color: #10243e; font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
+  .smart-note p { max-width: 57rem; margin-top: .5rem; font-size: .9rem; line-height: 1.7; }
+  .community-options { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+  .community-options article { min-width: 0; padding-top: 1.1rem; border-top: 2px solid #2368df; }
+  .option-heading { display: flex; align-items: center; gap: .7rem; margin-bottom: .75rem; }
+  .option-heading > :global(.icon) { --icon-size: 24px; }
+  .community-options p { font-size: .93rem; line-height: 1.75; }
+  .text-action { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; margin-top: .75rem; font-size: .87rem; font-weight: 600; line-height: 1.5; }
+  .text-action :global(.icon) { --icon-size: 17px; }
+  @media(min-width: 960px) {
+    .coverage-layout { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .coverage-layout :global(.neighborhood-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .community-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+  }
+</style>

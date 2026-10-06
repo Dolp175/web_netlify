@@ -1,0 +1,119 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import LocalServiceLinks from '../../components/LocalServiceLinks.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import ServiceSteps from '../../components/ServiceSteps.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { centro as page } from '../../data/centro';
+import { centroSources, centroNeighborhoods, centroAliases, centroNeeds, centroSteps, centroProfiles, nearbyDistricts, centroFaqs, centroSchema } from '../../data/centroGuide';
+const adjacentGroup = { id: 'distritos-colindantes', title: 'Distritos junto a Centro', description: 'Si la dirección está fuera del distrito, consulta la página de la zona correspondiente.', featured: nearbyDistricts, remaining: [], expandLabel: '', collapseLabel: '' };
+---
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={centroSchema}>
+  <Fragment slot="head">
+    <meta name="author" content="Tu Cerrajero Local" />
+    <meta name="title" content="Cerrajero en Madrid Centro | Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Madrid centro, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+  <LocalHero title="Cerrajero en Madrid Centro" district="Centro" coverageHref="#barrios-centro" introduction="Apertura de puertas, cambio y reparación de cerraduras en el distrito Centro. En Tu Cerrajero Local atendemos avisos de viviendas, comunidades y locales, tanto urgentes como trabajos planificados." />
+  <nav class="local-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#servicios-centro">Qué necesitas</a>
+      <a href="#barrios-centro">Barrios de Centro</a>
+      <a href="#solicitar-servicio">Cómo pedir ayuda</a>
+      <a href="#dudas-centro">Preguntas frecuentes</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="servicios-centro" title="¿Qué necesitas resolver?" wide>
+    <p class="intro">Una puerta que no abre, una cerradura que falla o unas llaves que necesitas cambiar requieren valoraciones distintas. Estos son los servicios disponibles en Centro y cuándo puede tener sentido consultarlos.</p>
+    <LocalServiceLinks items={centroNeeds} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="barrios-centro" title="Servicios en todos los barrios de Madrid Centro" tone="light" wide>
+    <p class="intro coverage-intro">Nuestra cobertura en el distrito incluye sus seis barrios administrativos. Si conoces la zona por un nombre como Lavapiés, Chueca o Malasaña, puedes indicárnoslo junto a la dirección.</p>
+    <NeighborhoodCoverage id="centro-coverage" neighborhoods={centroNeighborhoods} aliases={centroAliases} source={centroSources.neighborhoods} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="solicitar-servicio" title="Cómo solicitar un cerrajero en Centro" wide>
+    <div class="request-intro">
+      <p class="intro">Llámanos o escríbenos por WhatsApp y cuéntanos qué ocurre. Con la dirección y una descripción del problema podemos orientarte y organizar el trabajo.</p>
+      <aside class="urgent-note" aria-labelledby="urgent-title">
+        <h3 id="urgent-title"><Icon name="phone" />¿Necesitas un cerrajero urgente?</h3>
+        <p>Si te has quedado fuera o no puedes cerrar, <a href="tel:+34611754389">llama al 611 754 389</a> y explica la situación. Atención todos los días de 7:00 a 24:00.</p>
+      </aside>
+    </div>
+    <ServiceSteps steps={centroSteps} columns />
+    <p class="quote-link"><a href="/presupuesto/contacto">Consultar el trabajo y solicitar presupuesto sin compromiso <Icon name="arrow" /></a></p>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="accesos-del-inmueble" title="Cerrajería para viviendas, comunidades y negocios en Madrid Centro" tone="light" wide>
+    <p class="intro">Atendemos puertas de entrada, portales y accesos a locales: aperturas, reparación y cambio de cerraduras, instalación de cerrojos y organización de llaves.</p>
+    <ul class="profile-list">
+      {centroProfiles.map(profile => <li><span class="profile-icon"><Icon name={profile.icon} /></span><h3>{profile.title}</h3><p>{profile.description}{'link' in profile && <Fragment>{' '}<a href={profile.link.href}>{profile.link.label}</a>.</Fragment>}</p></li>)}
+    </ul>
+    <aside class="lock-note" aria-label="Consejo ante una cerradura bloqueada">
+      <Icon name="key" />
+      <p><strong>Si la cerradura se bloquea, no fuerces la llave ni el mecanismo.</strong> Puedes enviarnos una foto sin desmontar piezas para orientar la consulta.</p>
+    </aside>
+  </ServiceContentSection>
+
+  <section class="nearby-section" id="cerca-de-centro" aria-labelledby="nearby-title">
+    <div class="page-width nearby-layout">
+      <div>
+        <p class="section-label">PARA UBICAR TU AVISO</p>
+        <h2 id="nearby-title">También trabajamos en distritos cercanos a Centro</h2>
+        <p>Consulta la página de tu zona para ver los servicios disponibles y cómo contactar.</p>
+      </div>
+      <CoverageGroup group={adjacentGroup} sectionId="cerca-de-centro" />
+    </div>
+  </section>
+
+  <FaqSection items={centroFaqs} id="dudas-centro" title="Preguntas sobre cerrajería en Madrid Centro" introduction="Dónde trabajamos, cómo pedir ayuda y qué puedes consultar antes de contratar el servicio." />
+  <FinalCta title="¿Necesitas ayuda con una cerradura en Centro?" description="Llámanos o escríbenos por WhatsApp. Indica la calle, el número y qué ocurre para que podamos valorar tu caso." />
+</ServiceLayout>
+
+<style>
+  .local-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .local-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .local-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .local-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 55rem; }
+  .coverage-intro { margin-bottom: 1.6rem; }
+  .request-intro { display: grid; gap: 1.25rem; margin-bottom: 1.75rem; }
+  .urgent-note { padding: 1rem 1.2rem; background: #edf3fc; border-left: 3px solid #2368df; border-radius: 0 6px 6px 0; }
+  .urgent-note h3 { display: flex; align-items: center; gap: .6rem; color: #10243e; font-weight: 700; font-size: 1rem; line-height: 1.4; margin-bottom: .5rem; }
+  .urgent-note h3 :global(.icon) { color: #2368df; }
+  .urgent-note p { font-size: .87rem; line-height: 1.65; }
+  .quote-link { margin-top: 1.25rem; font-size: .9rem; }
+  .quote-link a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; }
+  .profile-list { display: grid; gap: 1.25rem; list-style: none; padding: 0; margin-top: 1.6rem; }
+  .profile-list li { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-content: start; gap: .6rem .8rem; border-top: 1px solid #cad8e9; padding-top: 1.25rem; }
+  .profile-icon { grid-column: 1; color: #2368df; display: grid; place-items: center; width: 36px; height: 36px; }
+  .profile-icon :global(.icon) { --icon-size: 28px; }
+  .profile-list h3 { align-self: center; color: #10243e; font-weight: 700; font-size: 1.1rem; line-height: 1.4; }
+  .profile-list p { grid-column: 1 / -1; font-size: .89rem; line-height: 1.7; }
+  .lock-note { display: flex; align-items: flex-start; gap: .7rem; margin-top: 1.25rem; padding: .85rem 1rem; background: white; border-left: 3px solid #2368df; border-radius: 0 5px 5px 0; }
+  .lock-note :global(.icon) { --icon-size: 19px; color: #2368df; margin-top: .15rem; }
+  .lock-note p { font-size: .85rem; line-height: 1.65; }
+  .lock-note strong { color: #244669; }
+  .nearby-section { padding-block: 2.25rem; background: white; }
+  .nearby-layout { display: grid; gap: 1.5rem; }
+  .section-label { color: #52647b; font-size: .63rem; font-weight: 700; letter-spacing: .1em; margin-bottom: .85rem; }
+  .nearby-section h2 { color: #10243e; font-size: clamp(1.65rem, 3vw, 2.15rem); font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
+  .nearby-section p:not(.section-label) { color: #52647b; font-size: .93rem; line-height: 1.7; margin-top: .85rem; }
+  @media(min-width: 960px) {
+    .request-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .profile-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+    .nearby-section { padding-block: 3rem; }
+    .nearby-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; }
+  }
+</style>

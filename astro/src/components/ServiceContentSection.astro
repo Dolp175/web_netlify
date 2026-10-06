@@ -1,0 +1,24 @@
+---
+interface Props { id: string; title: string; tone?: 'white' | 'light'; wide?: boolean; }
+const { id, title, tone = 'white', wide = false } = Astro.props;
+---
+<section id={id} class:list={['service-content', tone]} aria-labelledby={`${id}-title`}>
+  <div class:list={['page-width', { 'reading-width': !wide }]}>
+    <span class="heading-accent" aria-hidden="true"></span>
+    <h2 id={`${id}-title`}>{title}</h2>
+    <div class="prose"><slot /></div>
+  </div>
+</section>
+<style>
+  .service-content { padding-block: 2.25rem; scroll-margin-top: 1rem; border-bottom: 1px solid #e0e7f0; }
+  .white { background: white; }
+  .light { background: #f3f6fa; }
+  .reading-width { max-width: 920px; }
+  .heading-accent { display: block; width: 28px; height: 3px; background: #2368df; margin-bottom: .85rem; }
+  h2 { color: #10243e; font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 700; line-height: 1.2; letter-spacing: -.03em; margin-bottom: 1.25rem; }
+  .prose { font-size: .97rem; line-height: 1.8; color: #52647b; overflow-wrap: anywhere; }
+  .prose :global(p + p) { margin-top: 1rem; }
+  .prose :global(a) { color: #1958c3; text-decoration: underline; text-underline-offset: 3px; }
+  .prose :global(strong) { color: #244669; font-weight: 600; }
+  @media(min-width: 960px) { .service-content { padding-block: 3rem; } }
+</style>

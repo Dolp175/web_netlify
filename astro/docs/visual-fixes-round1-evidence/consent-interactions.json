@@ -1,0 +1,83 @@
+[
+  {
+    "entered": {
+      "dialog": true,
+      "focus": "Cerrar preferencias sin guardar",
+      "size": [
+        320,
+        568
+      ]
+    },
+    "wrapped": {
+      "focus": "Guardar preferencias",
+      "r": {
+        "bottom": 532.921875,
+        "height": 44,
+        "left": 34.59375,
+        "right": 255.40625,
+        "top": 488.921875,
+        "width": 220.8125,
+        "x": 34.59375,
+        "y": 488.921875
+      }
+    },
+    "exit": {
+      "focus": "Configurar",
+      "open": false
+    }
+  },
+  {
+    "entered": {
+      "dialog": true,
+      "focus": "Cerrar preferencias sin guardar",
+      "size": [
+        390,
+        844
+      ]
+    },
+    "wrapped": {
+      "focus": "Guardar preferencias",
+      "r": {
+        "bottom": 809.890625,
+        "height": 44,
+        "left": 34.59375,
+        "right": 325.40625,
+        "top": 765.890625,
+        "width": 290.8125,
+        "x": 34.59375,
+        "y": 765.890625
+      }
+    },
+    "exit": {
+      "focus": "Configurar",
+      "open": false
+    }
+  },
+  {
+    "entered": {
+      "dialog": true,
+      "focus": "Cerrar preferencias sin guardar",
+      "size": [
+        844,
+        390
+      ]
+    },
+    "wrapped": {
+      "focus": "Guardar preferencias",
+      "r": {
+        "bottom": 349.296875,
+        "height": 44,
+        "left": 518.25,
+        "right": 678.5,
+        "top": 305.296875,
+        "width": 160.25,
+        "x": 518.25,
+        "y": 305.296875
+      }
+    },
+    "exit": {
+      "focus": "Configurar",
+      "open": false
+    }
+  }
+]

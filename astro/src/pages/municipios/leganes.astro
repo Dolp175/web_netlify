@@ -1,0 +1,40 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalMasthead from '../../components/MunicipalMasthead.astro';
+import PlaceList from '../../components/PlaceList.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Cobertura: comunicación municipal de limpieza por barrios, 05/03/2026; juntas municipales vigentes.
+// https://www.leganes.org/juntas-municipales-de-distrito
+const areas = ['Centro', 'San Nicasio', 'Zarzaquemada', 'El Carrascal', 'Leganés Norte', 'Arroyo Culebro', 'La Fortuna'];
+const seo = {name:'Leganés',slug:'leganes',title:'Cerrajero Leganes',description:'Cerrajero en Leganes, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',areas};
+const properties = [
+ {icon:'door',title:'La puerta de tu vivienda',description:'Si se han perdido las llaves, se han quedado dentro o una se ha roto, podemos valorar la apertura. También sustituimos bombillos tras una mudanza y revisamos cerraduras desgastadas o dañadas.',links:[{label:'Apertura de puertas',href:'/servicios/apertura_de_puerta'},{label:'Cambio de cerraduras',href:'/servicios/cambio_de_cerradura'}]},
+ {icon:'building',title:'El portal y las puertas comunes',description:'Un cierre que se atasca o que no permite cerrar bien necesita una revisión. El administrador puede facilitarnos un contacto de la finca para coordinar el trabajo directamente con esa persona.',links:[{label:'Reparación de cerraduras',href:'/servicios/reparacion_de_cerraduras'},{label:'Administradores y comunidades',href:'/servicios/cerrajero_administradores_de_fincas'}]},
+ {icon:'lock',title:'La entrada del local y las oficinas',description:'Atendemos cerraduras de acceso y de puertas interiores. Si cambia el personal o necesitas reorganizar las zonas de trabajo, podemos ayudarte a definir qué puertas debe abrir cada llave.',links:[{label:'Organizar llaves con amaestramiento',href:'/servicios/amaestramiento_de_bombillos'}]},
+] as const;
+const faqs = [
+ {question:'¿Hay que cambiar las llaves de todos los vecinos si falla el portal?',answerHtml:'<p>Depende de qué elemento esté averiado. Algunas reparaciones permiten conservar el bombillo y las llaves; otras pueden requerir sustituirlo. Revisamos el cierre y explicamos cómo afectaría la solución propuesta a las llaves que utiliza la comunidad.</p>'},
+ {question:'¿La apertura y el cambio de bombillo pueden formar parte de la misma consulta?',answerHtml:'<p>Sí. Si te has quedado fuera por una pérdida de llaves, puedes consultar ambas cosas. Revisamos cómo abrir la puerta y las opciones compatibles para cambiar el bombillo, de modo que las llaves extraviadas dejen de abrir.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalMasthead place="Leganés" title="Cerrajero en Leganés" introduction="Servicio de apertura de puertas y cambio de cerraduras en Leganés. Atendemos averías y trabajos programados en viviendas, comunidades y negocios, desde una llave perdida hasta la renovación del cierre de una puerta." />
+ <nav class="m-index" aria-label="Contenido de esta página"><div class="page-width"><a href="#cobertura-leganes">Barrios y cobertura</a><a href="#puertas-leganes">Puertas que atendemos</a><a href="#instalaciones-leganes">Nuevas instalaciones</a></div></nav>
+ <section class="m-section" id="cobertura-leganes" aria-labelledby="cobertura-title"><div class="page-width m-pair">
+  <div><p class="m-label">COBERTURA EN EL MUNICIPIO</p><h2 id="cobertura-title">Barrios y zonas de Leganés</h2><p>Trabajamos en el centro y en los barrios del municipio, incluida La Fortuna. Puedes solicitar tanto una apertura como una reparación o un cambio de cerradura en estas zonas.</p><p>Para una intervención en un portal o un local, conviene concretar qué acceso necesita atención: la entrada principal o una puerta interior.</p></div>
+  <PlaceList places={areas} />
+ </div></section>
+ <section class="m-section m-light" id="puertas-leganes" aria-labelledby="puertas-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">EL SERVICIO SEGÚN LA PUERTA</p><h2 id="puertas-title">De la cerradura de casa a los accesos compartidos</h2><p>Te explicamos las opciones para la puerta concreta que quieres abrir, reparar o mejorar.</p></header>
+  <PropertyServiceList groups={properties} />
+ </div></section>
+ <section class="m-section" id="instalaciones-leganes" aria-labelledby="instalaciones-title"><div class="page-width m-split">
+  <article><p class="m-label">SI QUIERES CAMBIAR LA FORMA DE ABRIR</p><h2 id="instalaciones-title">Valorar una cerradura inteligente antes de instalarla</h2><p>Una cerradura inteligente puede ofrecer acceso con móvil o código, según el modelo. Antes de elegirla revisamos la puerta, la cerradura actual y cómo necesitas gestionar los accesos.</p><p>No basta con escoger una forma de apertura: también conviene conocer qué alimentación y conexión necesita el sistema y cuáles son sus funciones reales.</p><a class="m-link" href="/servicios/cerraduras_inteligentes">Ver el servicio de cerraduras inteligentes <Icon name="arrow" /></a></article>
+  <aside class="m-panel m-tint"><Icon name="check" /><h3>Consulta sin compromiso</h3><p>Puedes plantear el cambio aunque todavía no hayas elegido una cerradura. Te orientamos sobre las opciones compatibles y concretamos la propuesta y el presupuesto antes de realizar el trabajo.</p><a class="m-link" href="/presupuesto/contacto">Consultar una instalación <Icon name="arrow" /></a></aside>
+ </div><div class="page-width"><nav class="m-nearby" aria-label="Cobertura próxima a Leganés"><span>También atendemos en municipios próximos</span><a href="/municipios/getafe">Getafe <Icon name="arrow" /></a><a href="/municipios/alcorcon">Alcorcón <Icon name="arrow" /></a><a href="/municipios/fuenlabrada">Fuenlabrada <Icon name="arrow" /></a></nav></div></section>
+ <FaqSection items={faqs} id="dudas-leganes" title="Qué ocurre con las llaves cuando intervenimos" introduction="Una reparación de portal y una pérdida de llaves requieren valorar cosas diferentes. Estas son dos consultas que puedes hacernos." />
+ <FinalCta title="¿Qué puerta necesitas abrir o reparar en Leganés?" description="Llámanos o escríbenos por WhatsApp para consultar una avería, un cambio de llaves o una instalación. Presupuesto previo y sin compromiso." />
+</MunicipalLayout>

@@ -1,0 +1,52 @@
+---
+import MunicipalLayout from '../../layouts/MunicipalLayout.astro';
+import MunicipalityHero from '../../components/MunicipalityHero.astro';
+import ServiceLinkRows from '../../components/ServiceLinkRows.astro';
+import PlaceList from '../../components/PlaceList.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+// Denominaciones locales contrastadas en documentación y comunicaciones municipales.
+// https://www.ayto-sanfernando.com/poligonos-industriales/
+// https://www.ayto-sanfernando.com/wp-content/uploads/2023/10/Acta-sesion-extraordinaria-y-urgente-04-10-2022.pdf
+// https://www.ayto-sanfernando.com/el-iv-plan-municipal-de-asfaltado-pasa-por-40-calles-renovando-la-imagen-urbana-y-mejorando-la-movilidad-en-practicamente-todos-los-barrios/
+const areas = ['Casco antiguo','Parque Henares','Fuencasa','Parque Empresarial de San Fernando'];
+const seo = {name:'San Fernando de Henares',slug:'san-fernando-henares',title:'Cerrajero San Fernando de Henares',description:'Cerrajero en San Fernando de Henares, ofrecemos servicios de cerrajería, incluyendo apertura de puertas y cambio de cerraduras',areas};
+const services = [
+ {title:'Apertura de puertas',icon:'door' as const,description:'Abrimos puertas cuando las llaves se han quedado dentro, se han perdido o la cerradura se ha bloqueado. Comprobamos el estado de la puerta para valorar la intervención.',href:'/servicios/apertura_de_puerta'},
+ {title:'Reparación de cerraduras',icon:'tools' as const,description:'Si la llave se atasca o el mecanismo no cierra correctamente, revisamos la cerradura para valorar la reparación. También atendemos cerraduras interiores.',href:'/servicios/reparacion_de_cerraduras'},
+];
+const groups = [
+ {icon:'building' as const,title:'El portal y las puertas de la comunidad',description:'El administrador puede trasladarnos la incidencia y el contacto de una persona de la finca. Coordinamos con ella la intervención en la puerta comunitaria y concretamos el trabajo que se va a realizar.',links:[{label:'Atención a administradores y comunidades',href:'/servicios/cerrajero_administradores_de_fincas'}]},
+ {icon:'lock' as const,title:'Las llaves de una oficina o un negocio',description:'Un amaestramiento permite definir qué puertas abre cada llave. Si prefieres otra forma de gestionar los accesos, podemos estudiar una cerradura inteligente, comprobando la puerta y las funciones que necesitas.',links:[{label:'Amaestramiento de bombillos',href:'/servicios/amaestramiento_de_bombillos'},{label:'Cerraduras inteligentes',href:'/servicios/cerraduras_inteligentes'}]},
+];
+const faqs = [
+ {question:'¿Puedo consultar trabajos en varias puertas del mismo inmueble?',answerHtml:'<p>Sí. Puedes plantearnos la apertura, reparación o cambio que necesitas en cada puerta. Te explicamos qué necesita cada una y el presupuesto de los trabajos que nos solicites.</p>'},
+ {question:'¿Podemos cambiar las llaves de una puerta sin cambiar las de las demás?',answerHtml:'<p>Si la puerta tiene un bombillo independiente, su sustitución puede permitirlo. Cuando las llaves forman parte de un amaestramiento, hay que revisar la configuración antes de decidir el cambio para no alterar los accesos que se quieren conservar.</p>'},
+];
+---
+<MunicipalLayout {...seo}>
+ <MunicipalityHero place="San Fernando de Henares" title="Cerrajero en San Fernando de Henares" introduction="Servicio de apertura, reparación y cambio de cerraduras para viviendas y negocios de San Fernando de Henares. También atendemos portales y puertas de uso comunitario." links={[{label:'Servicios de cerrajería',href:'#servicios-san-fernando'},{label:'Cobertura',href:'#cobertura-san-fernando'},{label:'Puertas compartidas',href:'#fincas-san-fernando'}]} />
+ <section class="m-section" id="servicios-san-fernando" aria-labelledby="servicios-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">AVERÍAS Y CAMBIOS DE LLAVES</p><h2 id="servicios-title">Resolver una avería o renovar la cerradura</h2><p>Puedes solicitar una apertura o consultar un problema que todavía te permite usar la puerta. Si lo que buscas es cambiar las llaves o mejorar el cierre, también preparamos ese trabajo.</p></header>
+  <div class="m-split repair-change"><ServiceLinkRows {services} /><article class="m-panel m-tint"><Icon name="lock" /><h3>Cambio de cerraduras y bombillos</h3><p>Una mudanza o la pérdida de una llave pueden ser motivos para cambiar el bombillo, aunque la cerradura siga funcionando.</p><p>Si el cierre está deteriorado o quieres mejorarlo, comprobamos la instalación y te explicamos qué opciones admite. El presupuesto se concreta antes de realizar el trabajo.</p><a class="m-link" href="/servicios/cambio_de_cerradura">Consultar un cambio de cerradura <Icon name="arrow" /></a></article></div>
+ </div></section>
+ <section class="m-section m-light" id="cobertura-san-fernando" aria-labelledby="cobertura-title"><div class="page-width">
+  <div class="m-split"><header><p class="m-label">BARRIOS Y ZONAS</p><h2 id="cobertura-title">Atención en San Fernando de Henares</h2></header><p>Prestamos servicio en el casco antiguo, Parque Henares y Fuencasa, para viviendas, comunidades y negocios. También atendemos puertas de locales y oficinas del Parque Empresarial de San Fernando.</p></div>
+  <PlaceList places={areas} columns={2} />
+  <nav class="m-nearby" aria-label="Municipios próximos a San Fernando de Henares"><span>También en municipios próximos</span><a href="/municipios/coslada">Coslada <Icon name="arrow" /></a><a href="/municipios/torrejon-de-ardoz">Torrejón de Ardoz <Icon name="arrow" /></a><a href="/municipios/rivas">Rivas-Vaciamadrid <Icon name="arrow" /></a></nav>
+ </div></section>
+ <section class="m-section" id="fincas-san-fernando" aria-labelledby="fincas-title"><div class="page-width">
+  <header class="m-heading"><p class="m-label">COMUNIDADES Y EMPRESAS</p><h2 id="fincas-title">Portales comunitarios y accesos de oficinas</h2><p>Además de reparar una avería, podemos preparar cambios en las cerraduras o en las llaves de los accesos comunes.</p></header>
+  <PropertyServiceList {groups} />
+  <p class="m-note">Para un trabajo programado, puedes enviar una consulta mediante el <a href="/presupuesto/contacto">formulario de presupuesto</a>.</p>
+ </div></section>
+ <FaqSection items={faqs} id="dudas-san-fernando" title="Dudas cuando hay varias puertas o llaves" introduction="Puedes consultar trabajos en varias puertas o preguntarnos si es posible cambiar las llaves de una sola." />
+ <FinalCta title="¿Necesitas un cerrajero en San Fernando de Henares?" description="Llama o escribe por WhatsApp. Hablarás con el responsable del servicio y podrás consultar el presupuesto sin compromiso." />
+</MunicipalLayout>
+<style>
+ #cobertura-san-fernando .m-split{margin-bottom:1.2rem}
+ .m-panel > :global(.icon){--icon-size:29px;color:#1958c3}.m-panel h3{margin-top:.85rem}.m-note{margin-top:1.5rem}
+ @media(min-width:960px){.repair-change{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}}
+</style>

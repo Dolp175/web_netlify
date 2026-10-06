@@ -1,0 +1,83 @@
+{
+  "source": {
+    "baselineFiles": 259,
+    "unchanged": 259,
+    "changed": [],
+    "missing": []
+  },
+  "dist": {
+    "baselineFiles": 74,
+    "unchanged": 74,
+    "changed": [],
+    "missing": [],
+    "extra": []
+  },
+  "newFilesOutsideDocumentaryScope": [],
+  "documentaryFilesAdded": [
+    "docs/audit-evidence/2026-10-04/README.md",
+    "docs/audit-evidence/2026-10-04/V01-contact-390.jpg",
+    "docs/audit-evidence/2026-10-04/V01-contrast.json",
+    "docs/audit-evidence/2026-10-04/V02-article-focus-1440x568.jpg",
+    "docs/audit-evidence/2026-10-04/V02-geometry.json",
+    "docs/audit-evidence/2026-10-04/V03-consent-menu-320.jpg",
+    "docs/audit-evidence/2026-10-04/V03-geometry.json",
+    "docs/audit-evidence/2026-10-04/V04-navigation-320.jpg",
+    "docs/audit-evidence/2026-10-04/article-matrix.json",
+    "docs/audit-evidence/2026-10-04/article-table-keyboard-320.jpg",
+    "docs/audit-evidence/2026-10-04/browser-matrix.json",
+    "docs/audit-evidence/2026-10-04/consent-dialog-320.jpg",
+    "docs/audit-evidence/2026-10-04/form-failure-320.jpg",
+    "docs/audit-evidence/2026-10-04/form-failure.json",
+    "docs/audit-evidence/2026-10-04/form-sending-320.jpg",
+    "docs/audit-evidence/2026-10-04/form-success-320.jpg",
+    "docs/audit-evidence/2026-10-04/independent-capture-review.md",
+    "docs/audit-evidence/2026-10-04/integrity.json",
+    "docs/audit-evidence/2026-10-04/navigation-keyboard.json",
+    "docs/audit-evidence/2026-10-04/validate.log",
+    "docs/full-visual-responsive-audit.md"
+  ],
+  "trackedDiffUnchanged": true,
+  "gitStatusAdded": [
+    "?? astro/docs/audit-evidence/2026-10-04/README.md",
+    "?? astro/docs/audit-evidence/2026-10-04/V01-contact-390.jpg",
+    "?? astro/docs/audit-evidence/2026-10-04/V01-contrast.json",
+    "?? astro/docs/audit-evidence/2026-10-04/V02-article-focus-1440x568.jpg",
+    "?? astro/docs/audit-evidence/2026-10-04/V02-geometry.json",
+    "?? astro/docs/audit-evidence/2026-10-04/V03-consent-menu-320.jpg",
+    "?? astro/docs/audit-evidence/2026-10-04/V03-geometry.json",
+    "?? astro/docs/audit-evidence/2026-10-04/V04-navigation-320.jpg",
+    "?? astro/docs/audit-evidence/2026-10-04/article-matrix.json",
+    "?? astro/docs/audit-evidence/2026-10-04/article-table-keyboard-320.jpg",
+    "?? astro/docs/audit-evidence/2026-10-04/browser-matrix.json",
+    "?? astro/docs/audit-evidence/2026-10-04/consent-dialog-320.jpg",
+    "?? astro/docs/audit-evidence/2026-10-04/form-failure-320.jpg",
+    "?? astro/docs/audit-evidence/2026-10-04/form-failure.json",
+    "?? astro/docs/audit-evidence/2026-10-04/form-sending-320.jpg",
+    "?? astro/docs/audit-evidence/2026-10-04/form-success-320.jpg",
+    "?? astro/docs/audit-evidence/2026-10-04/independent-capture-review.md",
+    "?? astro/docs/audit-evidence/2026-10-04/integrity.json",
+    "?? astro/docs/audit-evidence/2026-10-04/navigation-keyboard.json",
+    "?? astro/docs/full-visual-responsive-audit.md"
+  ],
+  "gitStatusRemoved": [],
+  "generatedHTML": 58,
+  "parseableJSONLD": 53,
+  "browser": {
+    "rows": 290,
+    "routes": 58,
+    "dimensionMismatches": 0,
+    "overflowCases": 0,
+    "clippingCases": 0
+  },
+  "date": "2026-10-04",
+  "validation": {
+    "command": "npm run validate",
+    "tests": 140,
+    "pass": 140,
+    "negativeBuilds": 8,
+    "errors": 0,
+    "warnings": 0,
+    "hints": 0,
+    "result": "PASS"
+  }
+}

@@ -1,0 +1,99 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import ServiceItem from '../../components/ServiceItem.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  villaverde as page, villaverdeRepairs, villaverdeNeighborhoods,
+  villaverdeNearby, villaverdeImprovements, villaverdeFaqs, villaverdeSchema,
+} from '../../data/villaverde';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={villaverdeSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Villaverde| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Villaverde, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Villaverde"
+    district="Villaverde"
+    introduction="Si necesitas abrir una puerta, reparar una cerradura o mejorar el cierre de tu casa o negocio, puedes contar con Tu Cerrajero Local. Trabajamos en todo Villaverde, tanto para resolver una urgencia como para preparar un cambio de cerradura."
+    summary="Servicio en Villaverde Alto, San Cristóbal, Butarque, Los Rosales y Los Ángeles. Atención directa a particulares, comunidades y negocios."
+    coverageHref="#barrios-villaverde"
+    coverageLabel="Ver los barrios donde trabajamos"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#averias-villaverde">Aperturas y averías</a>
+      <a href="#barrios-villaverde">Cobertura en Villaverde</a>
+      <a href="#mejoras-villaverde">Cerraduras y accesos</a>
+      <a href="#dudas-villaverde">Preguntas frecuentes</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="averias-villaverde" title="Si la puerta no abre o la cerradura falla" wide>
+    <p class="intro">Si no puedes entrar o la puerta no cierra bien, cuéntanos qué ocurre para valorar si necesitas una apertura o una reparación.</p>
+    <ul class="repair-options">
+      {villaverdeRepairs.map(service => <li><ServiceItem service={service} /></li>)}
+    </ul>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="barrios-villaverde" title="Cerrajería en los cinco barrios de Villaverde" tone="light" wide>
+    <p class="intro coverage-intro">Atendemos viviendas, comunidades y negocios en los cinco barrios. La cobertura incluye tanto aperturas y reparaciones como instalaciones que quieras programar.</p>
+    <div class="coverage-layout">
+      <NeighborhoodCoverage id="villaverde-coverage" neighborhoods={villaverdeNeighborhoods} />
+      <CoverageGroup group={villaverdeNearby} sectionId="barrios-villaverde" />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="mejoras-villaverde" title="Cambiar las llaves, mejorar el cierre u organizar los accesos" wide>
+    <p class="intro">Además de resolver averías, puedes consultarnos sobre cambios en las cerraduras de casa, del edificio o del negocio. Para orientarte, tenemos en cuenta la puerta, el cierre actual y quién necesita acceder.</p>
+    <PropertyServiceList groups={villaverdeImprovements} />
+    <p class="quote-link"><a href="/presupuesto/contacto">Consultar una mejora y pedir presupuesto sin compromiso <Icon name="arrow" /></a></p>
+  </ServiceContentSection>
+
+  <FaqSection
+    items={villaverdeFaqs}
+    id="dudas-villaverde"
+    title="Preguntas sobre el servicio"
+    introduction="Atención en Villaverde Bajo y qué hacer cuando una cerradura sigue abriendo, pero puede haber sufrido daños."
+  />
+  <FinalCta
+    title="¿Necesitas un cerrajero en Villaverde?"
+    description="Contacta para resolver una avería o preparar una mejora de tu cerradura. Te atendemos directamente por teléfono y WhatsApp, con presupuesto previo y sin compromiso."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 56rem; }
+  .repair-options { display: grid; gap: 1rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .repair-options li { min-width: 0; }
+  .repair-options :global(.service-item > a) { color: inherit; text-decoration: none; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .coverage-layout { display: grid; gap: 1.75rem; }
+  .quote-link { margin-top: 1.25rem; font-size: .88rem; }
+  .quote-link a { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; }
+  .quote-link :global(.icon) { --icon-size: 17px; }
+  @media(min-width: 960px) {
+    .repair-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .coverage-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  }
+</style>

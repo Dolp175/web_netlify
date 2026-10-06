@@ -3,6 +3,8 @@ import MainNavigation from './MainNavigation.astro';
 import ContactActions from './ContactActions.astro';
 import Icon from './Icon.astro';
 import { business } from '../data/business';
+interface Props { internalNavigation?: boolean; }
+const { internalNavigation = false } = Astro.props;
 ---
 <header class="site-header">
   <div class="header-strip">
@@ -19,5 +21,5 @@ import { business } from '../data/business';
     <span class="header-promise">Sin intermediarios.<br /><strong>Presupuesto previo.</strong></span>
     <ContactActions compact />
   </div>
-  <MainNavigation />
+  <MainNavigation internalNavigation={internalNavigation} />
 </header>

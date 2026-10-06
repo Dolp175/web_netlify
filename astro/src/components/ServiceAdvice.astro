@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+interface Props { title: string; items: readonly string[]; }
+const { title, items } = Astro.props;
+---
+<!-- Adaptación del acento lateral de paginasamedida/BlogCallout.astro a recomendaciones breves. -->
+<aside class="service-advice" aria-label={title}>
+  <h3>{title}</h3>
+  <ul>{items.map(item => <li><Icon name="check" /><span>{item}</span></li>)}</ul>
+</aside>
+<style>
+  .service-advice { border-left: 3px solid #2368df; background: white; padding: 1.25rem; border-radius: 0 6px 6px 0; margin-top: 1.75rem; }
+  h3 { color: #10243e; font-size: 1.12rem; font-weight: 700; line-height: 1.4; margin-bottom: 1rem; }
+  ul { display: grid; gap: .85rem; list-style: none; padding: 0; margin: 0; }
+  li { display: flex; align-items: flex-start; gap: .6rem; font-size: .87rem; line-height: 1.6; color: #52647b; }
+  li :global(.icon) { --icon-size: 18px; color: #2368df; margin-top: .15rem; }
+  @media(min-width: 640px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.75rem; } }
+</style>

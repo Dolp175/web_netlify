@@ -1,0 +1,138 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import ServiceItem from '../../components/ServiceItem.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  puenteVallecas as page, puenteNeighborhoods, puenteOpening,
+  puenteInstallations, puenteNearby, puenteFaqs, puenteSchema,
+} from '../../data/puenteVallecas';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={puenteSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Puente de Vallecas| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Puente de Vallecas, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Puente de Vallecas"
+    district="Puente de Vallecas"
+    introduction="Si una cerradura se atasca, no cierra bien o te impide entrar, en Tu Cerrajero Local puedes solicitar una reparación o una apertura en Puente de Vallecas. También cambiamos bombillos y cerraduras e instalamos nuevos sistemas de acceso en viviendas, comunidades y negocios."
+    summary="Servicio en Entrevías, San Diego, Palomeras Bajas, Palomeras Sureste, Portazgo y Numancia."
+    coverageHref="#barrios-puente-vallecas"
+    coverageLabel="Ver barrios y distritos próximos"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#averias-puente-vallecas">Reparación y apertura</a>
+      <a href="#barrios-puente-vallecas">Barrios atendidos</a>
+      <a href="#instalaciones-puente-vallecas">Cambios e instalaciones</a>
+      <a href="#comunidades-puente-vallecas">Comunidades</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="averias-puente-vallecas" title="Reparación de cerraduras y apertura de puertas" wide>
+    <div class="repair-layout">
+      <div class="repair-copy">
+        <h3>Cuando la cerradura ya no funciona como antes</h3>
+        <p>Si la cerradura empieza a fallar al abrir o cerrar, podemos revisarla. Estos son algunos de los problemas que atendemos:</p>
+        <ul class="symptoms">
+          <li><Icon name="check" />La llave ofrece resistencia al girar.</li>
+          <li><Icon name="check" />El cierre se queda a medias.</li>
+          <li><Icon name="check" />El mecanismo tiene holgura o se atasca.</li>
+        </ul>
+        <p>Revisamos el mecanismo para identificar el problema y explicarte qué se puede reparar y si conviene sustituir alguna pieza.</p>
+        <a class="text-action" href="/servicios/reparacion_de_cerraduras">Consultar la reparación de cerraduras <Icon name="arrow" /></a>
+      </div>
+      <div class="opening-option"><ServiceItem service={puenteOpening} /></div>
+    </div>
+    <p class="urgent-note"><Icon name="phone" /><span>Si la avería te impide entrar o cerrar la puerta correctamente, <a href={business.phoneHref}>llámanos y cuéntanos qué ocurre</a>.</span></p>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="barrios-puente-vallecas" title="Cobertura en los seis barrios de Puente de Vallecas" tone="light" wide>
+    <p class="intro coverage-intro">Trabajamos en puertas y cerraduras de viviendas, locales y comunidades en los seis barrios del distrito.</p>
+    <div class="coverage-layout">
+      <NeighborhoodCoverage id="puente-vallecas-coverage" neighborhoods={puenteNeighborhoods} />
+      <CoverageGroup group={puenteNearby} sectionId="barrios-puente-vallecas" />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="instalaciones-puente-vallecas" title="Cerraduras, llaves y nuevas instalaciones" wide>
+    <p class="intro">No hace falta esperar a una avería para cambiar el cierre. Puedes consultarnos si quieres renovar las llaves de tu vivienda, organizar quién puede acceder a cada zona de un negocio o estudiar otra forma de abrir la puerta.</p>
+    <ul class="installation-options">
+      {puenteInstallations.map(service => <li><ServiceItem service={service} /></li>)}
+    </ul>
+    <p class="installation-contact">Si todavía no sabes qué opción necesitas, <a href="/presupuesto/contacto">consulta tu instalación y pide presupuesto sin compromiso</a>. Te orientamos según la puerta y el uso que le vas a dar.</p>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="comunidades-puente-vallecas" title="Avisos de portales y accesos comunitarios" tone="light" wide>
+    <div class="community-layout">
+      <div>
+        <p>Cuando el portal se queda bloqueado o el cierre no responde bien, la comunidad puede solicitar una revisión. Trabajamos en cerraduras y bombillos de portales, puertas comunitarias y accesos a garajes o trasteros.</p>
+        <p>Si además se plantea reorganizar las llaves de la finca, conviene revisar qué puertas se quieren incluir antes de cambiar los bombillos por separado. Así se puede valorar un sistema de amaestramiento que tenga en cuenta los accesos comunes y los privados.</p>
+      </div>
+      <aside class="admin-note" aria-labelledby="admin-puente-vallecas-title">
+        <h3 id="admin-puente-vallecas-title"><Icon name="building" />Si lo gestiona una administración de fincas</h3>
+        <p>El administrador puede pasarnos el aviso y el contacto del presidente, conserje o vecino que nos vaya a atender. Podemos coordinarnos con esa persona para organizar la intervención, sin que la administración tenga que hacer de intermediaria en cada llamada.</p>
+        <a class="text-action" href="/servicios/cerrajero_administradores_de_fincas">Servicio para administradores de fincas <Icon name="arrow" /></a>
+      </aside>
+    </div>
+  </ServiceContentSection>
+
+  <FaqSection
+    items={puenteFaqs}
+    id="dudas-puente-vallecas"
+    title="Sobre las averías y la cobertura en Puente de Vallecas"
+    introduction="Cuándo revisar una cerradura que falla a veces y dónde puedes solicitar el servicio."
+  />
+  <FinalCta
+    title="Solicita tu cerrajero en Puente de Vallecas"
+    description="Llama para una reparación urgente o escríbenos para consultar un cambio de cerradura o una instalación. Te atendemos por teléfono y WhatsApp."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 56rem; }
+  .repair-layout, .coverage-layout, .community-layout { display: grid; gap: 1.5rem; }
+  .repair-copy h3, .admin-note h3 { color: #10243e; font-size: 1.1rem; font-weight: 700; line-height: 1.4; margin-bottom: .8rem; }
+  .symptoms { list-style: none; display: grid; gap: .6rem; margin: 1rem 0; padding: 0; }
+  .symptoms li { display: flex; align-items: center; gap: .6rem; color: #244669; font-size: .9rem; }
+  .symptoms :global(.icon) { --icon-size: 18px; color: #2368df; }
+  .opening-option, .installation-options li { min-width: 0; }
+  .opening-option :global(.service-item > a), .installation-options :global(.service-item > a) { color: inherit; text-decoration: none; }
+  .text-action { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; margin-top: .7rem; font-size: .87rem; font-weight: 600; line-height: 1.5; }
+  .text-action :global(.icon) { --icon-size: 17px; }
+  .urgent-note { display: flex; align-items: flex-start; gap: .7rem; margin-top: 1.5rem; padding: .85rem 1rem; border-left: 3px solid #2368df; border-radius: 0 5px 5px 0; background: #edf3fc; font-size: .87rem; line-height: 1.65; }
+  .urgent-note :global(.icon) { --icon-size: 19px; color: #2368df; margin-top: .15rem; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .installation-options { display: grid; gap: 1rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
+  .installation-contact { margin-top: 1.25rem; font-size: .9rem; }
+  .admin-note { padding: 1.15rem; border-left: 3px solid #2368df; border-radius: 0 6px 6px 0; background: white; }
+  .admin-note h3 { display: flex; align-items: flex-start; gap: .6rem; font-size: 1.05rem; }
+  .admin-note h3 :global(.icon) { --icon-size: 23px; color: #2368df; margin-top: .1rem; }
+  .admin-note p { font-size: .9rem; line-height: 1.7; }
+  @media(min-width: 960px) {
+    .repair-layout { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .coverage-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .coverage-layout :global(.neighborhood-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .installation-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .community-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  }
+</style>

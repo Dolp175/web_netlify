@@ -1,0 +1,134 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import BusinessServiceHero from '../../components/BusinessServiceHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import ServiceSteps from '../../components/ServiceSteps.astro';
+import ContactChannels from '../../components/ContactChannels.astro';
+import CaseTraceability from '../../components/CaseTraceability.astro';
+import ServicesSection from '../../components/ServicesSection.astro';
+import BenefitItem from '../../components/BenefitItem.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { managementPage as page, managementSchema, managementSteps, managementChannels, ongoingBenefits, communityServices, managementFaqs } from '../../data/propertyManagement';
+---
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={managementSchema}>
+  <Fragment slot="head">
+    <meta name="author" content="Tu Cerrajero Local" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+  <BusinessServiceHero title={page.h1} breadcrumb="Administradores y comunidades" email={page.email} introduction="Nos pasas el aviso y, si nos facilitas un contacto de la comunidad, coordinamos la intervención hasta su resolución. Menos gestiones para tu administración." />
+  <nav class="section-nav" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#gestion-incidencia">Cómo trabajamos</a>
+      <a href="#canales-avisos">Enviar un aviso</a>
+      <a href="#trazabilidad">Seguimiento</a>
+      <a href="#servicios-comunidades">Servicios</a>
+      <a href="#dudas-administradores">Preguntas frecuentes</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="gestion-incidencia" title="Menos gestiones para el administrador" wide>
+    <p class="intro process-intro">En Tu Cerrajero Local ofrecemos cerrajería para comunidades de propietarios en Madrid y nos ocupamos también de la coordinación. El objetivo es que puedas trasladarnos la incidencia sin tener que hacer de enlace en cada paso.</p>
+    <ServiceSteps steps={managementSteps} columns />
+    <p class="process-note"><Icon name="check" /><span>Nos coordinamos con el presidente, conserje, vecino o persona que nos indiques.</span></p>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="canales-avisos" title="Nos adaptamos a tu forma de trabajar" tone="light" wide>
+    <div class="channels-layout">
+      <div class="channels-copy">
+        <p>Si tu administración trabaja por email, teléfono, WhatsApp o con una aplicación de gestión, partimos de ese proceso para acordar cómo recibir y gestionar los avisos.</p>
+        <p class="principle">No te pedimos que cambies tu forma de trabajar. Intentamos adaptarnos nosotros.</p>
+        <div class="technical-support">
+          <span class="technical-icon"><Icon name="monitor" /></span>
+          <h3>Capacidad para adaptar procesos</h3>
+          <p>Contamos con un ingeniero informático. Podemos adaptar procesos o crear sistemas específicos de seguimiento según las necesidades de tu administración.</p>
+          <p>Primero conocemos cómo trabajáis y qué información necesitáis consultar. A partir de ahí, planteamos la adaptación.</p>
+        </div>
+      </div>
+      <ContactChannels channels={managementChannels} />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="trazabilidad" title="Cada aviso, identificable y consultable" wide>
+    <p class="intro">Si necesitas que cada aviso genere un expediente y pueda consultarse después, podemos implementar un sistema con ese objetivo. Acordamos contigo cómo organizar la información y el seguimiento.</p>
+    <CaseTraceability />
+  </ServiceContentSection>
+
+  <section class="community-priority" id="prioridad-comunidades" aria-labelledby="priority-title">
+    <div class="page-width priority-layout">
+      <div class="priority-copy">
+        <p class="priority-eyebrow"><Icon name="clock" />ATENCIÓN A ADMINISTRACIONES</p>
+        <h2 id="priority-title">Tus avisos tienen prioridad</h2>
+        <p>Los avisos procedentes de administradores de fincas tienen prioridad. Nuestro correo de avisos está automatizado para generar una alerta en el móvil del cerrajero cuando entra una incidencia de este tipo.</p>
+        <p class="priority-hours">Todos los días · 7:00–24:00</p>
+      </div>
+      <div class="response-figure">
+        <p class="figure-label">SEGÚN NUESTRA EXPERIENCIA HABITUAL</p>
+        <p class="response-value"><span>≈</span> 99<span>%</span></p>
+        <p class="response-explanation">de los avisos de comunidades se resuelven el mismo día.</p>
+        <p class="response-exceptions">Es una cifra aproximada, no una garantía. Excepcionalmente pueden necesitarse materiales, piezas específicas o una segunda intervención.</p>
+      </div>
+    </div>
+  </section>
+
+  <ServicesSection services={communityServices} id="servicios-comunidades" title="Cerrajería para las necesidades de tu comunidad" description="Aperturas, reparación, sustitución y organización de accesos. Valoramos el trabajo según la puerta, el mecanismo y las necesidades de la comunidad de vecinos." />
+
+  <ServiceContentSection id="varias-comunidades" title="Una relación continuada con tu administración" wide>
+    <div class="ongoing-layout">
+      <div>
+        <p>Si gestionas varias comunidades en Madrid, podemos acordar una forma de trabajo que te ayude a trasladar las incidencias y a coordinar cada intervención.</p>
+        <p>El objetivo es mantener una relación práctica: saber cómo enviarnos el aviso, con quién debemos hablar en cada finca y qué seguimiento necesita tu administración.</p>
+        <a class="ongoing-link" href={`mailto:${page.email}`}>Cuéntanos cómo trabaja tu administración <Icon name="arrow" /></a>
+      </div>
+      <ul class="ongoing-benefits">{ongoingBenefits.map(benefit => <BenefitItem benefit={benefit} />)}</ul>
+    </div>
+  </ServiceContentSection>
+
+  <FaqSection items={managementFaqs} id="dudas-administradores" title="Preguntas de administradores de fincas" introduction="Coordinación con la comunidad, canales de aviso y seguimiento de las incidencias." />
+  <FinalCta id="contacto-administradores" title="¿Gestionas comunidades en Madrid?" description="Envíanos un aviso o cuéntanos cómo trabajáis. Acordamos contigo la forma de coordinarnos con tu administración y cada comunidad." email={page.email} />
+</ServiceLayout>
+
+<style>
+  .section-nav { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-nav > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-nav a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-nav a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 55rem; }
+  .process-intro { margin-bottom: 1.65rem; }
+  .process-note { display: flex; align-items: flex-start; gap: .65rem; color: #244669; font-size: .86rem; line-height: 1.6; margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid #dce4ef; }
+  .process-note :global(.icon) { color: #2368df; margin-top: .1rem; }
+  .channels-layout, .ongoing-layout { display: grid; gap: 1.75rem; }
+  .channels-copy { min-width: 0; }
+  .principle { color: #10243e; font-weight: 700; font-size: 1.25rem; line-height: 1.45; letter-spacing: -.02em; max-width: 29rem; }
+  .technical-support { border-left: 3px solid #2368df; padding: 1.15rem; margin-top: 1.4rem; background: white; border-radius: 0 6px 6px 0; }
+  .technical-icon { display: block; color: #2368df; margin-bottom: .75rem; }
+  .technical-icon :global(.icon) { --icon-size: 28px; }
+  .technical-support h3 { font-weight: 700; font-size: 1.05rem; color: #10243e; margin-bottom: .6rem; line-height: 1.4; }
+  .technical-support p { font-size: .87rem; line-height: 1.7; }
+  .community-priority { background: #173759; color: white; border-top: 3px solid #2368df; padding-block: 2.25rem; scroll-margin-top: 1rem; }
+  .priority-layout { display: grid; gap: 1.75rem; }
+  .priority-eyebrow { display: flex; align-items: center; gap: .55rem; font-size: .62rem; font-weight: 700; letter-spacing: .1em; color: #a9caff; margin-bottom: .9rem; }
+  .priority-eyebrow :global(.icon) { --icon-size: 18px; }
+  .priority-copy h2 { color: white; font-size: clamp(1.75rem, 3vw, 2.35rem); letter-spacing: -.03em; font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+  .priority-copy > p:not(.priority-eyebrow) { font-size: .94rem; line-height: 1.75; color: #d1deed; }
+  .priority-copy .priority-hours { margin-top: 1rem; font-weight: 600; }
+  .response-figure { border-top: 1px solid #46617f; padding-top: 1.5rem; }
+  .figure-label { font-size: .61rem; font-weight: 700; letter-spacing: .07em; color: #a9caff; }
+  .response-value { font-size: clamp(4rem, 7vw, 5.5rem); line-height: 1.1; letter-spacing: -.045em; font-weight: 700; color: white; margin-block: .55rem; }
+  .response-value span { font-size: .5em; font-weight: 500; color: #a9caff; }
+  .response-explanation { font-size: 1rem; line-height: 1.5; max-width: 24rem; color: white; }
+  .response-exceptions { color: #d1deed; font-size: .84rem; line-height: 1.65; margin-top: 1rem; }
+  .ongoing-benefits { list-style: none; padding: 0; margin: 0; }
+  .ongoing-link { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-size: .88rem; font-weight: 600; margin-top: .8rem; }
+  @media(min-width: 960px) {
+    .channels-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
+    .ongoing-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
+    .community-priority { padding-block: 3rem; }
+    .priority-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+    .response-figure { border-top: 0; border-left: 1px solid #46617f; padding-top: 0; padding-left: 2.5rem; }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import type { Service } from '../data/services';
+interface Props { services: readonly Service[]; }
+const { services } = Astro.props;
+---
+<!-- Filas editoriales con enlace completo: alternativa compacta a BlogCards de paginasamedida.
+     No imponen número de servicios, sección ni orden editorial. -->
+<ul class="service-link-rows">
+ {services.map(service => <li><a href={service.href}>
+  <span class="row-symbol"><Icon name={service.icon} /></span>
+  <div><h3>{service.title}</h3><p>{service.description}</p></div>
+  <Icon name="arrow" class="row-arrow" />
+ </a></li>)}
+</ul>
+<style>
+ .service-link-rows{list-style:none;padding:0;margin:0;border-top:2px solid #2368df}
+ li{border-bottom:1px solid #cdd9e8}a{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:.85rem;padding:1.25rem .3rem;color:#10243e;text-decoration:none!important;border-radius:3px;transition:background-color .15s}
+ a:hover{background:#edf3fc}a:focus-visible{outline:3px solid #2368df;outline-offset:3px}
+ .row-symbol{color:#1958c3}.row-symbol :global(.icon){--icon-size:29px}.row-arrow{--icon-size:18px;align-self:center;color:#1958c3}
+ h3{font-size:1.15rem;line-height:1.35;font-weight:700;letter-spacing:-.02em}p{margin-top:.65rem;color:#52647b;line-height:1.7;font-size:.94rem}
+ @media(min-width:640px){a{gap:1.15rem;padding:1.4rem .6rem}}
+ @media(prefers-reduced-motion:reduce){a{transition:none}}
+</style>

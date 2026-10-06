@@ -1,0 +1,58 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { legalIdentity } from '../../data/legal';
+const sections = [
+  { id: 'titular', label: 'Titular y contacto' },
+  { id: 'objeto', label: 'Finalidad del sitio' },
+  { id: 'uso', label: 'Uso de la web' },
+  { id: 'propiedad', label: 'Propiedad intelectual' },
+  { id: 'responsabilidad', label: 'Contenido y disponibilidad' },
+  { id: 'enlaces', label: 'Enlaces y servicios externos' },
+  { id: 'privacidad', label: 'Privacidad y cookies' },
+  { id: 'legislacion', label: 'Legislación y jurisdicción' },
+];
+---
+<LegalLayout title="Aviso Legal Tu Cerrajero Local" description="Aviso legal de Tu Cerrajero Local en Madrid."
+  heading="Aviso legal" path="/legal/aviso_legal" intro="Identificación del titular y condiciones de uso de tucerrajerolocal.com."
+  lastUpdated={{ date: '2026-10-02', label: '2 de octubre de 2026' }} {sections}>
+  <section id="titular">
+    <h2>Titular y contacto</h2>
+    <p>Conforme al artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), estos son los datos del titular de la web:</p>
+    <LegalIdentity />
+  </section>
+  <section id="objeto">
+    <h2>Finalidad del sitio</h2>
+    <p>Esta web informa sobre los servicios de cerrajería de Tu Cerrajero Local y permite solicitar información, atención o un presupuesto por teléfono, WhatsApp, email o formulario.</p>
+    <p>No es una tienda online. Navegar o enviar una consulta no supone contratar un servicio ni aceptar un presupuesto. El trabajo y su coste se concretan antes de realizarlo.</p>
+  </section>
+  <section id="uso">
+    <h2>Uso de la web</h2>
+    <p>El acceso es gratuito, aparte del coste de conexión que tengas contratado, y no requiere crear una cuenta. Utiliza la web sin perjudicar su funcionamiento ni los derechos de otras personas.</p>
+    <p>Al contactar, facilita datos correctos y la información necesaria para atender tu solicitud. No envíes datos de terceros sin estar autorizado para ello ni contenidos ilícitos, mensajes automatizados abusivos o archivos maliciosos.</p>
+  </section>
+  <section id="propiedad">
+    <h2>Propiedad intelectual e industrial</h2>
+    <p>Los textos, el diseño, los elementos gráficos y el código de la web están sujetos a los derechos de sus respectivos titulares y, en su caso, a las licencias aplicables. Puedes consultarlos para uso personal. Su reproducción, distribución o utilización comercial requiere autorización cuando así lo exija la normativa.</p>
+    <p>Si consideras que un contenido vulnera tus derechos, comunícalo a <a href={`mailto:${legalIdentity.email}`}>{legalIdentity.email}</a> e identifica el material y el motivo para poder revisarlo.</p>
+  </section>
+  <section id="responsabilidad">
+    <h2>Contenido y disponibilidad</h2>
+    <p>La información describe los servicios de forma general. La solución adecuada para una puerta o cerradura depende de su estado y de la valoración del trabajo concreto.</p>
+    <p>Revisamos los contenidos y corregimos los errores detectados, pero pueden producirse interrupciones, fallos técnicos o información que necesite actualizarse. Puedes comunicarnos cualquier incidencia por email.</p>
+    <p>Estas condiciones no excluyen las responsabilidades que legalmente correspondan al titular ni limitan los derechos que la normativa reconoce a consumidores y usuarios.</p>
+  </section>
+  <section id="enlaces">
+    <h2>Enlaces y servicios externos</h2>
+    <p>La web incluye enlaces a servicios de terceros, como WhatsApp, y utiliza FormSubmit para tramitar el formulario. Cada proveedor tiene sus propias condiciones y política de privacidad. Un enlace no supone que Tu Cerrajero Local controle todos los contenidos o servicios del destino.</p>
+    <p>El uso de esos proveedores y el tratamiento de datos asociado se explican en la <a href="/legal/politica_privacidad#proveedores">política de privacidad</a>.</p>
+  </section>
+  <section id="privacidad">
+    <h2>Privacidad y cookies</h2>
+    <p>La <a href="/legal/politica_privacidad">política de privacidad</a> explica cómo tratamos tus datos y cómo ejercer tus derechos. La <a href="/legal/politica_cookies">política de cookies</a> detalla las tecnologías de almacenamiento y las opciones de consentimiento. Navegar por la web no equivale a aceptar la analítica o la medición publicitaria.</p>
+  </section>
+  <section id="legislacion">
+    <h2>Legislación y jurisdicción</h2>
+    <p>Se aplica la legislación española y la normativa de la Unión Europea que corresponda. Cualquier controversia se someterá a los juzgados y tribunales competentes según la ley, respetando las normas imperativas de protección de consumidores. No se exige renunciar al fuero que legalmente corresponda.</p>
+  </section>
+</LegalLayout>

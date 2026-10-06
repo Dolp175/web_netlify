@@ -10,7 +10,7 @@ export const benefits: readonly Benefit[] = [
   },
   {
     title: 'Sin intermediarios',
-    description: 'Hablas directamente con el profesional que realizará el trabajo.',
+    description: 'Hablas directamente con el responsable del servicio.',
   },
   {
     title: 'Presupuesto previo y sin compromiso',

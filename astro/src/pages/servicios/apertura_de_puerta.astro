@@ -1,0 +1,72 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import ServiceMethods from '../../components/ServiceMethods.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { doorOpening as page } from '../../data/doorOpening';
+import ServiceCases from '../../components/ServiceCases.astro';
+import ServiceSteps from '../../components/ServiceSteps.astro';
+import BenefitItem from '../../components/BenefitItem.astro';
+import RelatedServices from '../../components/RelatedServices.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { services } from '../../data/services';
+import { openingCases, requestSteps, customerAdvice, openingMethods, openingFaqs } from '../../data/doorOpeningGuide';
+const related = services.filter(service => service.icon === 'lock' || service.icon === 'tools');
+---
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={page.schema}>
+  <Fragment slot="head">
+    <meta name="author" content="Tu Cerrajero Local" />
+    <meta name="title" content="Cerrajero en Madrid | Apertura de puerta Madrid" />
+    <meta name="keywords" content="cerrajero Madrid, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero, apertura" />
+  </Fragment>
+  <ServiceHero title="Apertura de puertas Madrid" introduction="Servicio de apertura urgente de puertas en Madrid, disponible de 7:00 a 24:00, los 365 días del año." />
+  <nav class="service-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#apertura-urgente">Casos habituales</a>
+      <a href="#solicitar-apertura">Cómo pedir ayuda</a>
+      <a href="#proceso-apertura">Métodos de apertura</a>
+      <a href="#dudas-apertura">Dudas frecuentes</a>
+    </div>
+  </nav>
+  <ServiceContentSection id="apertura-urgente" title="Apertura de puerta urgente en Madrid" tone="light" wide>
+    <p class="section-intro">Quedarte fuera de casa puede tener distintas causas. En Tu Cerrajero Local atendemos aperturas de puertas en Madrid y la Comunidad de Madrid. Cuéntanos qué ha ocurrido para valorar la solución según la puerta y la cerradura.</p>
+    <ServiceCases cases={openingCases} />
+  </ServiceContentSection>
+  <ServiceContentSection id="solicitar-apertura" title="Cómo solicitar la apertura de tu puerta" wide>
+    <div class="request-layout">
+      <ServiceSteps steps={requestSteps} />
+      <aside class="customer-advice" aria-labelledby="advice-title">
+        <p class="advice-label">ANTES DE QUE LLEGUE EL CERRAJERO</p>
+        <h3 id="advice-title">Qué puedes hacer mientras tanto</h3>
+        <ul>{customerAdvice.map(benefit => <BenefitItem benefit={benefit} />)}</ul>
+      </aside>
+    </div>
+    <p class="budget-link"><a href="/presupuesto/contacto">Consultar un presupuesto sin compromiso →</a></p>
+  </ServiceContentSection>
+  <ServiceContentSection id="proceso-apertura" title="Proceso de apertura de puerta" tone="light">
+    <p>No es lo mismo una puerta cerrada de golpe que una cerradura con las vueltas echadas. Existen distintas técnicas para abrir una puerta sin llave; el cerrajero debe valorar cuál encaja con cada situación.</p>
+    <ServiceMethods methods={openingMethods} />
+    <p>Estas técnicas requieren herramientas y conocimientos profesionales. Si hace tiempo que no revisas la seguridad de las puertas y ventanas de tu vivienda o negocio, consulta con un profesional para que te asesore.</p>
+  </ServiceContentSection>
+  <RelatedServices items={related} />
+  <FaqSection items={openingFaqs} id="dudas-apertura" title="Dudas sobre la apertura de puertas" introduction="Qué puede implicar la apertura y cómo contactar con Tu Cerrajero Local." />
+  <FinalCta />
+</ServiceLayout>
+<style>
+  .service-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .service-index > div { display: flex; flex-wrap: wrap; gap: 0 1.75rem; padding-block: .35rem; }
+  .service-index a { display: flex; align-items: center; min-height: 44px; font-size: .8rem; color: #244669; font-weight: 600; }
+  .service-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .section-intro { max-width: 52rem; }
+  .request-layout { display: grid; gap: 1.75rem; }
+  .customer-advice { background: #f3f6fa; border: 1px solid #dce4ef; border-top: 3px solid #2368df; border-radius: 6px; padding: 1.25rem; }
+  .advice-label { color: #52647b; font-size: .62rem; letter-spacing: .1em; font-weight: 700; margin-bottom: .6rem; }
+  .customer-advice > h3 { color: #10243e; font-size: 1.2rem; line-height: 1.3; font-weight: 700; margin-bottom: 1.15rem; }
+  .customer-advice ul { padding: 0; margin: 0; list-style: none; }
+  .budget-link { margin-top: 1.5rem; font-size: .9rem; }
+  @media(min-width: 960px) {
+    .request-layout { grid-template-columns: 1.15fr 1fr; align-items: start; gap: 3rem; }
+    .customer-advice { padding: 1.5rem; }
+  }
+</style>

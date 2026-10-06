@@ -1,0 +1,102 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import LocalServiceLinks from '../../components/LocalServiceLinks.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { arganzuela as page, arganzuelaNeighborhoods, arganzuelaServices, arganzuelaProfiles, arganzuelaAdjacent, arganzuelaFaqs, arganzuelaSchema } from '../../data/arganzuela';
+---
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={arganzuelaSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content="Tu Cerrajero Local" />
+    <meta name="title" content="Cerrajero en Arganzuela| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Arganzuela, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero title={page.h1} district="Arganzuela" coverageHref="#barrios-arganzuela" summary="Puertas de entrada, portales y accesos a negocios: la propuesta se adapta al cierre instalado y al trabajo que necesites." introduction="Tu Cerrajero Local ofrece apertura de puertas, cambio y reparación de cerraduras e instalación de cerraduras inteligentes en Arganzuela. Atendemos hogares, comunidades y negocios, tanto para una reparación de emergencia como para una instalación programada." />
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#barrios-arganzuela">Cobertura por barrios</a>
+      <a href="#servicios-arganzuela">Servicios de cerrajería</a>
+      <a href="#contactar-arganzuela">Contactar y pedir presupuesto</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="barrios-arganzuela" title="Servicios en todos los barrios de Arganzuela" tone="light" wide>
+    <p class="section-intro coverage-intro">Trabajamos en los siete barrios del distrito. Si conoces tu zona como <strong>Palos de Moguer</strong>, también atendemos allí: su nombre actual es Palos de la Frontera.</p>
+    <NeighborhoodCoverage id="arganzuela-coverage" neighborhoods={arganzuelaNeighborhoods} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="servicios-arganzuela" title="Apertura, cambio y reparación de cerraduras" wide>
+    <p class="section-intro">Puedes llamarnos por una puerta cerrada, una cerradura que falla o para preparar una instalación.</p>
+    <LocalServiceLinks items={arganzuelaServices} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="inmuebles-arganzuela" title="Cerrajería para tu hogar, tu comunidad o tu negocio" tone="light" wide>
+    <ul class="property-list">
+      {arganzuelaProfiles.map(profile => <li>
+        <span class="property-icon"><Icon name={profile.icon} /></span>
+        <h3>{profile.title}</h3>
+        <p>{profile.description}</p>
+        {'link' in profile && <a href={profile.link.href}>{profile.link.label}<Icon name="arrow" /></a>}
+      </li>)}
+    </ul>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="contactar-arganzuela" title="Reparaciones de emergencia e instalaciones programadas" wide>
+    <div class="contact-layout">
+      <div class="contact-process">
+        <div class="contact-option">
+          <h3>Si no puedes abrir o cerrar</h3>
+          <p><a href="tel:+34611754389">Llama al 611 754 389</a> e indica la dirección y qué puerta está afectada. Explica si te has quedado fuera o si el inmueble no puede quedar cerrado para organizar el aviso.</p>
+        </div>
+        <div class="contact-option">
+          <h3>Si quieres preparar una instalación</h3>
+          <p>Puedes consultar un cambio de cerradura, una cerradura inteligente o un <a href="/servicios/amaestramiento_de_bombillos">plan de llaves para varios accesos</a>. Cuéntanos qué quieres mejorar por <a href="https://wa.me/34611754389">WhatsApp</a> o <a href="/presupuesto/contacto">solicita presupuesto sin compromiso</a>.</p>
+        </div>
+        <p class="contact-budget">En ambos casos te explicamos la solución y el coste antes del trabajo. La intervención se realiza si aceptas la propuesta.</p>
+      </div>
+      <div class="contact-context">
+        <CoverageGroup group={arganzuelaAdjacent} sectionId="contactar-arganzuela" />
+      </div>
+    </div>
+  </ServiceContentSection>
+
+  <FaqSection items={arganzuelaFaqs} id="dudas-arganzuela" title="Cobertura y atención urgente en Arganzuela" introduction="Atención en Palos de Moguer y Atocha, y disponibilidad durante el fin de semana." />
+  <FinalCta title="¿Una avería o una instalación en Arganzuela?" description="Cuéntanos qué necesitas resolver. Te orientamos sobre la apertura, reparación o instalación y el presupuesto, sin compromiso." />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .section-intro { max-width: 57rem; }
+  .coverage-intro { margin-bottom: 1.4rem; }
+  .property-list { display: grid; gap: 1.4rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
+  .property-list li { min-width: 0; display: grid; grid-template-columns: 34px minmax(0, 1fr); align-content: start; gap: .65rem .75rem; border-top: 1px solid #cad8e9; padding-top: 1.1rem; }
+  .property-icon { color: #2368df; display: grid; place-items: center; width: 34px; height: 34px; }
+  .property-icon :global(.icon) { --icon-size: 27px; }
+  .property-list h3 { color: #10243e; font-size: 1.08rem; font-weight: 700; line-height: 1.4; align-self: center; }
+  .property-list p { grid-column: 1 / -1; font-size: .89rem; line-height: 1.7; }
+  .property-list a { grid-column: 1 / -1; display: flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .82rem; font-weight: 600; line-height: 1.5; }
+  .property-list a :global(.icon) { --icon-size: 16px; }
+  .contact-layout { display: grid; gap: 1.75rem; }
+  .contact-option + .contact-option { margin-top: 1.25rem; }
+  .contact-option h3 { color: #10243e; font-size: 1.08rem; font-weight: 700; line-height: 1.4; margin-bottom: .45rem; }
+  .contact-option p { font-size: .93rem; line-height: 1.7; }
+  .contact-budget { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #dce4ef; font-size: .88rem; line-height: 1.7; }
+  .contact-context { min-width: 0; }
+  @media(min-width: 960px) {
+    .property-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+    .contact-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 3.5rem; }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+import Icon from './Icon.astro';
+
+interface Props { id?: string; }
+const { id = 'access-control' } = Astro.props;
+---
+
+<figure class="access-control" aria-labelledby={`${id}-caption`}>
+  <div class="access-flow">
+    <ul class="access-methods" aria-label="Ejemplos de métodos de acceso según el modelo">
+      <li>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="6" y="2" width="12" height="20" rx="2" />
+          <path d="M10 5h4M11 18h2" />
+        </svg>
+        <strong>Móvil</strong>
+      </li>
+      <li>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="4" y="3" width="16" height="18" rx="2" />
+          <path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M12 18h.01" />
+        </svg>
+        <strong>Código</strong>
+      </li>
+    </ul>
+
+    <div class="method-connector" aria-hidden="true"><span></span></div>
+
+    <div class="lock-node">
+      <Icon name="smart-lock" />
+      <div>
+        <span class="node-label">GESTIÓN DE ACCESOS</span>
+        <strong>Cerradura inteligente</strong>
+      </div>
+    </div>
+
+    <div class="door-connector" aria-hidden="true"><Icon name="arrow" /></div>
+
+    <div class="door-node">
+      <Icon name="door" />
+      <strong>Tu puerta</strong>
+    </div>
+  </div>
+
+  <figcaption id={`${id}-caption`}>
+    <strong>Esquema conceptual.</strong> Los métodos de acceso y la conectividad dependen del modelo y de la instalación. No todos los sistemas permiten apertura a distancia.
+  </figcaption>
+</figure>
+
+<style>
+  .access-control { container-type: inline-size; margin: 0; min-width: 0; }
+  .access-flow { display: grid; justify-items: center; padding: 1.25rem; background: #edf3fc; border: 1px solid #d7e3f3; border-radius: 8px; }
+  .access-methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; position: relative; width: 100%; max-width: 380px; list-style: none; margin: 0; padding: 0; }
+  .access-methods li { display: flex; align-items: center; justify-content: center; gap: .65rem; padding: .75rem .5rem; border: 1px solid #c7d9f3; border-radius: 5px; background: white; color: #10243e; min-width: 0; }
+  .access-methods svg { color: #2368df; flex-shrink: 0; }
+  strong { font-size: .92rem; line-height: 1.35; font-weight: 700; }
+  .method-connector { position: relative; width: calc(50% + .5rem); max-width: 198px; height: 2rem; }
+  .method-connector::before { content: ''; position: absolute; inset: 0 0 50%; border: solid #82a8df; border-width: 0 1.7px 1.7px; border-radius: 0 0 4px 4px; }
+  .method-connector span { position: absolute; top: 50%; bottom: 0; left: 50%; border-left: 1.7px solid #82a8df; }
+  .lock-node { display: flex; align-items: center; justify-content: center; gap: .85rem; width: 100%; max-width: 380px; min-height: 90px; padding: 1rem; border: 1px solid #213f65; border-radius: 6px; background: #10243e; color: white; }
+  .lock-node > :global(.icon) { --icon-size: 34px; color: #8ab6ff; }
+  .node-label { display: block; color: #b3c5db; font-size: .56rem; font-weight: 700; letter-spacing: .09em; margin-bottom: .4rem; }
+  .lock-node strong { display: block; color: #fff; }
+  .door-connector { display: grid; place-items: center; height: 2rem; color: #2368df; }
+  .door-connector :global(.icon) { --icon-size: 26px; transform: rotate(90deg); }
+  .door-node { display: flex; align-items: center; justify-content: center; gap: .6rem; color: #10243e; }
+  .door-node :global(.icon) { --icon-size: 29px; color: #2368df; }
+  figcaption { margin-top: .85rem; color: #52647b; font-size: .77rem; line-height: 1.65; }
+  figcaption strong { font-size: inherit; color: #354b65; }
+  @container (min-width: 650px) {
+    .access-flow { grid-template-columns: minmax(0, 1fr) 2.25rem minmax(0, 1.45fr) 2.25rem minmax(0, .8fr); align-items: center; padding: 1.75rem; }
+    .access-methods { grid-template-columns: 1fr; gap: 1rem; }
+    .access-methods li { justify-content: flex-start; padding: .85rem; }
+    .method-connector { width: 100%; height: calc(50% + .5rem); max-width: none; }
+    .method-connector::before { inset: 0 50% 0 0; border-width: 1.7px 1.7px 1.7px 0; border-radius: 0 4px 4px 0; }
+    .method-connector span { top: 50%; bottom: auto; left: 50%; right: 0; border-left: 0; border-top: 1.7px solid #82a8df; }
+    .lock-node { min-height: 114px; padding: 1.1rem; }
+    .door-connector { width: 100%; height: auto; }
+    .door-connector :global(.icon) { transform: none; }
+    .door-node { flex-direction: column; gap: .7rem; text-align: center; }
+    .door-node :global(.icon) { --icon-size: 42px; }
+  }
+</style>

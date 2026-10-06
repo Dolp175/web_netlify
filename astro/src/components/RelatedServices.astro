@@ -1,0 +1,25 @@
+---
+import ServiceItem from './ServiceItem.astro';
+import type { Service } from '../data/services';
+interface Props { items: readonly Service[]; title?: string; eyebrow?: string; introduction?: string; }
+const { items, title = '¿Necesitas reparar o cambiar la cerradura?', eyebrow = 'DESPUÉS DE LA APERTURA', introduction = 'Recuperar el acceso y revisar la cerradura son necesidades distintas. Consulta estas opciones si el mecanismo falla o quieres sustituirlo.' } = Astro.props;
+---
+<section class="related-services" aria-labelledby="related-title">
+  <div class="page-width">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 id="related-title">{title}</h2>
+    <p class="introduction">{introduction}</p>
+    <ul class:list={{ 'three-items': items.length === 3 }}>{items.map(service => <li><ServiceItem service={service} /></li>)}</ul>
+  </div>
+</section>
+<style>
+  .related-services { background: white; padding-block: 2.5rem; }
+  .eyebrow { color: #52647b; }
+  h2 { max-width: 36rem; color: #10243e; font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.2; font-weight: 700; letter-spacing: -.03em; }
+  .introduction { max-width: 42rem; font-size: .94rem; line-height: 1.65; color: #52647b; margin-block: .85rem 1.5rem; }
+  ul { display: grid; gap: 1rem; list-style: none; padding: 0; margin: 0; }
+  li { min-width: 0; }
+  @media(min-width: 640px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media(min-width: 960px) { .related-services { padding-block: 3rem; } }
+  @media(min-width: 960px) { ul.three-items { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

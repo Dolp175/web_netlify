@@ -1,0 +1,116 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import ServiceItem from '../../components/ServiceItem.astro';
+import BenefitItem from '../../components/BenefitItem.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  retiro as page, retiroNeighborhoods, retiroServices, retiroSmartChecks,
+  retiroSharedAccess, retiroNearby, retiroFaqs, retiroSchema,
+} from '../../data/retiro';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={retiroSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Retiro| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Retiro, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Retiro"
+    district="Retiro"
+    introduction="En Tu Cerrajero Local abrimos puertas, reparamos cerraduras y cambiamos bombillos en Retiro. Puedes llamarnos por una urgencia o preparar un cambio de cerradura con antelación. También instalamos cerraduras inteligentes para viviendas y negocios."
+    summary="Atendemos en Pacífico, Adelfas, Estrella, Ibiza, Los Jerónimos y Niño Jesús."
+    coverageHref="#barrios-retiro"
+    coverageLabel="Consultar la cobertura en Retiro"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#servicios-retiro">Apertura y cerraduras</a>
+      <a href="#inteligentes-retiro">Cerraduras inteligentes</a>
+      <a href="#barrios-retiro">Barrios y zonas próximas</a>
+      <a href="#accesos-retiro">Comunidades y oficinas</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="servicios-retiro" title="Apertura, cambio y reparación de cerraduras" wide>
+    <p class="intro">Si te has quedado fuera, la cerradura falla o quieres cambiar las llaves, podemos ayudarte con estos trabajos en tu vivienda o local.</p>
+    <ul class="service-options">
+      {retiroServices.map(service => <li><ServiceItem service={service} /></li>)}
+    </ul>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="inteligentes-retiro" title="Instalación de cerraduras inteligentes en Retiro" tone="light" wide>
+    <div class="smart-layout">
+      <div>
+        <p>Si te interesa abrir con el móvil o utilizar códigos, te ayudamos a elegir una cerradura inteligente compatible con tu puerta. Instalamos estos sistemas en viviendas y negocios del distrito.</p>
+        <p>No todas ofrecen las mismas funciones. Antes de decidir, revisamos contigo cómo se abre, qué conexión puede necesitar el sistema y cómo se alimenta.</p>
+        <a class="text-action" href="/servicios/cerraduras_inteligentes">Ver opciones de cerraduras inteligentes <Icon name="arrow" /></a>
+        <p class="consultation">También puedes <a href="/presupuesto/contacto">consultarnos antes de elegir el modelo y pedir presupuesto</a>.</p>
+      </div>
+      <ul class="smart-checks" aria-label="Qué revisamos antes de instalarla">
+        {retiroSmartChecks.map(benefit => <BenefitItem benefit={benefit} />)}
+      </ul>
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="barrios-retiro" title="Cobertura del distrito de Retiro" wide>
+    <p class="intro coverage-intro">Trabajamos en viviendas, fincas y negocios de los seis barrios del distrito, tanto para atender una urgencia como para realizar una instalación planificada.</p>
+    <div class="coverage-layout">
+      <NeighborhoodCoverage id="retiro-coverage" neighborhoods={retiroNeighborhoods} />
+      <CoverageGroup group={retiroNearby} sectionId="barrios-retiro" />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="accesos-retiro" title="Llaves y cerraduras de uso compartido" tone="light" wide>
+    <p class="intro">Atendemos averías en puertas comunes y también podemos organizar qué accesos puede abrir cada persona.</p>
+    <PropertyServiceList groups={retiroSharedAccess} />
+  </ServiceContentSection>
+
+  <FaqSection
+    items={retiroFaqs}
+    id="dudas-retiro"
+    title="Preguntas sobre cerraduras inteligentes"
+    introduction="Al elegir una cerradura inteligente conviene aclarar dos aspectos: si permite apertura a distancia y cómo se alimenta."
+  />
+  <FinalCta
+    title="¿Buscas un cerrajero en Retiro?"
+    description="Si necesitas una apertura o una reparación, llámanos. También puedes consultar una instalación por WhatsApp y pedir presupuesto antes de decidir."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 56rem; }
+  .service-options { display: grid; gap: 1rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .service-options li { min-width: 0; }
+  .service-options :global(.service-item > a) { color: inherit; text-decoration: none; }
+  .smart-layout, .coverage-layout { display: grid; gap: 1.5rem; }
+  .smart-checks { list-style: none; margin: 0; padding: 0; }
+  .text-action { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; margin-top: .75rem; font-size: .87rem; font-weight: 600; line-height: 1.5; }
+  .text-action :global(.icon) { --icon-size: 17px; }
+  .consultation { margin-top: .65rem; font-size: .88rem; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  @media(min-width: 960px) {
+    .service-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .smart-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .coverage-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .coverage-layout :global(.neighborhood-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

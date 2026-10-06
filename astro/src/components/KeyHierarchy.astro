@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+interface Props { id?: string; }
+const { id = 'key-hierarchy' } = Astro.props;
+const groups = ['A', 'B'];
+---
+<figure class="key-hierarchy" aria-labelledby={`${id}-caption`}>
+  <div class="general-key">
+    <Icon name="key" />
+    <div><span class="level">NIVEL GENERAL</span><h3>Llave general</h3><p>Abre A1, A2, B1 y B2</p></div>
+  </div>
+  <ul class="key-groups" aria-label="Grupos de acceso bajo la llave general">
+    {groups.map(group => <li class="key-branch">
+      <div class="group-key">
+        <Icon name="key" />
+        <div><h3>Llave del grupo {group}</h3><p>Abre {group}1 y {group}2</p></div>
+      </div>
+      <ul class="individual-keys" aria-label={`Llaves individuales del grupo ${group}`}>
+        {[1, 2].map(number => <li>
+          <Icon name="lock" />
+          <span>Llave {group}{number}<small>Solo puerta {group}{number}</small></span>
+        </li>)}
+      </ul>
+    </li>)}
+  </ul>
+  <figcaption id={`${id}-caption`}>Ejemplo simplificado con cuatro puertas. Cada grupo abre sus puertas, no las del otro grupo. Los permisos se definen para cada instalación.</figcaption>
+</figure>
+<style>
+  .key-hierarchy { margin: 0; min-width: 0; }
+  .general-key { display: flex; align-items: center; gap: .85rem; padding: 1rem 1.25rem; background: #10243e; color: white; border-radius: 7px; position: relative; }
+  .general-key > :global(.icon) { --icon-size: 30px; color: #8ab6ff; }
+  .level { display: block; font-size: .59rem; letter-spacing: .1em; color: #b3c5db; margin-bottom: .2rem; }
+  h3 { font-size: 1rem; line-height: 1.4; font-weight: 700; }
+  .general-key p { font-size: .82rem; color: #c8d4e4; line-height: 1.5; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  .key-groups { display: grid; gap: 1rem; padding-top: 1.25rem; margin-left: 1rem; padding-left: 1rem; border-left: 2px solid #b8cdeb; }
+  .key-branch { position: relative; min-width: 0; }
+  .key-branch::before { content: ''; position: absolute; top: 30px; left: calc(-1rem - 2px); width: 1rem; height: 2px; background: #b8cdeb; }
+  .group-key { display: flex; align-items: center; gap: .6rem; background: #eaf1fc; border: 1px solid #c7d9f3; border-radius: 6px; padding: .85rem; color: #10243e; }
+  .group-key :global(.icon) { --icon-size: 21px; color: #2368df; }
+  .group-key p { color: #52647b; font-size: .8rem; line-height: 1.5; }
+  .individual-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding-top: .7rem; }
+  .individual-keys li { display: flex; gap: .4rem; align-items: flex-start; border: 1px solid #dce4ef; border-radius: 5px; padding: .65rem .5rem; background: white; color: #244669; font-size: .78rem; line-height: 1.45; }
+  .individual-keys :global(.icon) { --icon-size: 16px; margin-top: .1rem; color: #2368df; }
+  small { display: block; font-size: .69rem; color: #52647b; margin-top: .15rem; }
+  figcaption { font-size: .77rem; line-height: 1.6; color: #52647b; margin-top: 1rem; }
+  @media(min-width: 640px) {
+    .general-key { width: max-content; max-width: 100%; margin-inline: auto; }
+    .general-key::after { content: ''; position: absolute; width: 2px; height: 1rem; background: #b8cdeb; left: 50%; top: 100%; }
+    .key-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1rem 0 0; padding: 0; border-left: 0; gap: 1rem; position: relative; }
+    .key-groups::before { content: ''; position: absolute; left: calc(25% - .25rem); right: calc(25% - .25rem); top: 0; height: 2px; background: #b8cdeb; }
+    .key-branch { padding-top: 1rem; }
+    .key-branch::before { width: 2px; height: 1rem; top: 0; left: 50%; }
+  }
+</style>

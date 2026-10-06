@@ -1,0 +1,108 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import ServiceItem from '../../components/ServiceItem.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  moncloa as page, moncloaNeighborhoods, moncloaRepairs, moncloaProperties,
+  moncloaAccessOptions, moncloaNearby, moncloaFaqs, moncloaSchema,
+} from '../../data/moncloa';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={moncloaSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Moncloa y Aravaca| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Moncloa, cerrajero Aravaca, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Moncloa-Aravaca"
+    district="Moncloa-Aravaca"
+    introduction="Apertura de puertas, reparación y cambio de cerraduras en Moncloa y Aravaca. En Tu Cerrajero Local te ayudamos a abrir una puerta bloqueada y a cambiar o mejorar las cerraduras de tu vivienda, comunidad o negocio. Puedes pedir ayuda por una avería o consultarnos sobre una instalación."
+    summary="Cobertura en los siete barrios, incluidos Aravaca, Valdemarín y El Plantío. Atención a puertas particulares y accesos compartidos."
+    coverageHref="#barrios-moncloa"
+    coverageLabel="Ver la cobertura de Moncloa-Aravaca"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#barrios-moncloa">Barrios y zonas próximas</a>
+      <a href="#servicios-moncloa">Apertura y reparación</a>
+      <a href="#accesos-moncloa">Viviendas y comunidades</a>
+      <a href="#llaves-moncloa">Llaves y nuevas instalaciones</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="barrios-moncloa" title="Cerrajería en los siete barrios de Moncloa-Aravaca" wide>
+    <p class="intro coverage-intro">La cobertura abarca tanto el entorno de Moncloa como Aravaca, Valdemarín y El Plantío. Atendemos los accesos de viviendas, fincas y negocios en los siete barrios del distrito.</p>
+    <div class="coverage-layout">
+      <NeighborhoodCoverage id="moncloa-coverage" neighborhoods={moncloaNeighborhoods} />
+      <CoverageGroup group={moncloaNearby} sectionId="barrios-moncloa" />
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="servicios-moncloa" title="Abrir la puerta, reparar el cierre o renovar las llaves" tone="light" wide>
+    <p class="intro">Atendemos tanto los problemas que impiden abrir o cerrar como los cambios de cerradura que quieras programar con antelación.</p>
+    <ul class="service-options primary-services">
+      {moncloaRepairs.map(service => <li><ServiceItem service={service} /></li>)}
+    </ul>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="accesos-moncloa" title="Cerraduras de vivienda, portales y accesos de negocios" wide>
+    <p class="intro">El uso de la puerta y las personas que necesitan abrirla también cuentan. Podemos trabajar en una cerradura particular o en las puertas de uso compartido del edificio.</p>
+    <PropertyServiceList groups={moncloaProperties} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="llaves-moncloa" title="Organizar las llaves o cambiar la forma de acceso" tone="light" wide>
+    <p class="intro">Para una vivienda con varias puertas, una comunidad o una oficina, conviene pensar qué puertas necesita abrir cada persona antes de elegir el sistema. Estas dos opciones ofrecen formas distintas de organizar la entrada al inmueble.</p>
+    <ul class="service-options access-options">
+      {moncloaAccessOptions.map(service => <li><ServiceItem service={service} /></li>)}
+    </ul>
+    <p class="installation-contact"><a href="/presupuesto/contacto">Consultar una instalación y solicitar presupuesto <Icon name="arrow" /></a></p>
+  </ServiceContentSection>
+
+  <FaqSection
+    items={moncloaFaqs}
+    id="dudas-moncloa"
+    title="Antes de renovar una cerradura o preparar una instalación"
+    introduction="Dónde atendemos y qué conviene saber sobre el cambio de llaves o la instalación de una cerradura inteligente."
+  />
+  <FinalCta
+    title="¿Necesitas un cerrajero en Moncloa o Aravaca?"
+    description="Habla con nosotros para resolver una incidencia o preparar el cambio de tu cerradura. Atención directa y presupuesto sin compromiso."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 56rem; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .coverage-layout { display: grid; gap: 1.75rem; }
+  .service-options { display: grid; gap: 1rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .service-options li { min-width: 0; }
+  .service-options :global(.service-item > a) { color: inherit; text-decoration: none; }
+  .installation-contact { margin-top: 1.1rem; font-size: .9rem; }
+  .installation-contact a { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; }
+  .installation-contact :global(.icon) { --icon-size: 17px; }
+  @media(min-width: 960px) {
+    .coverage-layout { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .coverage-layout :global(.neighborhood-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .primary-services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .access-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

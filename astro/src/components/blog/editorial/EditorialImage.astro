@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+}
+
+const { src, alt, caption } = Astro.props;
+if (!alt.trim()) throw new Error('EditorialImage necesita un texto alternativo descriptivo.');
+const widths = [...new Set([320, 640, 960, 1440, Math.min(src.width, 1440)].filter((width) => width <= src.width))].sort((a, b) => a - b);
+---
+
+<figure class="editorial-block editorial-image" data-editorial>
+  <Picture
+    src={src}
+    alt={alt}
+    formats={src.format === 'svg' || src.format === 'gif' ? [] : ['avif', 'webp']}
+    width={Math.min(src.width, 960)}
+    widths={widths}
+    sizes="(min-width: 960px) 760px, calc(100vw - 2rem)"
+    loading="lazy"
+    decoding="async"
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .editorial-image { margin: 2rem 0; }
+  .editorial-image :global(picture) { display: block; }
+  .editorial-image :global(img) { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: 4px; }
+  figcaption { margin-top: .65rem; color: #52647b; font-size: .84rem; line-height: 1.6; text-align: center; }
+</style>

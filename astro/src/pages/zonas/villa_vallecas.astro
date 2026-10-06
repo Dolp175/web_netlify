@@ -1,0 +1,110 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import ServiceItem from '../../components/ServiceItem.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  villaVallecas as page, villaNeighborhoods, villaNearby,
+  villaServices, villaSharedAccess, villaFaqs, villaSchema,
+} from '../../data/villaVallecas';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={villaSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Villa de Vallecas| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Villa de Vallecas, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Villa de Vallecas"
+    district="Villa de Vallecas"
+    introduction="Cerrajería en Villa de Vallecas para viviendas, comunidades y negocios. Reparamos cerraduras, cambiamos bombillos e instalamos nuevos sistemas de cierre. Si te has quedado fuera de casa o del local, también puedes solicitar una apertura."
+    summary="Atención en los tres barrios del distrito. Puedes consultarnos por una avería o pedir presupuesto para cambiar o mejorar una cerradura."
+    coverageHref="#barrios-villa-vallecas"
+    coverageLabel="Ver cobertura y zonas próximas"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#barrios-villa-vallecas">Cobertura del distrito</a>
+      <a href="#servicios-villa-vallecas">Servicios y presupuesto</a>
+      <a href="#accesos-villa-vallecas">Comunidades y negocios</a>
+      <a href="#dudas-villa-vallecas">Preguntas frecuentes</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="barrios-villa-vallecas" title="Servicio en los tres barrios de Villa de Vallecas" wide>
+    <p class="intro coverage-intro">Atendemos en los tres barrios del distrito, tanto para resolver una urgencia como para realizar una reparación o una instalación programada.</p>
+    <NeighborhoodCoverage id="villa-coverage" neighborhoods={villaNeighborhoods} />
+    <div class="nearby-context">
+      <p>Si buscas un cerrajero en <a href="/zonas/puente_vallecas">Puente de Vallecas</a>, también podemos ayudarte. Es un distrito distinto de Villa de Vallecas.</p>
+      <nav aria-label="Otros distritos colindantes">
+        <span>También atendemos en distritos próximos</span>
+        <ul>{villaNearby.map(zone => <li><a href={zone.href}>{zone.label}<Icon name="arrow" /></a></li>)}</ul>
+      </nav>
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="servicios-villa-vallecas" title="Reparación, cambio de cerraduras y aperturas" tone="light" wide>
+    <p class="intro">Puedes llamarnos tanto si sabes qué falla como si no tienes claro qué necesita la cerradura. Revisamos el problema y te explicamos las opciones antes de realizar el trabajo.</p>
+    <ul class="service-options">
+      {villaServices.map(service => <li><ServiceItem service={service} /></li>)}
+    </ul>
+    <p class="quote-link"><a href="/presupuesto/contacto">Consultar una reparación o instalación y pedir presupuesto <Icon name="arrow" /></a></p>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="accesos-villa-vallecas" title="Cerrajería para comunidades, locales y oficinas" wide>
+    <p class="intro">Además de la puerta de una vivienda, atendemos los accesos que utilizan vecinos, personal o clientes. Podemos resolver una avería y estudiar cómo organizar las llaves cuando varias personas necesitan entrar en zonas diferentes.</p>
+    <PropertyServiceList groups={villaSharedAccess} />
+  </ServiceContentSection>
+
+  <FaqSection
+    items={villaFaqs}
+    id="dudas-villa-vallecas"
+    title="Antes de pedir una reparación o mejorar el cierre"
+    introduction="Qué puedes consultarnos sobre tu cerradura y qué revisamos antes de proponer un cambio."
+  />
+  <FinalCta
+    title="¿Necesitas un cerrajero en Villa de Vallecas?"
+    description="Para una apertura urgente o un trabajo que quieras programar, habla directamente con nosotros. Teléfono y WhatsApp todos los días, con presupuesto previo y sin compromiso."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 56rem; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .nearby-context { display: grid; gap: 1rem; margin-top: 1.25rem; padding: 1rem 1.1rem; background: #edf3fc; border-left: 3px solid #2368df; border-radius: 0 5px 5px 0; }
+  .nearby-context p { margin: 0; font-size: .87rem; line-height: 1.65; }
+  .nearby-context nav { min-width: 0; font-size: .8rem; }
+  .nearby-context ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .nearby-context li a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 600; }
+  .nearby-context :global(.icon), .quote-link :global(.icon) { --icon-size: 17px; }
+  .service-options { display: grid; gap: 1rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .service-options li { min-width: 0; }
+  .service-options :global(.service-item > a) { color: inherit; text-decoration: none; }
+  .quote-link { margin-top: 1.25rem; font-size: .88rem; }
+  .quote-link a { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; }
+  @media(max-width: 479px) {
+    :global(#villa-coverage .neighborhood-list) { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media(min-width: 960px) {
+    .nearby-context { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+    .nearby-context nav { padding-left: 1.5rem; border-left: 1px solid #c7d9f3; }
+    .service-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

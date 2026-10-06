@@ -1,0 +1,29 @@
+{
+  "bannerRect": {
+    "bottom": 552,
+    "height": 273.953125,
+    "left": 16,
+    "right": 289,
+    "top": 278.046875,
+    "width": 273,
+    "x": 16,
+    "y": 278.046875
+  },
+  "coveredByBanner": true,
+  "focus": "Fuenlabrada",
+  "focusRect": {
+    "bottom": 478.109375,
+    "height": 44.390625,
+    "left": 33,
+    "right": 257,
+    "top": 433.71875,
+    "width": 224,
+    "x": 33,
+    "y": 433.71875
+  },
+  "hit": "<button class=\"consent-choice\" type=\"button\" data-consent-action=\"accept\" data-astro-cid-rtweqpe2=\"\">Aceptar todas</button>",
+  "viewport": [
+    320,
+    568
+  ]
+}

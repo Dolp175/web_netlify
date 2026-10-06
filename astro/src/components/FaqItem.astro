@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import type { Faq } from '../data/faqs';
+interface Props {
+  item: Faq;
+  groupName: string;
+  open?: boolean;
+}
+const { item, groupName, open = false } = Astro.props;
+---
+<details name={groupName} open={open}>
+  <summary><h3>{item.question}</h3><span class="toggle-icon"><Icon name="chevron" /></span></summary>
+  <div class="answer" set:html={item.answerHtml} />
+</details>
+<style>
+  details { position: relative; border-bottom: 1px solid #e0e7f0; }
+  details:last-child { border-bottom: 0; }
+  details:first-child { border-radius: 5px 5px 0 0; }
+  details:last-child { border-radius: 0 0 7px 7px; }
+  details[open] { background: #f6f9fe; box-shadow: inset 3px 0 #2368df; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.15rem; min-height: 72px; cursor: pointer; list-style: none; border-radius: inherit; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline-offset: -3px; }
+  h3 { color: #10243e; font-size: .96rem; font-weight: 700; line-height: 1.5; }
+  summary:hover { background: #edf3fc; }
+  details[open] h3 { color: #1958c3; }
+  .toggle-icon { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; border: 1px solid #d7e2f1; border-radius: 50%; background: #f3f6fa; color: #2368df; }
+  .toggle-icon :global(.icon) { --icon-size: 16px; }
+  details[open] .toggle-icon { background: #2368df; color: white; border-color: #2368df; }
+  details[open] .toggle-icon :global(.icon) { transform: rotate(180deg); }
+  .answer { padding: 0 1.15rem 1.3rem; color: #52647b; font-size: .93rem; line-height: 1.75; overflow-wrap: anywhere; }
+  .answer :global(p) { max-width: 72ch; }
+  .answer :global(p + p) { margin-top: .85rem; }
+  .answer :global(strong) { font-weight: 600; color: #244669; }
+  .answer :global(a) { color: #1958c3; text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 640px) {
+    summary { padding: 1.3rem 1.75rem; gap: 1.5rem; }
+    h3 { font-size: 1.05rem; }
+    .answer { padding: 0 5rem 1.6rem 1.75rem; }
+    .toggle-icon { width: 32px; height: 32px; }
+  }
+</style>

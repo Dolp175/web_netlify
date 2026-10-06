@@ -1,0 +1,29 @@
+---
+interface Props {
+  items: readonly { situation: string; assessment: string; approach: string }[];
+}
+const { items } = Astro.props;
+---
+<!-- Comparación en filas: cada síntoma se relaciona con una valoración, no con un diagnóstico automático. -->
+<ul class="assessment-list">
+  {items.map(item => <li>
+    <h3>{item.situation}</h3>
+    <dl>
+      <div><dt>Qué se valora</dt><dd>{item.assessment}</dd></div>
+      <div><dt>Qué puede plantearse</dt><dd>{item.approach}</dd></div>
+    </dl>
+  </li>)}
+</ul>
+<style>
+  .assessment-list { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 2px solid #2368df; }
+  li { padding-block: 1.25rem; border-bottom: 1px solid #dce4ef; }
+  h3 { font-size: 1.05rem; line-height: 1.4; font-weight: 700; color: #10243e; margin-bottom: .85rem; }
+  dl { display: grid; gap: .9rem; margin: 0; }
+  dt { color: #1958c3; font-size: .72rem; font-weight: 700; margin-bottom: .3rem; }
+  dd { color: #52647b; font-size: .91rem; line-height: 1.65; margin: 0; }
+  @media(min-width: 640px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
+  @media(min-width: 960px) {
+    li { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: 2rem; padding-block: 1.5rem; }
+    h3 { margin: 0; }
+  }
+</style>

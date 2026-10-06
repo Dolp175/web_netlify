@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  groups: readonly {
+    icon: 'door' | 'building' | 'lock';
+    title: string;
+    description: string;
+    links: readonly { label: string; href: string }[];
+  }[];
+}
+const { groups } = Astro.props;
+---
+
+<!-- Filas de ServiceAssessment y enlaces de LocalServiceLinks: varios servicios por tipo de acceso. -->
+<ul class="property-services">
+  {groups.map(group => <li>
+    <div class="property-heading"><span class="property-icon"><Icon name={group.icon} /></span><h3>{group.title}</h3></div>
+    <p>{group.description}</p>
+    <ul class="service-links" aria-label={`Servicios para ${group.title.toLowerCase()}`}>
+      {group.links.map(link => <li><a href={link.href}>{link.label}<Icon name="arrow" /></a></li>)}
+    </ul>
+  </li>)}
+</ul>
+
+<style>
+  .property-services { margin: 1.5rem 0 0; padding: 0; list-style: none; border-top: 2px solid #2368df; }
+  .property-services > li { display: grid; gap: .8rem; padding-block: 1.4rem; border-bottom: 1px solid #cfdae8; }
+  .property-heading { display: flex; align-items: center; gap: .8rem; min-width: 0; }
+  .property-icon { display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 42px; border: 1px solid #c7d9f3; border-radius: 5px; background: white; color: #2368df; }
+  .property-icon :global(.icon) { --icon-size: 25px; }
+  h3 { color: #10243e; font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
+  p { margin: 0; color: #52647b; font-size: .93rem; line-height: 1.7; }
+  .service-links { list-style: none; margin: 0; padding: 0; min-width: 0; }
+  .service-links a { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 44px; color: #1958c3; font-size: .86rem; font-weight: 600; line-height: 1.5; text-decoration: underline; text-underline-offset: 3px; }
+  .service-links :global(.icon) { --icon-size: 17px; }
+  .service-links a:hover { color: #10243e; }
+  @media(min-width: 960px) {
+    .property-services > li { grid-template-columns: minmax(0, .95fr) minmax(0, 1.4fr) minmax(0, .9fr); gap: 2rem; align-items: start; padding-block: 1.75rem; }
+    .property-heading { align-items: flex-start; }
+    h3 { padding-top: .1rem; }
+    .service-links { padding-left: 1.5rem; border-left: 1px solid #cfdae8; }
+  }
+</style>

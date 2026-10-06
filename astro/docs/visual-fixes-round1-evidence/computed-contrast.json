@@ -1,0 +1,146 @@
+[
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "id": "contact-name",
+    "border": "rgb(130, 146, 164)",
+    "interior": "rgb(255, 255, 255)",
+    "exterior": "rgb(248, 250, 252)",
+    "contrastInterior": 3.1833682757503996,
+    "contrastExterior": 3.0425708622390983
+  },
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "id": "contact-phone",
+    "border": "rgb(130, 146, 164)",
+    "interior": "rgb(255, 255, 255)",
+    "exterior": "rgb(248, 250, 252)",
+    "contrastInterior": 3.1833682757503996,
+    "contrastExterior": 3.0425708622390983
+  },
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "id": "contact-email",
+    "border": "rgb(130, 146, 164)",
+    "interior": "rgb(255, 255, 255)",
+    "exterior": "rgb(248, 250, 252)",
+    "contrastInterior": 3.1833682757503996,
+    "contrastExterior": 3.0425708622390983
+  },
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "id": "contact-message",
+    "border": "rgb(130, 146, 164)",
+    "interior": "rgb(255, 255, 255)",
+    "exterior": "rgb(248, 250, 252)",
+    "contrastInterior": 3.1833682757503996,
+    "contrastExterior": 3.0425708622390983
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "id": "contact-name",
+    "border": "rgb(130, 146, 164)",
+    "interior": "rgb(255, 255, 255)",
+    "exterior": "rgb(248, 250, 252)",
+    "contrastInterior": 3.1833682757503996,
+    "contrastExterior": 3.0425708622390983
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "id": "contact-phone",
+    "border": "rgb(130, 146, 164)",
+    "interior": "rgb(255, 255, 255)",
+    "exterior": "rgb(248, 250, 252)",
+    "contrastInterior": 3.1833682757503996,
+    "contrastExterior": 3.0425708622390983
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "id": "contact-email",
+    "border": "rgb(130, 146, 164)",
+    "interior": "rgb(255, 255, 255)",
+    "exterior": "rgb(248, 250, 252)",
+    "contrastInterior": 3.1833682757503996,
+    "contrastExterior": 3.0425708622390983
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "id": "contact-message",
+    "border": "rgb(130, 146, 164)",
+    "interior": "rgb(255, 255, 255)",
+    "exterior": "rgb(248, 250, 252)",
+    "contrastInterior": 3.1833682757503996,
+    "contrastExterior": 3.0425708622390983
+  },
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "id": "contact-name",
+    "border": "rgb(130, 146, 164)",
+    "interior": "rgb(255, 255, 255)",
+    "exterior": "rgb(248, 250, 252)",
+    "contrastInterior": 3.1833682757503996,
+    "contrastExterior": 3.0425708622390983
+  },
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "id": "contact-phone",
+    "border": "rgb(130, 146, 164)",
+    "interior": "rgb(255, 255, 255)",
+    "exterior": "rgb(248, 250, 252)",
+    "contrastInterior": 3.1833682757503996,
+    "contrastExterior": 3.0425708622390983
+  },
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "id": "contact-email",
+    "border": "rgb(130, 146, 164)",
+    "interior": "rgb(255, 255, 255)",
+    "exterior": "rgb(248, 250, 252)",
+    "contrastInterior": 3.1833682757503996,
+    "contrastExterior": 3.0425708622390983
+  },
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "id": "contact-message",
+    "border": "rgb(130, 146, 164)",
+    "interior": "rgb(255, 255, 255)",
+    "exterior": "rgb(248, 250, 252)",
+    "contrastInterior": 3.1833682757503996,
+    "contrastExterior": 3.0425708622390983
+  }
+]

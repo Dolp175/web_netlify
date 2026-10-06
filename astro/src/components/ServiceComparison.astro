@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  options: readonly { title: string; description: string; note: string; icon: 'key' | 'lock' | 'tools' }[];
+}
+const { options } = Astro.props;
+---
+<div class="comparison">
+  {options.map(option => <article>
+    <span class="comparison-icon"><Icon name={option.icon} /></span>
+    <h3>{option.title}</h3>
+    <p>{option.description}</p>
+    <p class="note">{option.note}</p>
+  </article>)}
+</div>
+<style>
+  .comparison { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  article { background: white; border: 1px solid #d8e1ed; border-radius: 8px; padding: 1.4rem; }
+  .comparison-icon { display: grid; place-items: center; width: 44px; height: 44px; background: #10243e; color: #8ab6ff; border-radius: 6px; margin-bottom: 1rem; }
+  .comparison-icon :global(.icon) { --icon-size: 26px; }
+  h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 700; color: #10243e; margin-bottom: .8rem; }
+  p { font-size: .94rem; line-height: 1.7; }
+  .note { padding-top: .85rem; margin-top: 1rem; border-top: 1px solid #dce4ef; color: #244669; font-size: .87rem; }
+  @media(min-width: 640px) { .comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+interface Props { methods: readonly { title: string; content: string }[]; }
+const { methods } = Astro.props;
+---
+<!-- Filas con marcador y texto de BlogSteps.astro, sin sugerir pasos secuenciales. -->
+<ul class="methods">
+  {methods.map(method => <li>
+    <span class="method-icon"><Icon name="key" /></span>
+    <div><h3>{method.title}</h3><p>{method.content}</p></div>
+  </li>)}
+</ul>
+<style>
+  .methods { list-style: none; padding: 0; margin-block: 1.3rem; }
+  li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: .8rem; padding-block: 1.2rem; border-top: 1px solid #dce4ef; }
+  li:last-child { border-bottom: 1px solid #dce4ef; }
+  .method-icon { display: grid; place-items: center; width: 32px; height: 36px; border: 1px solid #c7d9f3; border-radius: 5px; color: #2368df; background: white; }
+  .method-icon :global(.icon) { --icon-size: 20px; }
+  h3 { color: #10243e; font-size: 1.05rem; font-weight: 700; line-height: 1.4; margin-bottom: .6rem; }
+  @media(min-width: 640px) {
+    li { grid-template-columns: 44px minmax(0, 1fr); gap: 1.25rem; padding-block: 1.5rem; }
+    .method-icon { width: 44px; height: 44px; }
+    h3 { font-size: 1.15rem; }
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import PropertyServiceList from '../../components/PropertyServiceList.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { business } from '../../data/business';
+import {
+  fuencarral as page, fuencarralNeighborhoods, fuencarralAccessGroups,
+  fuencarralNearby, fuencarralFaqs, fuencarralSchema,
+} from '../../data/fuencarral';
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={fuencarralSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content={business.name} />
+    <meta name="title" content="Cerrajero en Fuencarral| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Fuencarral, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero
+    title="Cerrajero en Fuencarral-El Pardo"
+    district="Fuencarral-El Pardo"
+    introduction="Si necesitas un cerrajero en Fuencarral, en Tu Cerrajero Local atendemos aperturas de puertas, cambios de cerraduras y reparaciones. También preparamos instalaciones para mejorar el cierre de tu casa, los accesos de la comunidad o la entrada de tu negocio."
+    summary="Servicio en los ocho barrios de Fuencarral-El Pardo, incluidas zonas como Las Tablas y Montecarmelo."
+    coverageHref="#cobertura-fuencarral"
+    coverageLabel="Ver barrios y zonas de cobertura"
+  />
+
+  <nav class="section-index" aria-label="Contenido de esta página">
+    <div class="page-width">
+      <a href="#cobertura-fuencarral">Barrios y zonas</a>
+      <a href="#accesos-fuencarral">Servicios según el acceso</a>
+      <a href="#dudas-fuencarral">El Pardo y comunidades</a>
+    </div>
+  </nav>
+
+  <ServiceContentSection id="cobertura-fuencarral" title="De El Pardo a Las Tablas: cobertura en el distrito" wide>
+    <p class="coverage-intro">Nuestro servicio de cerrajería llega a los ocho barrios de Fuencarral-El Pardo, tanto para resolver una incidencia como para instalar o renovar un cierre.</p>
+    <div class="coverage-layout">
+      <div class="district-neighborhoods">
+        <NeighborhoodCoverage id="fuencarral-coverage" neighborhoods={fuencarralNeighborhoods.map(name => name === 'Pilar' ? 'Pilar (Barrio del Pilar)' : name)} />
+      </div>
+      <aside class="coverage-notes" aria-labelledby="zonas-fuencarral-title">
+        <div class="area-note">
+          <span class="area-icon"><Icon name="building" /></span>
+          <h3 id="zonas-fuencarral-title">También en Las Tablas y Montecarmelo</h3>
+          <p>Ambas zonas forman parte de nuestra cobertura. Puedes solicitar atención para una puerta particular, un cierre comunitario o el acceso a tu oficina.</p>
+        </div>
+        <CoverageGroup group={fuencarralNearby} sectionId="cobertura-fuencarral" />
+      </aside>
+    </div>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="accesos-fuencarral" title="Qué podemos atender en tu inmueble" tone="light" wide>
+    <p class="section-intro">Desde abrir la puerta de casa hasta organizar las llaves de varios accesos. Estos son los trabajos que puedes consultar para tu vivienda, comunidad o lugar de trabajo.</p>
+    <PropertyServiceList groups={fuencarralAccessGroups} />
+    <a class="budget-link" href="/presupuesto/contacto">Consultar un trabajo de cerrajería <Icon name="arrow" /></a>
+  </ServiceContentSection>
+
+  <FaqSection
+    items={fuencarralFaqs}
+    id="dudas-fuencarral"
+    title="Cobertura en El Pardo y atención a varias fincas"
+    introduction="Respuestas para quienes necesitan asistencia en El Pardo o gestionan comunidades en distintos puntos del distrito."
+  />
+  <FinalCta
+    title="Tu cerrajero en Fuencarral-El Pardo"
+    description="Para una apertura, una avería o una mejora del cierre, habla con nosotros por teléfono o WhatsApp. Te orientamos sin compromiso."
+  />
+</ServiceLayout>
+
+<style>
+  .section-index { background: white; border-bottom: 1px solid #e0e7f0; }
+  .section-index > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .section-index a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .section-index a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .coverage-intro, .section-intro { max-width: 53rem; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .coverage-layout, .coverage-notes { display: grid; gap: 1.75rem; }
+  .district-neighborhoods, .coverage-notes { min-width: 0; }
+  .area-note { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-content: start; gap: .7rem; }
+  .area-icon { display: grid; place-items: center; color: #2368df; }
+  .area-icon :global(.icon) { --icon-size: 27px; }
+  .area-note h3 { color: #10243e; font-size: 1.15rem; font-weight: 700; line-height: 1.4; }
+  .area-note p { grid-column: 1 / -1; font-size: .91rem; line-height: 1.7; }
+  .budget-link { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; margin-top: 1rem; font-size: .87rem; font-weight: 600; line-height: 1.5; }
+  .budget-link :global(.icon) { --icon-size: 17px; }
+  @media(min-width: 960px) {
+    .coverage-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .district-neighborhoods :global(.neighborhood-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

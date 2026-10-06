@@ -1,0 +1,112 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import LocalHero from '../../components/LocalHero.astro';
+import ServiceContentSection from '../../components/ServiceContentSection.astro';
+import LocalServiceLinks from '../../components/LocalServiceLinks.astro';
+import NeighborhoodCoverage from '../../components/NeighborhoodCoverage.astro';
+import ServiceSteps from '../../components/ServiceSteps.astro';
+import CoverageGroup from '../../components/CoverageGroup.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Icon from '../../components/Icon.astro';
+import { carabanchel as page, carabanchelNeighborhoods, carabanchelNeeds, carabanchelProfiles, carabanchelSteps, carabanchelNearby, carabanchelFaqs, carabanchelSchema } from '../../data/carabanchel';
+
+const nearbyGroup = { id: 'colindantes', title: 'Distritos colindantes', description: 'También puedes consultar el servicio en estas zonas de Madrid.', featured: carabanchelNearby, remaining: [], expandLabel: '', collapseLabel: '' };
+---
+
+<ServiceLayout title={page.title} description={page.description} canonical={page.canonical} schema={carabanchelSchema} internalNavigation>
+  <Fragment slot="head">
+    <meta name="author" content="Tu Cerrajero Local" />
+    <meta name="title" content="Cerrajero en Carabanchel| Tu Cerrajero Local" />
+    <meta name="keywords" content="cerrajero Carabanchel, apertura de Puertas, cambio de Cerraduras, reparación de cerraduras, cerrajero," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={page.canonical} />
+  </Fragment>
+
+  <LocalHero title="Cerrajero en Carabanchel" district="Carabanchel" coverageHref="#barrios-carabanchel" introduction="Una cerradura rota, unas llaves perdidas o un cambio para mejorar el acceso a tu inmueble. Tu Cerrajero Local atiende aperturas, reparaciones e instalaciones en hogares, comunidades y negocios de Carabanchel." summary="Cuéntanos qué falla o qué quieres cambiar. Revisamos el cierre antes de proponer una solución." coverageLabel="Ver los siete barrios que atendemos" />
+  <nav class="local-nav" aria-label="Contenido de esta página">
+    <div class="page-width"><a href="#servicios-carabanchel">Aperturas y cerraduras</a><a href="#barrios-carabanchel">Cobertura</a><a href="#avisos-carabanchel">Solicitar servicio</a><a href="#dudas-carabanchel">Dudas frecuentes</a></div>
+  </nav>
+
+  <ServiceContentSection id="servicios-carabanchel" title="De una cerradura rota a un cambio de llaves" wide>
+    <p class="intro">El servicio depende de lo que necesites resolver. Podemos ayudarte a recuperar el acceso, reparar un cierre que falla o valorar una instalación nueva, sin dar por hecho que hay que cambiar toda la cerradura.</p>
+    <LocalServiceLinks items={carabanchelNeeds} />
+  </ServiceContentSection>
+
+  <ServiceContentSection id="accesos-carabanchel" title="Cerrajería para el acceso a tu vivienda, comunidad o negocio" tone="light" wide>
+    <div class="access-profiles">
+      {carabanchelProfiles.map(profile => <article>
+        <h3><Icon name={profile.icon} />{profile.title}</h3>
+        <ul>{profile.items.map(item => <li>{item}</li>)}</ul>
+      </article>)}
+    </div>
+    <aside class="community-note" aria-labelledby="community-contact-title">
+      <Icon name="building" />
+      <div><h3 id="community-contact-title">Una persona de contacto para la comunidad</h3><p>Si el aviso afecta al portal o a otro acceso compartido, podemos coordinarnos con el presidente, conserje, vecino o persona indicada. Consulta el <a href="/servicios/cerrajero_administradores_de_fincas">servicio para administradores de fincas y comunidades</a>.</p></div>
+    </aside>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="barrios-carabanchel" title="Servicio de cerrajería en todos los barrios de Carabanchel" wide>
+    <p class="intro coverage-intro">Atendemos viviendas, comunidades y negocios en los siete barrios de Carabanchel.</p>
+    <NeighborhoodCoverage id="carabanchel-coverage" neighborhoods={carabanchelNeighborhoods} />
+    <p class="pau-note"><Icon name="check" /><span><strong>También en el PAU de Carabanchel.</strong> Atendemos esta zona de Buenavista para aperturas, reparación y cambio de cerraduras.</span></p>
+  </ServiceContentSection>
+
+  <ServiceContentSection id="avisos-carabanchel" title="Tu cerrajero de confianza en Carabanchel" tone="light" wide>
+    <div class="request-layout">
+      <div class="request-copy">
+        <p class="intro">Para solicitar una apertura o revisar una avería, puedes llamar, escribir por WhatsApp o <a href="/presupuesto/contacto">enviar una consulta sin compromiso</a>.</p>
+        <aside class="blocked-note"><Icon name="key" /><p><strong>Si la llave se atasca, no la fuerces.</strong> Explica desde cuándo ocurre y, si puedes, envíanos una foto de la cerradura sin desmontar piezas.</p></aside>
+      </div>
+      <ServiceSteps steps={carabanchelSteps} />
+    </div>
+  </ServiceContentSection>
+
+  <section id="cerca-de-carabanchel" class="nearby-section" aria-labelledby="nearby-title">
+    <div class="page-width nearby-layout">
+      <div><p class="section-label">OTRAS ZONAS DONDE TRABAJAMOS</p><h2 id="nearby-title">Cerrajería también en Latina, Arganzuela y Usera</h2></div>
+      <CoverageGroup group={nearbyGroup} sectionId="cerca-de-carabanchel" />
+    </div>
+  </section>
+
+  <FaqSection id="dudas-carabanchel" items={carabanchelFaqs} title="Consultas sobre llaves y cerraduras en Carabanchel" introduction="Dudas sobre pérdidas de llaves, cierres que fallan y accesos compartidos." />
+  <FinalCta title="¿Qué necesita tu puerta en Carabanchel?" description="Cuéntanos si necesitas abrir, reparar o cambiar el cierre. Llámanos o envía una foto por WhatsApp para orientar la consulta." />
+</ServiceLayout>
+
+<style>
+  .local-nav { background: white; border-bottom: 1px solid #e0e7f0; }
+  .local-nav > div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-block: .35rem; }
+  .local-nav a { display: flex; align-items: center; min-height: 44px; color: #244669; font-size: .8rem; font-weight: 600; }
+  .local-nav a:hover { color: #1958c3; text-decoration: underline; text-underline-offset: 4px; }
+  .intro { max-width: 54rem; }
+  .coverage-intro { margin-bottom: 1.5rem; }
+  .access-profiles { display: grid; gap: 1.25rem; }
+  .access-profiles article { min-width: 0; border-top: 1px solid #cbd8e9; padding-top: 1rem; }
+  .access-profiles h3 { display: flex; align-items: center; gap: .7rem; color: #10243e; font-size: 1.15rem; font-weight: 700; line-height: 1.4; }
+  .access-profiles h3 :global(.icon) { --icon-size: 26px; color: #2368df; }
+  .access-profiles ul { display: grid; gap: .4rem; margin: .85rem 0 0; padding-left: 1.1rem; list-style: disc; font-size: .87rem; line-height: 1.6; }
+  .access-profiles li::marker { color: #2368df; }
+  .community-note { display: flex; align-items: flex-start; gap: .85rem; margin-top: 1.5rem; padding: 1rem 1.1rem; background: white; border-left: 3px solid #2368df; border-radius: 0 5px 5px 0; }
+  .community-note > :global(.icon) { --icon-size: 23px; color: #2368df; margin-top: .15rem; }
+  .community-note h3 { color: #10243e; font-weight: 700; font-size: .98rem; line-height: 1.5; }
+  .community-note p { margin-top: .3rem; font-size: .87rem; line-height: 1.65; }
+  .pau-note { display: flex; align-items: flex-start; gap: .65rem; margin-top: 1.15rem; padding: .8rem 1rem; background: #f3f6fa; border-radius: 5px; font-size: .86rem; line-height: 1.65; }
+  .pau-note :global(.icon) { --icon-size: 19px; color: #2368df; margin-top: .1rem; }
+  .request-layout { display: grid; gap: 1.6rem; }
+  .blocked-note { display: flex; align-items: flex-start; gap: .65rem; margin-top: 1rem; padding: .85rem 1rem; background: white; border-left: 3px solid #2368df; border-radius: 0 5px 5px 0; }
+  .blocked-note :global(.icon) { --icon-size: 20px; color: #2368df; margin-top: .15rem; }
+  .blocked-note p { font-size: .86rem; line-height: 1.65; }
+  .nearby-section { background: white; padding-block: 2.25rem; }
+  .nearby-layout { display: grid; gap: 1.4rem; }
+  .section-label { color: #52647b; font-size: .63rem; font-weight: 700; letter-spacing: .1em; margin-bottom: .85rem; }
+  .nearby-section h2 { color: #10243e; font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
+  @media(min-width: 960px) {
+    .access-profiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+    .request-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem; align-items: start; }
+    .blocked-note { max-width: 28rem; margin-top: 1.3rem; }
+    .nearby-section { padding-block: 3rem; }
+    .nearby-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
+  }
+</style>
