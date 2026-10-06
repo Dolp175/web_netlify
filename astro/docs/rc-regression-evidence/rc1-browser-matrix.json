@@ -1,0 +1,764 @@
+[
+  {
+    "name": "visible-Servicios",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Madrid",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Municipios",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-phone",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-whatsapp",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Servicios",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Servicios-1440-failure.png"
+  },
+  {
+    "name": "css-hidden-Madrid",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Madrid-1440-failure.png"
+  },
+  {
+    "name": "css-hidden-Municipios",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Municipios-1440-failure.png"
+  },
+  {
+    "name": "css-hidden-phone",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First physical click must reach the link\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First physical click must reach the link\n\n0 !== 1\n\n    at verifyContact (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:118:12)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:169:13\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:163:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-phone-1440-failure.png"
+  },
+  {
+    "name": "css-hidden-whatsapp",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First physical click must reach the link\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First physical click must reach the link\n\n0 !== 1\n\n    at verifyContact (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:118:12)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:169:13\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:163:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-whatsapp-1440-failure.png"
+  },
+  {
+    "name": "clean-reload-navigation",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-reject",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-accept",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-configure",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Servicios",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Madrid",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Municipios",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-phone",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-whatsapp",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Servicios",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Servicios-1920-failure.png"
+  },
+  {
+    "name": "css-hidden-Madrid",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Madrid-1920-failure.png"
+  },
+  {
+    "name": "css-hidden-Municipios",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Municipios-1920-failure.png"
+  },
+  {
+    "name": "css-hidden-phone",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First physical click must reach the link\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First physical click must reach the link\n\n0 !== 1\n\n    at verifyContact (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:118:12)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:169:13\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:163:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-phone-1920-failure.png"
+  },
+  {
+    "name": "css-hidden-whatsapp",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First physical click must reach the link\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First physical click must reach the link\n\n0 !== 1\n\n    at verifyContact (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:118:12)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:169:13\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:163:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-whatsapp-1920-failure.png"
+  },
+  {
+    "name": "clean-reload-navigation",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-reject",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-accept",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-configure",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Servicios",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Madrid",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Municipios",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-phone",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-whatsapp",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Servicios",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Servicios-1024-failure.png"
+  },
+  {
+    "name": "css-hidden-Madrid",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Madrid-1024-failure.png"
+  },
+  {
+    "name": "css-hidden-Municipios",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Municipios-1024-failure.png"
+  },
+  {
+    "name": "css-hidden-phone",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First physical click must reach the link\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First physical click must reach the link\n\n0 !== 1\n\n    at verifyContact (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:118:12)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:169:13\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:163:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-phone-1024-failure.png"
+  },
+  {
+    "name": "css-hidden-whatsapp",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First physical click must reach the link\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First physical click must reach the link\n\n0 !== 1\n\n    at verifyContact (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:118:12)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:169:13\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:163:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-whatsapp-1024-failure.png"
+  },
+  {
+    "name": "clean-reload-navigation",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-reject",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-accept",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-configure",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Servicios",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Madrid",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Municipios",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-phone",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-whatsapp",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Servicios",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Servicios-768-failure.png"
+  },
+  {
+    "name": "css-hidden-Madrid",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Madrid-768-failure.png"
+  },
+  {
+    "name": "css-hidden-Municipios",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Municipios-768-failure.png"
+  },
+  {
+    "name": "css-hidden-phone",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First physical click must reach the link\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First physical click must reach the link\n\n0 !== 1\n\n    at verifyContact (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:118:12)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:169:13\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:163:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-phone-768-failure.png"
+  },
+  {
+    "name": "css-hidden-whatsapp",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First physical click must reach the link\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First physical click must reach the link\n\n0 !== 1\n\n    at verifyContact (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:118:12)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:169:13\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:163:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-whatsapp-768-failure.png"
+  },
+  {
+    "name": "clean-reload-navigation",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-reject",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-accept",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-configure",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Servicios",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Madrid",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Municipios",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-phone",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-whatsapp",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Servicios",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Servicios-390-failure.png"
+  },
+  {
+    "name": "css-hidden-Madrid",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Madrid-390-failure.png"
+  },
+  {
+    "name": "css-hidden-Municipios",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Municipios-390-failure.png"
+  },
+  {
+    "name": "css-hidden-phone",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First physical click must reach the link\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First physical click must reach the link\n\n0 !== 1\n\n    at verifyContact (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:118:12)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:169:13\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:163:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-phone-390-failure.png"
+  },
+  {
+    "name": "css-hidden-whatsapp",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First physical click must reach the link\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First physical click must reach the link\n\n0 !== 1\n\n    at verifyContact (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:118:12)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:169:13\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:163:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-whatsapp-390-failure.png"
+  },
+  {
+    "name": "clean-reload-navigation",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-reject",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-accept",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-configure",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Servicios",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Madrid",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Municipios",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-phone",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-whatsapp",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Servicios",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Servicios-320-failure.png"
+  },
+  {
+    "name": "css-hidden-Madrid",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Madrid-320-failure.png"
+  },
+  {
+    "name": "css-hidden-Municipios",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First click opens details\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First click opens details\n\nfalse !== true\n\n    at file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:134:20\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:128:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-Municipios-320-failure.png"
+  },
+  {
+    "name": "css-hidden-phone",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First physical click must reach the link\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First physical click must reach the link\n\n0 !== 1\n\n    at verifyContact (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:118:12)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:169:13\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:163:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-phone-320-failure.png"
+  },
+  {
+    "name": "css-hidden-whatsapp",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "FAIL",
+    "error": "First physical click must reach the link\n\n0 !== 1\n",
+    "stack": "AssertionError [ERR_ASSERTION]: First physical click must reach the link\n\n0 !== 1\n\n    at verifyContact (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:118:12)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:169:13\n    at async scenario (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:72:7)\n    at async runBrowserInteractions (file:///Users/jordi/Documents/web_netlify/astro/scripts/lib/browser-interactions.mjs:163:11)\n    at async file:///Users/jordi/Documents/web_netlify/astro/scripts/test-routing-apache.mjs:240:23",
+    "screenshot": "css-hidden-whatsapp-320-failure.png"
+  },
+  {
+    "name": "clean-reload-navigation",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-reject",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-accept",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-configure",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "touch-visible",
+    "width": 320,
+    "height": 568,
+    "touch": true,
+    "result": "PASS"
+  },
+  {
+    "name": "touch-css-hidden",
+    "width": 320,
+    "height": 568,
+    "touch": true,
+    "result": "PASS"
+  },
+  {
+    "name": "touch-visible",
+    "width": 390,
+    "height": 844,
+    "touch": true,
+    "result": "PASS"
+  },
+  {
+    "name": "touch-css-hidden",
+    "width": 390,
+    "height": 844,
+    "touch": true,
+    "result": "PASS"
+  },
+  {
+    "name": "touch-visible",
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "result": "PASS"
+  },
+  {
+    "name": "touch-css-hidden",
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "result": "PASS"
+  },
+  {
+    "name": "pointer-then-keyboard",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "pointer-then-keyboard",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "advertising-and-withdrawal",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "keyboard",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "keyboard",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "keyboard",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  }
+]

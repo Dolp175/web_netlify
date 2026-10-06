@@ -1,0 +1,85 @@
+{
+  "result": "FAIL",
+  "browser": "154.0.8037.98",
+  "cases": 96,
+  "passed": 66,
+  "failures": [
+    "css-hidden-Servicios 1440: First click opens details\n\nfalse !== true\n",
+    "css-hidden-Madrid 1440: First click opens details\n\nfalse !== true\n",
+    "css-hidden-Municipios 1440: First click opens details\n\nfalse !== true\n",
+    "css-hidden-phone 1440: First physical click must reach the link\n\n0 !== 1\n",
+    "css-hidden-whatsapp 1440: First physical click must reach the link\n\n0 !== 1\n",
+    "css-hidden-Servicios 1920: First click opens details\n\nfalse !== true\n",
+    "css-hidden-Madrid 1920: First click opens details\n\nfalse !== true\n",
+    "css-hidden-Municipios 1920: First click opens details\n\nfalse !== true\n",
+    "css-hidden-phone 1920: First physical click must reach the link\n\n0 !== 1\n",
+    "css-hidden-whatsapp 1920: First physical click must reach the link\n\n0 !== 1\n",
+    "css-hidden-Servicios 1024: First click opens details\n\nfalse !== true\n",
+    "css-hidden-Madrid 1024: First click opens details\n\nfalse !== true\n",
+    "css-hidden-Municipios 1024: First click opens details\n\nfalse !== true\n",
+    "css-hidden-phone 1024: First physical click must reach the link\n\n0 !== 1\n",
+    "css-hidden-whatsapp 1024: First physical click must reach the link\n\n0 !== 1\n",
+    "css-hidden-Servicios 768: First click opens details\n\nfalse !== true\n",
+    "css-hidden-Madrid 768: First click opens details\n\nfalse !== true\n",
+    "css-hidden-Municipios 768: First click opens details\n\nfalse !== true\n",
+    "css-hidden-phone 768: First physical click must reach the link\n\n0 !== 1\n",
+    "css-hidden-whatsapp 768: First physical click must reach the link\n\n0 !== 1\n",
+    "css-hidden-Servicios 390: First click opens details\n\nfalse !== true\n",
+    "css-hidden-Madrid 390: First click opens details\n\nfalse !== true\n",
+    "css-hidden-Municipios 390: First click opens details\n\nfalse !== true\n",
+    "css-hidden-phone 390: First physical click must reach the link\n\n0 !== 1\n",
+    "css-hidden-whatsapp 390: First physical click must reach the link\n\n0 !== 1\n",
+    "css-hidden-Servicios 320: First click opens details\n\nfalse !== true\n",
+    "css-hidden-Madrid 320: First click opens details\n\nfalse !== true\n",
+    "css-hidden-Municipios 320: First click opens details\n\nfalse !== true\n",
+    "css-hidden-phone 320: First physical click must reach the link\n\n0 !== 1\n",
+    "css-hidden-whatsapp 320: First physical click must reach the link\n\n0 !== 1\n"
+  ],
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      568
+    ]
+  ],
+  "screenshots": [
+    "visible-menu-1440.png",
+    "fresh-1440.png",
+    "preferences-1440.png",
+    "visible-menu-1920.png",
+    "fresh-1920.png",
+    "preferences-1920.png",
+    "visible-menu-1024.png",
+    "fresh-1024.png",
+    "preferences-1024.png",
+    "visible-menu-768.png",
+    "fresh-768.png",
+    "preferences-768.png",
+    "visible-menu-390.png",
+    "fresh-390.png",
+    "preferences-390.png",
+    "visible-menu-320.png",
+    "fresh-320.png",
+    "preferences-320.png"
+  ],
+  "externalNetwork": "All intercepted; SDK responses empty, contact handlers prevented only after observation; no form submission."
+}

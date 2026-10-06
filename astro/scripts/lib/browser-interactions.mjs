@@ -1,0 +1,307 @@
+/** Real Chrome events against the isolated production Apache artifact. No external traffic or submissions. */
+import assert from 'node:assert/strict';
+import { access, readFile, writeFile } from 'node:fs/promises';
+import https from 'node:https';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const origin = 'https://tucerrajerolocal.com';
+const viewports = [[1440, 900], [1920, 1080], [1024, 768], [768, 1024], [390, 844], [320, 568]];
+const frames = page => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+
+export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
+  const ca = await readFile(cert);
+  let executablePath = process.env.BROWSER_BIN;
+  if (!executablePath && process.platform === 'darwin') {
+    const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+    try { await access(chrome); executablePath = chrome; } catch { /* Use installed Playwright Chromium otherwise. */ }
+  }
+  const browser = await chromium.launch({ executablePath, headless: true });
+  const rows = [];
+  const failures = [];
+  const screenshots = [];
+
+  async function scenario(name, width, height, run, touch = false) {
+    const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', hasTouch: touch });
+    const providers = [];
+    const clicks = [];
+    const errors = [];
+    let page;
+    try {
+      await context.route('**/*', async route => {
+        const url = new URL(route.request().url());
+        // Production hostname stays in the browser for Secure cookies. Every byte comes from loopback.
+        if (url.hostname !== 'tucerrajerolocal.com' || route.request().method() !== 'GET') {
+          providers.push({ url: url.href, method: route.request().method() });
+          if (url.hostname === 'www.googletagmanager.com' || url.hostname === 'www.clarity.ms') {
+            return route.fulfill({ status: 200, contentType: 'application/javascript', body: '/* Test transport: SDK intentionally not executed. */' });
+          }
+          return route.abort();
+        }
+        const response = await new Promise((resolve, reject) => {
+          const request = https.request({ host: '127.0.0.1', port: tlsPort, servername: 'tucerrajerolocal.com', ca, path: url.pathname + url.search, headers: { host: 'tucerrajerolocal.com' } }, res => {
+            const chunks = [];
+            res.on('data', chunk => chunks.push(chunk));
+            res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
+          });
+          request.on('error', reject);
+          request.end();
+        });
+        await route.fulfill(response);
+      });
+      await context.exposeBinding('recordContactClick', (_source, event) => clicks.push(event));
+      await context.addInitScript(() => {
+        // Window bubble runs after the application's document tracking listeners.
+        // Observe cancellation first, then suppress only the real external handler for test safety.
+        window.addEventListener('click', event => {
+          const link = event.target.closest?.('a');
+          if (link && /^(tel:|mailto:|https:\/\/wa.me\/)/.test(link.href)) {
+            window.lastContactRecorded = window.recordContactClick({ href: link.href, canceledByApplication: event.defaultPrevented });
+            event.preventDefault();
+          }
+        });
+      });
+      page = await context.newPage();
+      page.on('pageerror', error => errors.push(error.message));
+      assert.equal((await context.cookies()).length, 0, 'Every scenario starts without cookies');
+      await page.goto(origin, { waitUntil: 'load' });
+      await page.waitForFunction(() => window.__tclConsentReady === true);
+      await frames(page);
+      assert.deepEqual(await page.evaluate(() => ({ cookie: document.cookie, local: Object.keys(localStorage), session: Object.keys(sessionStorage) })), { cookie: '', local: [], session: [] }, 'No residual consent state');
+      assert.equal(providers.length, 0, 'No SDK or external request before consent');
+      await run({ page, context, providers, clicks, touch });
+      assert.deepEqual(errors, [], 'No uncaught browser exceptions');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'No horizontal overflow');
+      rows.push({ name, width, height, touch, result: 'PASS' });
+    } catch (error) {
+      const screenshot = `${name}-${width}-failure.png`.replaceAll(/[^a-zA-Z0-9.-]/g, '-');
+      await page?.screenshot({ path: path.join(evidence, screenshot) }).catch(() => {});
+      rows.push({ name, width, height, touch, result: 'FAIL', error: error.message, stack: error.stack, screenshot });
+      failures.push(`${name} ${width}: ${error.message}`);
+    } finally {
+      await context.close();
+      await writeFile(path.join(evidence, 'browser-matrix.json'), JSON.stringify(rows, null, 2));
+    }
+  }
+
+  async function physicalClick(page, locator, touch = false, settle = true) {
+    const box = await locator.boundingBox();
+    assert(box?.width > 0 && box.height > 0, 'Target has a hitbox');
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    assert(await locator.evaluate((node, point) => node.contains(document.elementFromPoint(point.x, point.y)), { x, y }), 'Target is not covered before pointerdown');
+    // No locator.click/scrollIntoViewIfNeeded: auto-scroll would mask RC1's first-click bug.
+    if (touch) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(x, y, { delay: 120 }); // Human press held across animation frames.
+    if (settle) await frames(page);
+  }
+  async function position(page, locator) {
+    // For below-fold controls only, explicitly position BEFORE the first interaction.
+    await locator.evaluate(node => {
+      const banner = document.querySelector('[data-consent-banner]');
+      const limit = banner && getComputedStyle(banner).display !== 'none' ? banner.getBoundingClientRect().top : innerHeight;
+      window.scrollBy({ top: node.getBoundingClientRect().top - Math.max(16, limit / 3), behavior: 'instant' });
+    });
+    await frames(page);
+  }
+  async function bannerVisible(page, expected) {
+    assert.equal(await page.locator('[data-consent-banner]').isVisible(), expected);
+  }
+  async function saveScreenshot(page, name) {
+    await page.screenshot({ path: path.join(evidence, name) });
+    screenshots.push(name);
+  }
+  async function verifyContact(page, locator, clicks, protocol, touch) {
+    const count = clicks.length;
+    await physicalClick(page, locator, touch);
+    await page.evaluate(() => window.lastContactRecorded);
+    assert.equal(clicks.length, count + 1, 'First physical click must reach the link');
+    assert.equal(clicks.at(-1).canceledByApplication, false, 'Application/tracking must not cancel contact links');
+    assert(clicks.at(-1).href.startsWith(protocol), `Expected ${protocol}`);
+  }
+
+  try {
+    for (const [width, height] of viewports) {
+      for (const hidden of [false, true]) {
+        const mode = hidden ? 'css-hidden' : 'visible';
+        for (const label of ['Servicios', 'Madrid', 'Municipios']) {
+          await scenario(`${mode}-${label}`, width, height, async ({ page, providers }) => {
+            if (hidden) await page.addStyleTag({ content: '.consent-banner { display:none!important }' });
+            await frames(page);
+            const summary = page.locator('.navigation-group > summary').filter({ hasText: label });
+            const group = summary.locator('..');
+            await physicalClick(page, summary);
+            assert.equal(await group.evaluate(node => node.open), true, 'First click opens details');
+            const session = await page.context().newCDPSession(page);
+            const tree = await session.send('Accessibility.getFullAXTree');
+            await session.detach();
+            const disclosure = tree.nodes.find(node => /^DisclosureTriangle/.test(node.role?.value ?? '') && node.name?.value === label);
+            assert.equal(disclosure?.properties?.find(property => property.name === 'expanded')?.value.value, true, 'Native accessibility tree must expose expanded');
+            await frames(page);
+            const menu = group.locator('.navigation-dropdown');
+            const first = menu.locator('a').first();
+            const geometry = await first.evaluate(link => {
+              const menu = link.closest('.navigation-dropdown');
+              const a = link.getBoundingClientRect();
+              const m = menu.getBoundingClientRect();
+              const banner = document.querySelector('[data-consent-banner]');
+              const limit = getComputedStyle(banner).display === 'none' ? innerHeight : banner.getBoundingClientRect().top;
+              return { menu: m.height, link: a.height, top: a.top, bottom: a.bottom, visibleBottom: Math.min(m.bottom, limit) };
+            });
+            assert(geometry.menu >= geometry.link + 20, `Useful dropdown height, not a white strip: ${JSON.stringify(geometry)}`);
+            assert(geometry.top >= 0 && geometry.bottom <= geometry.visibleBottom + 1, `First link fully visible: ${JSON.stringify(geometry)}`);
+            if (label === 'Servicios') await saveScreenshot(page, `${mode}-menu-${width}.png`);
+            const href = await first.getAttribute('href');
+            await Promise.all([
+              page.waitForURL(origin + href, { waitUntil: 'load' }),
+              physicalClick(page, first, false, false),
+            ]);
+            assert.equal(providers.length, 0);
+          });
+        }
+        for (const contact of ['phone', 'whatsapp']) {
+          await scenario(`${mode}-${contact}`, width, height, async ({ page, clicks }) => {
+            if (hidden) await page.addStyleTag({ content: '.consent-banner { display:none!important }' });
+            await frames(page);
+            const selector = `${width < 640 ? '.hero' : '.header-main'} .${contact === 'phone' ? 'call' : 'whatsapp'}-button`;
+            const link = page.locator(selector);
+            if (width < 640) await position(page, link);
+            await verifyContact(page, link, clicks, contact === 'phone' ? 'tel:+34611754389' : 'https://wa.me/34611754389', false);
+          });
+        }
+      }
+      await scenario('clean-reload-navigation', width, height, async ({ page, providers }) => {
+        await bannerVisible(page, true);
+        await saveScreenshot(page, `fresh-${width}.png`);
+        await page.reload({ waitUntil: 'load' });
+        await bannerVisible(page, true);
+        await page.goto(origin + '/servicios/apertura_de_puerta', { waitUntil: 'load' });
+        await bannerVisible(page, true);
+        assert.equal(providers.length, 0);
+      });
+      for (const choice of ['reject', 'accept', 'configure']) {
+        await scenario(`consent-${choice}`, width, height, async ({ page, context, providers, clicks }) => {
+          const opener = page.locator(`[data-consent-banner] [data-consent-action="${choice}"]`);
+          await physicalClick(page, opener);
+          if (choice === 'configure') {
+            const dialog = page.locator('[data-consent-dialog]');
+            assert.equal(await dialog.evaluate(node => node.open), true);
+            assert.equal(await page.evaluate(() => document.activeElement.closest('dialog') !== null), true);
+            await saveScreenshot(page, `preferences-${width}.png`);
+            await page.keyboard.press('Escape');
+            assert.equal(await dialog.evaluate(node => node.open), false);
+            assert.equal(await opener.evaluate(node => node === document.activeElement), true, 'Return focus to opener');
+            await physicalClick(page, opener);
+            const analytics = page.locator('#consent-analytics');
+            await analytics.check();
+            const save = page.locator('[data-consent-action="save"]');
+            await save.scrollIntoViewIfNeeded();
+            await physicalClick(page, save);
+          }
+          await bannerVisible(page, false);
+          const cookie = (await context.cookies()).find(cookie => cookie.name === 'tcl_consent');
+          assert(cookie?.secure && cookie.expires > Date.now() / 1000, 'Persistent Secure consent cookie');
+          const record = JSON.parse(decodeURIComponent(cookie.value));
+          assert.equal(record.analytics, choice !== 'reject');
+          assert.equal(record.advertising, choice === 'accept');
+          const sdkURLs = providers.map(request => request.url);
+          assert.equal(sdkURLs.some(url => url.includes('G-7Z7DRY8V01')), choice !== 'reject');
+          assert.equal(sdkURLs.some(url => url.includes('yreuixuypu')), choice !== 'reject');
+          const configurations = await page.evaluate(() => (window.dataLayer ?? []).map(entry => Array.from(entry)).filter(entry => entry[0] === 'config').map(entry => entry[1]));
+          assert.equal(configurations.includes('AW-11297998145'), choice === 'accept', 'Ads shares the Google SDK; assert its config, not a second loader');
+          assert.equal(new Set(sdkURLs).size, sdkURLs.length, 'SDK loads once per document');
+          await page.reload({ waitUntil: 'load' });
+          await bannerVisible(page, false);
+          const footer = page.locator('footer');
+          for (const [href, protocol] of [['tel:', 'tel:+34611754389'], ['https://wa.me/', 'https://wa.me/34611754389']]) {
+            const link = footer.locator(`a[href^="${href}"]`).first();
+            await position(page, link);
+            await verifyContact(page, link, clicks, protocol, false);
+          }
+          const reopen = footer.locator('[data-consent-action="configure"]');
+          await position(page, reopen);
+          if (choice === 'reject') await saveScreenshot(page, `footer-${width}.png`);
+          await physicalClick(page, reopen);
+          assert.equal(await page.locator('[data-consent-dialog]').evaluate(node => node.open), true);
+          await page.keyboard.press('Escape');
+          await page.goto(origin + '/presupuesto/contacto', { waitUntil: 'load' });
+          const email = page.locator('#contact-email-main');
+          await position(page, email);
+          await verifyContact(page, email, clicks, 'mailto:info@tucerrajerolocal.com', false);
+          if (choice === 'reject') await saveScreenshot(page, `contact-${width}.png`);
+        });
+      }
+    }
+    for (const [width, height] of [[320, 568], [390, 844], [844, 390]]) for (const hidden of [false, true]) {
+      await scenario(`touch-${hidden ? 'css-hidden' : 'visible'}`, width, height, async ({ page, clicks, touch }) => {
+        if (hidden) await page.addStyleTag({ content: '.consent-banner { display:none!important }' });
+        const summary = page.locator('.navigation-group > summary').first();
+        await physicalClick(page, summary, touch);
+        assert.equal(await summary.locator('..').evaluate(node => node.open), true);
+        await page.keyboard.press('Escape');
+        const phone = page.locator('.hero .call-button');
+        await position(page, phone);
+        await verifyContact(page, phone, clicks, 'tel:', touch);
+      }, true);
+    }
+    for (const [width, height] of [[1440, 900], [320, 568]]) {
+      await scenario('pointer-then-keyboard', width, height, async ({ page }) => {
+        const summary = page.locator('.navigation-group > summary').first();
+        await physicalClick(page, summary);
+        await page.keyboard.press('Tab');
+        await frames(page);
+        const first = summary.locator('..').locator('a').first();
+        assert.equal(await first.evaluate(node => node === document.activeElement), true);
+        assert.equal(await first.evaluate(node => node.getBoundingClientRect().bottom <= document.querySelector('[data-consent-banner]').getBoundingClientRect().top), true);
+      });
+    }
+    await scenario('advertising-and-withdrawal', 1440, 900, async ({ page, context, providers }) => {
+      await physicalClick(page, page.locator('[data-consent-banner] [data-consent-action="configure"]'));
+      await page.locator('#consent-advertising').check();
+      await physicalClick(page, page.locator('[data-consent-action="save"]'));
+      assert.deepEqual(providers.map(item => item.url), ['https://www.googletagmanager.com/gtag/js?id=AW-11297998145']);
+      const reopen = page.locator('footer [data-consent-action="configure"]');
+      await position(page, reopen);
+      await physicalClick(page, reopen);
+      await page.locator('#consent-advertising').uncheck();
+      const navigation = page.waitForEvent('load');
+      await physicalClick(page, page.locator('[data-consent-action="save"]'), false, false);
+      await navigation;
+      await bannerVisible(page, false);
+      const saved = JSON.parse(decodeURIComponent((await context.cookies()).find(cookie => cookie.name === 'tcl_consent').value));
+      assert.equal(saved.advertising, false);
+      assert.equal(saved.analytics, false);
+      assert.equal(await page.locator('script[data-tcl-provider]').count(), 0, 'Withdrawal must not reload providers');
+    });
+    for (const [width, height] of [[1440, 900], [390, 844], [320, 568]]) {
+      await scenario('keyboard', width, height, async ({ page }) => {
+        const summary = page.locator('.navigation-group > summary').filter({ hasText: 'Municipios' });
+        // Reach it via native Tab, not script focus. Keep the consent layer visible.
+        for (let count = 0; count < 20 && !await summary.evaluate(node => node === document.activeElement); count++) await page.keyboard.press('Tab');
+        assert.equal(await summary.evaluate(node => node === document.activeElement), true);
+        await page.keyboard.press('Enter');
+        await frames(page);
+        assert.equal(await summary.locator('..').evaluate(node => node.open), true);
+        const links = summary.locator('..').locator('.navigation-dropdown a');
+        for (let index = 0; index < await links.count(); index++) {
+          await page.keyboard.press('Tab');
+          await frames(page);
+          assert.equal(await links.nth(index).evaluate(node => node === document.activeElement), true, 'Every municipality reachable');
+          assert.equal(await links.nth(index).evaluate(node => {
+            const rect = node.getBoundingClientRect();
+            return rect.top >= 0 && rect.bottom <= document.querySelector('[data-consent-banner]').getBoundingClientRect().top;
+          }), true, 'Focused link not covered by banner');
+        }
+        await page.keyboard.press('Escape');
+        assert.equal(await summary.locator('..').evaluate(node => node.open), false);
+        assert.equal(await summary.evaluate(node => node === document.activeElement), true);
+      });
+    }
+    const result = { result: failures.length ? 'FAIL' : 'PASS', browser: browser.version(), cases: rows.length, passed: rows.length - failures.length, failures, viewports, screenshots, externalNetwork: 'All intercepted; SDK responses empty, contact handlers prevented only after observation; no form submission.' };
+    await writeFile(path.join(evidence, 'browser-summary.json'), JSON.stringify(result, null, 2));
+    assert.equal(failures.length, 0, failures.join('\n'));
+    return result;
+  } finally {
+    await browser.close();
+  }
+}

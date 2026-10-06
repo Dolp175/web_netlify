@@ -1,0 +1,1141 @@
+{
+  "browser": "154.0.8037.98",
+  "rows": [
+    {
+      "width": 1440,
+      "mode": "normal",
+      "control": "Servicios",
+      "before": {
+        "hidden": false,
+        "display": "grid",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 192,
+          "y": 782.046875,
+          "width": 1056,
+          "height": 101.953125
+        },
+        "scrollY": 0,
+        "scrollPadding": "125.953px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "after": {
+        "hidden": false,
+        "display": "grid",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 192,
+          "y": 782.046875,
+          "width": 1056,
+          "height": 101.953125
+        },
+        "scrollY": 0,
+        "scrollPadding": "125.953px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": true,
+            "height": 151.171875,
+            "maxHeight": "540px",
+            "clientHeight": 147,
+            "scrollHeight": 147
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "clicks": [],
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "Servicios",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mousedown",
+          "target": "Servicios",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "focusin",
+          "target": "Servicios",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerup",
+          "target": "Servicios",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mouseup",
+          "target": "Servicios",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "click",
+          "target": "Servicios",
+          "scrollY": 0,
+          "defaultPrevented": false
+        }
+      ],
+      "providerRequests": []
+    },
+    {
+      "width": 1440,
+      "mode": "normal",
+      "control": "phone",
+      "before": {
+        "hidden": false,
+        "display": "grid",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 192,
+          "y": 782.046875,
+          "width": 1056,
+          "height": 101.953125
+        },
+        "scrollY": 0,
+        "scrollPadding": "125.953px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "after": {
+        "hidden": false,
+        "display": "grid",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 192,
+          "y": 782.046875,
+          "width": 1056,
+          "height": 101.953125
+        },
+        "scrollY": 0,
+        "scrollPadding": "125.953px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "clicks": [
+        {
+          "href": "tel:+34611754389",
+          "defaultPrevented": false,
+          "scrollY": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "611 754 389",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mousedown",
+          "target": "611 754 389",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "focusin",
+          "target": "611 754 389",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerup",
+          "target": "611 754 389",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mouseup",
+          "target": "611 754 389",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "click",
+          "target": "611 754 389",
+          "scrollY": 0,
+          "defaultPrevented": false
+        }
+      ],
+      "providerRequests": []
+    },
+    {
+      "width": 1440,
+      "mode": "normal",
+      "control": "whatsapp",
+      "before": {
+        "hidden": false,
+        "display": "grid",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 192,
+          "y": 782.046875,
+          "width": 1056,
+          "height": 101.953125
+        },
+        "scrollY": 0,
+        "scrollPadding": "125.953px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "after": {
+        "hidden": false,
+        "display": "grid",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 192,
+          "y": 782.046875,
+          "width": 1056,
+          "height": 101.953125
+        },
+        "scrollY": 0,
+        "scrollPadding": "125.953px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "clicks": [
+        {
+          "href": "https://wa.me/34611754389",
+          "defaultPrevented": false,
+          "scrollY": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "WhatsApp",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mousedown",
+          "target": "WhatsApp",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "focusin",
+          "target": "WhatsApp",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerup",
+          "target": "WhatsApp",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mouseup",
+          "target": "WhatsApp",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "click",
+          "target": "WhatsApp",
+          "scrollY": 0,
+          "defaultPrevented": false
+        }
+      ],
+      "providerRequests": []
+    },
+    {
+      "width": 1440,
+      "mode": "css-hidden",
+      "control": "Servicios",
+      "before": {
+        "hidden": false,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "scrollY": 0,
+        "scrollPadding": "908px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "after": {
+        "hidden": false,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "scrollY": 97,
+        "scrollPadding": "908px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "second": {
+        "hidden": false,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "scrollY": 97,
+        "scrollPadding": "908px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": true,
+            "height": 36,
+            "maxHeight": "0px",
+            "clientHeight": 32,
+            "scrollHeight": 147
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "clicks": [],
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "Servicios",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mousedown",
+          "target": "Servicios",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "focusin",
+          "target": "Servicios",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerup",
+          "scrollY": 97,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mouseup",
+          "scrollY": 97,
+          "defaultPrevented": false
+        },
+        {
+          "type": "click",
+          "scrollY": 97,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerdown",
+          "target": "Servicios",
+          "scrollY": 97,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mousedown",
+          "target": "Servicios",
+          "scrollY": 97,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerup",
+          "target": "Servicios",
+          "scrollY": 97,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mouseup",
+          "target": "Servicios",
+          "scrollY": 97,
+          "defaultPrevented": false
+        },
+        {
+          "type": "click",
+          "target": "Servicios",
+          "scrollY": 97,
+          "defaultPrevented": false
+        }
+      ],
+      "providerRequests": []
+    },
+    {
+      "width": 1440,
+      "mode": "css-hidden",
+      "control": "phone",
+      "before": {
+        "hidden": false,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "scrollY": 0,
+        "scrollPadding": "908px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "after": {
+        "hidden": false,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "scrollY": 41,
+        "scrollPadding": "908px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "second": {
+        "hidden": false,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "scrollY": 41,
+        "scrollPadding": "908px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "followingWhatsapp": {
+        "hidden": false,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "scrollY": 41,
+        "scrollPadding": "908px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "clicks": [
+        {
+          "href": "tel:+34611754389",
+          "defaultPrevented": false,
+          "scrollY": 41
+        },
+        {
+          "href": "https://wa.me/34611754389",
+          "defaultPrevented": false,
+          "scrollY": 41
+        }
+      ],
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "611 754 389",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mousedown",
+          "target": "611 754 389",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "focusin",
+          "target": "611 754 389",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerup",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mouseup",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "click",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerdown",
+          "target": "611 754 389",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mousedown",
+          "target": "611 754 389",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerup",
+          "target": "611 754 389",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mouseup",
+          "target": "611 754 389",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "click",
+          "target": "611 754 389",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerdown",
+          "target": "WhatsApp",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mousedown",
+          "target": "WhatsApp",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "focusin",
+          "target": "WhatsApp",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerup",
+          "target": "WhatsApp",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mouseup",
+          "target": "WhatsApp",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "click",
+          "target": "WhatsApp",
+          "scrollY": 41,
+          "defaultPrevented": false
+        }
+      ],
+      "providerRequests": []
+    },
+    {
+      "width": 1440,
+      "mode": "css-hidden",
+      "control": "whatsapp",
+      "before": {
+        "hidden": false,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "scrollY": 0,
+        "scrollPadding": "908px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "after": {
+        "hidden": false,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "scrollY": 41,
+        "scrollPadding": "908px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "second": {
+        "hidden": false,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "position": "fixed",
+        "zIndex": "50",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "scrollY": 41,
+        "scrollPadding": "908px",
+        "cookies": "",
+        "local": [],
+        "session": [],
+        "groups": [
+          {
+            "label": "Servicios",
+            "open": false,
+            "height": 232.734375,
+            "maxHeight": "540px",
+            "clientHeight": 229,
+            "scrollHeight": 229
+          },
+          {
+            "label": "Madrid",
+            "open": false,
+            "height": 503.4375,
+            "maxHeight": "540px",
+            "clientHeight": 499,
+            "scrollHeight": 499
+          },
+          {
+            "label": "Municipios",
+            "open": false,
+            "height": 540,
+            "maxHeight": "540px",
+            "clientHeight": 536,
+            "scrollHeight": 816
+          }
+        ]
+      },
+      "clicks": [
+        {
+          "href": "https://wa.me/34611754389",
+          "defaultPrevented": false,
+          "scrollY": 41
+        }
+      ],
+      "events": [
+        {
+          "type": "pointerdown",
+          "target": "WhatsApp",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mousedown",
+          "target": "WhatsApp",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "focusin",
+          "target": "WhatsApp",
+          "scrollY": 0,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerup",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mouseup",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "click",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerdown",
+          "target": "WhatsApp",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mousedown",
+          "target": "WhatsApp",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "pointerup",
+          "target": "WhatsApp",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "mouseup",
+          "target": "WhatsApp",
+          "scrollY": 41,
+          "defaultPrevented": false
+        },
+        {
+          "type": "click",
+          "target": "WhatsApp",
+          "scrollY": 41,
+          "defaultPrevented": false
+        }
+      ],
+      "providerRequests": []
+    }
+  ]
+}

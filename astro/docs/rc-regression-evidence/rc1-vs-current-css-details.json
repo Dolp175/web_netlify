@@ -1,0 +1,284 @@
+{
+  "cssBefore": "SiteFooter.BVObK5al.css",
+  "cssAfter": "SiteFooter.Dpbg8Dw-.css",
+  "bytesBefore": 25244,
+  "bytesAfter": 25486,
+  "cssDifferences": [
+    {
+      "op": "insert",
+      "before": "",
+      "after": "collapse{visibility:collapse}.",
+      "beforeContext": "layer components;@layer utilities{.\\@container{container-type:inline-size}.invisible{visibility:hidden}.visible{visibility:visible}.sr-only{clip-path:",
+      "afterContext": "layer components;@layer utilities{.\\@container{container-type:inline-size}.collapse{visibility:collapse}.invisible{visibility:hidden}.visible{visibility:visible}.sr-only{clip-path:"
+    },
+    {
+      "op": "insert",
+      "before": "",
+      "after": "}.blur{--tw-blur:blur(8px);filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)",
+      "beforeContext": "tw-shadow)}.outline{outline-style:var(--tw-outline-style);outline-width:1px}.filter{filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) v",
+      "afterContext": "tw-shadow)}.outline{outline-style:var(--tw-outline-style);outline-width:1px}.blur{--tw-blur:blur(8px);filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.filter{filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) v"
+    }
+  ],
+  "htmlComparisons": [
+    {
+      "path": "blog/amaestramiento-de-llaves.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/cerraduras-inteligentes-guia.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/indice.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/mejores-bombines.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/mejores-cerrojos.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/mejores-marcas-cerraduras.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/porque-cerrajero-madrid-es-caro.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/puerta-blindada-acorazada-seguridad.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "index.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "legal/aviso_legal.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "legal/politica_cookies.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "legal/politica_privacidad.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/alcobendas.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/alcorcon.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/arganda-del-rey.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/arroyomolinos.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/boadilla-del-monte.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/coslada.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/fuenlabrada.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/getafe.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/las-rozas.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/leganes.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/loeches.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/majadahonda.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/mejorada-del-campo.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/mostoles.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/paracuellos-del-jarama.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/parla.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/pinto.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/pozuelo-de-alarcon.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/rivas.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/san-fernando-henares.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/san-sebastian-de-los-reyes.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/torrejon-de-ardoz.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/tres-cantos.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/valdemoro.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/villaviciosa-de-odon.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "presupuesto/contacto.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "servicios/amaestramiento_de_bombillos.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "servicios/apertura_de_puerta.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "servicios/cambio_de_cerradura.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "servicios/cerraduras_inteligentes.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "servicios/cerrajero_administradores_de_fincas.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "servicios/reparacion_de_cerraduras.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/arganzuela.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/barajas.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/carabanchel.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/centro.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/chamartin.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/chamberi.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/ciudad_lineal.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/fuencarral.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/hortaleza.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/latina.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/moncloa.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/moratalaz.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/puente_vallecas.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/retiro.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/salamanca.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/san_blas.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/tetuan.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/usera.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/vicalvaro.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/villa_vallecas.html",
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/villaverde.html",
+      "identicalExceptNavigationAndCssHash": true
+    }
+  ]
+}

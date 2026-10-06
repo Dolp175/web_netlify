@@ -1,0 +1,674 @@
+[
+  {
+    "name": "visible-Servicios",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Madrid",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Municipios",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-phone",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-whatsapp",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Servicios",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Madrid",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Municipios",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-phone",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-whatsapp",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "clean-reload-navigation",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-reject",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-accept",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-configure",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Servicios",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Madrid",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Municipios",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-phone",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-whatsapp",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Servicios",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Madrid",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Municipios",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-phone",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-whatsapp",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "clean-reload-navigation",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-reject",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-accept",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-configure",
+    "width": 1920,
+    "height": 1080,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Servicios",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Madrid",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Municipios",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-phone",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-whatsapp",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Servicios",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Madrid",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Municipios",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-phone",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-whatsapp",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "clean-reload-navigation",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-reject",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-accept",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-configure",
+    "width": 1024,
+    "height": 768,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Servicios",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Madrid",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Municipios",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-phone",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-whatsapp",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Servicios",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Madrid",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Municipios",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-phone",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-whatsapp",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "clean-reload-navigation",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-reject",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-accept",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-configure",
+    "width": 768,
+    "height": 1024,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Servicios",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Madrid",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Municipios",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-phone",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-whatsapp",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Servicios",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Madrid",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Municipios",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-phone",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-whatsapp",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "clean-reload-navigation",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-reject",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-accept",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-configure",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Servicios",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Madrid",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-Municipios",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-phone",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "visible-whatsapp",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Servicios",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Madrid",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-Municipios",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-phone",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "css-hidden-whatsapp",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "clean-reload-navigation",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-reject",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-accept",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "consent-configure",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "touch-visible",
+    "width": 320,
+    "height": 568,
+    "touch": true,
+    "result": "PASS"
+  },
+  {
+    "name": "touch-css-hidden",
+    "width": 320,
+    "height": 568,
+    "touch": true,
+    "result": "PASS"
+  },
+  {
+    "name": "touch-visible",
+    "width": 390,
+    "height": 844,
+    "touch": true,
+    "result": "PASS"
+  },
+  {
+    "name": "touch-css-hidden",
+    "width": 390,
+    "height": 844,
+    "touch": true,
+    "result": "PASS"
+  },
+  {
+    "name": "touch-visible",
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "result": "PASS"
+  },
+  {
+    "name": "touch-css-hidden",
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "result": "PASS"
+  },
+  {
+    "name": "pointer-then-keyboard",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "pointer-then-keyboard",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "advertising-and-withdrawal",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "keyboard",
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "keyboard",
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "result": "PASS"
+  },
+  {
+    "name": "keyboard",
+    "width": 320,
+    "height": 568,
+    "touch": false,
+    "result": "PASS"
+  }
+]

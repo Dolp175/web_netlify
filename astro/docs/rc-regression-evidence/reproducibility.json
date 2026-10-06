@@ -1,0 +1,8 @@
+{
+  "builds": 2,
+  "files": 82,
+  "byteIdentical": true,
+  "manifestSha256": "3ff41bd53e866641d72fe7a2e4b886f90d427587e53636983c4be6db790342e5",
+  "rc1Sha256": "56f874adca9deb4ebe039c19be10c43e3244273f7ad6ebee6dfccbc1c45f9b9d",
+  "rc2Packaged": false
+}

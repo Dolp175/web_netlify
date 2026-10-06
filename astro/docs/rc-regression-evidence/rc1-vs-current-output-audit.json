@@ -1,0 +1,843 @@
+{
+  "base": "/var/folders/zq/glq29lc57v500j0p4h98s8bh0000gn/T/tcl-rc2-investigation-d889sjw5/rc1-dist",
+  "current": "/Users/jordi/Documents/web_netlify/astro/dist",
+  "filesBefore": 82,
+  "filesAfter": 82,
+  "addedFiles": [
+    "_astro/SiteFooter.Dpbg8Dw-.css"
+  ],
+  "removedFiles": [
+    "_astro/SiteFooter.BVObK5al.css"
+  ],
+  "byteIdenticalCount": 16,
+  "byteIdenticalFiles": [
+    ".gitkeep",
+    ".htaccess",
+    "_astro/BaseLayout.astro_astro_type_script_index_0_lang.CJXwqWt4.js",
+    "_astro/ContactForm.astro_astro_type_script_index_0_lang.DD6qQte3.js",
+    "_astro/FinalCta.CGPQd-pn.css",
+    "_astro/MunicipalityHero.BGqJtNFL.css",
+    "_astro/NeighborhoodCoverage.BFzB19hM.css",
+    "_astro/_..gVTQjAXH.css",
+    "_astro/cerraduras_inteligentes.j8IRKoPQ.css",
+    "_astro/cerrajero_administradores_de_fincas.jo7jx0Nj.css",
+    "_astro/contacto.Cpgvl8jY.css",
+    "blog/rss.xml",
+    "blog/sitemap.xml",
+    "images/header/logo.png",
+    "robots.txt",
+    "sitemap.xml"
+  ],
+  "changedCount": 65,
+  "changed": [
+    {
+      "path": "blog/amaestramiento-de-llaves.html",
+      "beforeBytes": 44698,
+      "afterBytes": 45404,
+      "beforeSha256": "7eb4c8a72b39bb50144c727e97caec4ac5c41a4efe756aa320e4316cf6a87169",
+      "afterSha256": "1c33c43ef95fee4738ca38f7b5903ccbb3c9177cc222b930d01ded169dabf502",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/cerraduras-inteligentes-guia.html",
+      "beforeBytes": 52539,
+      "afterBytes": 53245,
+      "beforeSha256": "26e0b70aca3db82a3a62b52292ab0e9503096d64a05978422f2f8de38f3e9128",
+      "afterSha256": "9b7211bcb865f27416d54d5d2b2a17e564314522ee6b56701c9c266ff349896a",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/indice.html",
+      "beforeBytes": 31510,
+      "afterBytes": 32216,
+      "beforeSha256": "a29c53d8171352e7942b8f562d2718c51ddc8bd55c6823351914d0d90e408166",
+      "afterSha256": "f6ae0d965fc47eed2edaeab86bec044c83091a4599094a8813139d7db86f11d1",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/mejores-bombines.html",
+      "beforeBytes": 48085,
+      "afterBytes": 48791,
+      "beforeSha256": "221ae5d808870c679de960c45d59e721df696dbcfc459d60523b69efa2e7fc35",
+      "afterSha256": "0871f72b0fdfc3e4a5339d6191a3270619277c52fb3cd623b3f0ffa5d13d44dd",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/mejores-cerrojos.html",
+      "beforeBytes": 46319,
+      "afterBytes": 47025,
+      "beforeSha256": "6c4b4b4e9ba4180fcc985046ccfdabfa4a3b10d3b56008d6ad7b4fa978e16056",
+      "afterSha256": "3cdfb535aebe92fbdad2300f99a690bfcca37d1125c0463240c20853bbd974e7",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/mejores-marcas-cerraduras.html",
+      "beforeBytes": 51157,
+      "afterBytes": 51863,
+      "beforeSha256": "850d1d165ca9a1edf7da1332a425205fe03599645d997391b55ead357ed8a0b2",
+      "afterSha256": "ff5803c5a0f18941cf54df94eafae292576ec2a73175af5e77b0fb7060b1be28",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/porque-cerrajero-madrid-es-caro.html",
+      "beforeBytes": 51117,
+      "afterBytes": 51823,
+      "beforeSha256": "02885efc06c997570206d2f45146e4b82b0c630498410a6ef668a940cc8d107b",
+      "afterSha256": "525dadc9d55ae8b9b94a0b177653eb3a7542bd618f0f502f4ec89193584e89ec",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "blog/puerta-blindada-acorazada-seguridad.html",
+      "beforeBytes": 54322,
+      "afterBytes": 55028,
+      "beforeSha256": "3c6a76a024b467f481020b96f94338da11d8f77082c704e7c6c13bf18c359829",
+      "afterSha256": "93e8c49c55798ce1125c23644f23065b7be06291df4314f4a0c46d9d06c23ace",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "index.html",
+      "beforeBytes": 83328,
+      "afterBytes": 84034,
+      "beforeSha256": "cbaacf93ff469ea68d1e40130aff680d281ca4da94daf3d6b2e784ad6fdf8e3e",
+      "afterSha256": "d93b612edb1b953d9cffd81842e57babc49d42abdeb5f6b1e8b718636344cc7a",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "legal/aviso_legal.html",
+      "beforeBytes": 29933,
+      "afterBytes": 30639,
+      "beforeSha256": "bf75e0b0dc7cfaf93a73353008a19bbccd820dc27ccc8771ceed00cad02c97c7",
+      "afterSha256": "bd24f41878762027b8c9d99724e85fe15a474c036e82af757a715147f6ab9458",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "legal/politica_cookies.html",
+      "beforeBytes": 41763,
+      "afterBytes": 42469,
+      "beforeSha256": "273dc64c1638b873f8da8c8a0c6f4ff6059efa169114553459aef4c9f1b96065",
+      "afterSha256": "f6dd477ab6824561c6be6817911cc64d38834083301b4a1d578855b9929271fd",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "legal/politica_privacidad.html",
+      "beforeBytes": 44180,
+      "afterBytes": 44886,
+      "beforeSha256": "d644abec740682bbfdb6118b9a8188a8addf4107d473d3c597227f203e3ccdbf",
+      "afterSha256": "67c984fae26a25b10a4394f1b6f4e9f3e433128dc53aed73fe8cbaf5499ac242",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/alcobendas.html",
+      "beforeBytes": 49558,
+      "afterBytes": 50264,
+      "beforeSha256": "0f5b080f735d17b5d04de901bd4c9734b15391888585076aee41df1b55cccf0e",
+      "afterSha256": "824bb859abd6bae5b7d3f2c245277f523b8008ef8bd2f9a29e5490160160af38",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/alcorcon.html",
+      "beforeBytes": 50952,
+      "afterBytes": 51658,
+      "beforeSha256": "14843ec85b9bf22380e933464c3259ab27a42eaf9a16f8d2c56e8570ba6c23f2",
+      "afterSha256": "45e1b5b1e274a4aabc4013c40dd286d8e4a518021b660f2e07f40fa5a708ea6e",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/arganda-del-rey.html",
+      "beforeBytes": 47006,
+      "afterBytes": 47712,
+      "beforeSha256": "580a2805188d3a5b70c1a8a2b3c6c8bff8da0cc2f15a079eae0255d5b3f382cb",
+      "afterSha256": "d4ae8b0d2979a7edfed0009f3a0fa41cada7ab60b3767c4542f178583a0f294c",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/arroyomolinos.html",
+      "beforeBytes": 52211,
+      "afterBytes": 52917,
+      "beforeSha256": "60f3aea15719470bae4779b965d5448fd2596ce9510e6e46724921665f2e8ce2",
+      "afterSha256": "8a21fc4c74525aa0686ae78237cb3d9706dc2220cef8c170803f9dbba713e766",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/boadilla-del-monte.html",
+      "beforeBytes": 54004,
+      "afterBytes": 54710,
+      "beforeSha256": "5ec377ee79ac94d4433fe8c6ca8285fca6c496980a1ebc1e9f4e7fb6fb22dff7",
+      "afterSha256": "10b1da083d2b4dd11d1f1b30e8bc5f91e5f8fb13d06638f98e65f642add7ebca",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/coslada.html",
+      "beforeBytes": 47374,
+      "afterBytes": 48080,
+      "beforeSha256": "558f1a7dc11cb489894577bd97561a02a4dd9d00ce227c67f0cbcfe9e74231d9",
+      "afterSha256": "4f7d53527926010a66e473a378dd5d1a985a01e656f8102472b5f5faaee1f9b5",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/fuenlabrada.html",
+      "beforeBytes": 49573,
+      "afterBytes": 50279,
+      "beforeSha256": "fbe4d66b81d01d51fd8163a2dfa0bc04f419e7dc9e33138085b87eee1e08e7be",
+      "afterSha256": "8131551510531fca9139522ba1523b87fc954488f92a7492f02d8576be94d95e",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/getafe.html",
+      "beforeBytes": 59084,
+      "afterBytes": 59790,
+      "beforeSha256": "126939c6b648182438dbf68b9797e93aa5da47c6b23f9277fd383252a1ece2bd",
+      "afterSha256": "30a572a8de3e4acfd5f9ef8bcb4215d5a897ab30ce7152cdaa9bb0b67a8d6923",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/las-rozas.html",
+      "beforeBytes": 55600,
+      "afterBytes": 56306,
+      "beforeSha256": "d914f8ce582b2588d2b8b8f97fa3a2cc4433074da5a21d64ec22aa4f728d860d",
+      "afterSha256": "14ac33857b07e5ad523a416ae08bd1951c1275714d2b7c2d9d2f524ab128d54d",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/leganes.html",
+      "beforeBytes": 49157,
+      "afterBytes": 49863,
+      "beforeSha256": "4ef74cc3f5a188d93f9dcc01c834ae8f0cac636dfa6c987978e229cef07524d0",
+      "afterSha256": "51171df459b74c15aac11142c199b28bffde65fe16a2932c93c4c065df328535",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/loeches.html",
+      "beforeBytes": 49766,
+      "afterBytes": 50472,
+      "beforeSha256": "b9b6e04b7955e931ffec4d2d1bc59eeace7472183b26de8d3bd6a70ced948cba",
+      "afterSha256": "5699858b7f1ac9d1b91d985a88392f506502ab613a73a22b7dac94bf3de4a288",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/majadahonda.html",
+      "beforeBytes": 48360,
+      "afterBytes": 49066,
+      "beforeSha256": "71bd247260106e5484451a2316fb01db6a524851f2af0298b4eea952fcfe6c72",
+      "afterSha256": "507a2548a41e64b5426211ce735664f226bbc04f79f79bd61b73ef0650c89b9e",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/mejorada-del-campo.html",
+      "beforeBytes": 46293,
+      "afterBytes": 46999,
+      "beforeSha256": "d9899277065ec196b55b7641f1159a9426cc403efe1121e9640fdb42d3f5f5d0",
+      "afterSha256": "2f54f754027f6076ac3da3d5e270c3b62c5fbebbf12208c17706159b637e15bb",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/mostoles.html",
+      "beforeBytes": 47227,
+      "afterBytes": 47933,
+      "beforeSha256": "166150ed9a14f63a77c6fa3138dafe52b41f6200c1cbf09ef37626cfc8f71746",
+      "afterSha256": "d604fc8c93bb7a34801729cb158ab217823bfa2408ef17ead9c1fe89b6679b43",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/paracuellos-del-jarama.html",
+      "beforeBytes": 49709,
+      "afterBytes": 50415,
+      "beforeSha256": "32aa5b831198f058c9c348b5bc8cd6e879874b2b65805c7f28dfd664ed6b5e47",
+      "afterSha256": "e0fb97852ec8919258023ca36ad9d930fc10a6b242faccfb260b6aacee4819b8",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/parla.html",
+      "beforeBytes": 51307,
+      "afterBytes": 52013,
+      "beforeSha256": "a2cb990f541bd0565b2e7ef3560366880ce407cc761fe456e0a36483ba5e8477",
+      "afterSha256": "5493706c5135be87565ec1630897597cf6a8ad335f93bf6a31c997203a1b834b",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/pinto.html",
+      "beforeBytes": 51745,
+      "afterBytes": 52451,
+      "beforeSha256": "6366b9bfba9ec66526e69dd059e30cdcf50522af59b852c6bb1c175b19d618d5",
+      "afterSha256": "19cb81fcb04adcb03cd56d76422a74a4eba32b6288066b811cc0ec771d22edcc",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/pozuelo-de-alarcon.html",
+      "beforeBytes": 44794,
+      "afterBytes": 45500,
+      "beforeSha256": "33e24eba4d9af7f97cdd4954eb5d58f941fe7099599f303ece8933b45976f8e5",
+      "afterSha256": "d20b99ea72eaa434c18cfa1a4b7f44dca785a30616f134581838a9d5d058f474",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/rivas.html",
+      "beforeBytes": 52339,
+      "afterBytes": 53045,
+      "beforeSha256": "37a364021b82411591efa46cedec2bfbde83fff0e97d210e16c14df1deb73eac",
+      "afterSha256": "c54678b712d3b6363843555a1ba4330b078ea3f7523f1ea1aa91daf6641a060e",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/san-fernando-henares.html",
+      "beforeBytes": 50670,
+      "afterBytes": 51376,
+      "beforeSha256": "4b9fd7e16d10a8b8933d64d1df8225a370e2d703afa20634a0c8bf27ad1d7b59",
+      "afterSha256": "1e46c0f1005c4f9545fb8723d7160ec32746b57e01a039c9dc8f9f5dd1e58013",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/san-sebastian-de-los-reyes.html",
+      "beforeBytes": 50038,
+      "afterBytes": 50744,
+      "beforeSha256": "43217094e58a48fc576e038d064dd4c324b98ec39b87d178403248e6aac0b154",
+      "afterSha256": "9585f7376258b5c2025bd02608209dd1d326a6bdb3371a8aeb2d3d9c60faaeeb",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/torrejon-de-ardoz.html",
+      "beforeBytes": 50040,
+      "afterBytes": 50746,
+      "beforeSha256": "25c4ae7c0dc0359b6a7050ed702bdf3d3a15a9ee2c4db94e8b60c5e8987f652f",
+      "afterSha256": "dcb2bb39394778621680e458190c4bb5e5d64554e2add87162f1c0a8c22e5c1c",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/tres-cantos.html",
+      "beforeBytes": 50848,
+      "afterBytes": 51554,
+      "beforeSha256": "6f315fdfb7df5ae7c4fe247eab3a193d24c9df4ab05e7c617f7d6c49bab209fe",
+      "afterSha256": "9a662c8640eea64e57e9bbf9e47de8a27e7cf1b10f32f0f1ad7aebe15bad7d40",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/valdemoro.html",
+      "beforeBytes": 47019,
+      "afterBytes": 47725,
+      "beforeSha256": "70751e61ea23b44d6dfa0f270c63603d9ce96d3ba24df01d17d8c835af2434bc",
+      "afterSha256": "aae0479c8d048ca4f336c8fec921e2545ec2b35facdb4b8d9c5eeec574c26db7",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "municipios/villaviciosa-de-odon.html",
+      "beforeBytes": 50181,
+      "afterBytes": 50887,
+      "beforeSha256": "9301c295dbc1fcee46b93a73c16628f0ecd37129ef76fb695ec0cf99c709b036",
+      "afterSha256": "776e350a81a9c5e784a10f668fd720706e17a01d1fb77592401b1da32139f0f8",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "presupuesto/contacto.html",
+      "beforeBytes": 34964,
+      "afterBytes": 35670,
+      "beforeSha256": "63743c640643df27d72646db82ffa4502b46a71d89df5c12a89701458592f892",
+      "afterSha256": "e1a43ba675f972773b369bc4fbd08194708920543b795abec0545360b8867531",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "servicios/amaestramiento_de_bombillos.html",
+      "beforeBytes": 61792,
+      "afterBytes": 62498,
+      "beforeSha256": "ebdb6ff547f2f91a21207fed6e2b81f8457d5f0693d682d614a6647659189f54",
+      "afterSha256": "b488cfbdaba0dd6d1e06b93b46696dfa5db81949e1b8ddfcf94cd968a1fac429",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "servicios/apertura_de_puerta.html",
+      "beforeBytes": 54834,
+      "afterBytes": 55540,
+      "beforeSha256": "21d7f25d21475438e820ef59013d8632f49309e75ada03d51939718b3ffcf410",
+      "afterSha256": "12be6f3946773e61e3ed81defd5527b32062409366fbeae621cee0400bb36cd8",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "servicios/cambio_de_cerradura.html",
+      "beforeBytes": 58699,
+      "afterBytes": 59405,
+      "beforeSha256": "47b1ba04ad9a52d302df040e175f1db3fc5d8b5049d208a22ac281a5b4e4a8e0",
+      "afterSha256": "99397f0cce9b8f6eff56e63241f4dd2104497422880c6b67a3d442d2e380b48a",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "servicios/cerraduras_inteligentes.html",
+      "beforeBytes": 68202,
+      "afterBytes": 68908,
+      "beforeSha256": "cb3e7c7c33d447297348230dab29bcdfef3b8ceeb1f39de2e53b5f17ba5f0259",
+      "afterSha256": "250acdf49dfa9c3a6d118944776746ba4426bcf2b6ebb1ab24756d08073b69f5",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "servicios/cerrajero_administradores_de_fincas.html",
+      "beforeBytes": 68519,
+      "afterBytes": 69225,
+      "beforeSha256": "c93f6571bc042112b91c8da2ea0291245d6c0e7faac8d8ef06d063ba876483bb",
+      "afterSha256": "71dd510a7395880f9fe088b196927cdde071e57ec906857c7e7bdc888c26d422",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "servicios/reparacion_de_cerraduras.html",
+      "beforeBytes": 59063,
+      "afterBytes": 59769,
+      "beforeSha256": "f2a601582cc8792e5b2ea4b35a20c1f3b893a596c310b081c21df576a1d124e2",
+      "afterSha256": "8200053055446deb0787d6c7136920c06071a260dee83caa9473516d324e555d",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/arganzuela.html",
+      "beforeBytes": 57289,
+      "afterBytes": 57995,
+      "beforeSha256": "2b9ad68f3bb927843baf30e17d985da24ba2d8f8c6b63fc1f7eb1c063e2a7e2a",
+      "afterSha256": "05140c2a24b833c0faddd59e4504b46a5604ab7ff80e365cb24622fb4a65badf",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/barajas.html",
+      "beforeBytes": 54953,
+      "afterBytes": 55659,
+      "beforeSha256": "ed8cf2bcb4f53436350041b7b160f6af8538cf92a7f642b0b9c6842c4a47917d",
+      "afterSha256": "6f27e05501cb806183b766b94bd357d45f4d9d536a75da0b0cf26c48584ebeea",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/carabanchel.html",
+      "beforeBytes": 62499,
+      "afterBytes": 63205,
+      "beforeSha256": "ad7c41eda3a5fdbab50020e4a07d45ab3f60724a64313527f5c4fac2fcb32177",
+      "afterSha256": "cba14abb3bc18f77360e7e620a261f48f7f889a0e52f454ddb3b85a4c3e5b0f7",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/centro.html",
+      "beforeBytes": 66645,
+      "afterBytes": 67351,
+      "beforeSha256": "1091f4f3ec14a64f52c25690445e8dd7cd3af36c0055ed887e6d430608fd6a73",
+      "afterSha256": "60dff3092da6f5b97e44dc8896ae73d692c22386ba77076cc9bc3bbfda9956fb",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/chamartin.html",
+      "beforeBytes": 57387,
+      "afterBytes": 58093,
+      "beforeSha256": "78b9291bc1ccdf52056b270e9c6299e58c7e2563ead894daf1067fce17272b79",
+      "afterSha256": "dbe726681eb252654164d231676f249990ba95d4637831f9b9ffb00e71c83773",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/chamberi.html",
+      "beforeBytes": 55127,
+      "afterBytes": 55833,
+      "beforeSha256": "1c72a550d5256752be3d566a8d3aab76ef3d8bc64b274dc1f24b158496b27121",
+      "afterSha256": "9b6739700d2c7d228fb42de1a0172479b9cf818c6161e38396dc1bcc58393acb",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/ciudad_lineal.html",
+      "beforeBytes": 57108,
+      "afterBytes": 57814,
+      "beforeSha256": "a31b973e697071e95ecf5229515b31b723e13c1673bafb5d79a4c5614e48c01d",
+      "afterSha256": "d5862ce9681ca5fa64222231305eaf97d0595018ba839157f0282d61fe1a9838",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/fuencarral.html",
+      "beforeBytes": 52146,
+      "afterBytes": 52852,
+      "beforeSha256": "03f10a5958be630233168ed273d03d28fbd6071a5b9a4338225074672bb92692",
+      "afterSha256": "0565fbeb3e5e8307854aec95a07097cb2598b829c06e61fbdea8e1a863b84590",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/hortaleza.html",
+      "beforeBytes": 55654,
+      "afterBytes": 56360,
+      "beforeSha256": "8ca772b3f5082c133df5f4ef4b5c31e1b4fdd8e8fef7ab5d2fb3f0e26dca6b0d",
+      "afterSha256": "acc1cde9f75cd9e725adcd0e4782afabaa1a2e2f2ad73def00e97ef63d76757b",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/latina.html",
+      "beforeBytes": 50750,
+      "afterBytes": 51456,
+      "beforeSha256": "5e97ceee34f9115da75c0bd3f6935643025e256c8ec986f6260644baa4ec18ab",
+      "afterSha256": "791f7068d4cbfadada3baa8fa643a14a0dbe62b9d0697837d266086ed73c94cf",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/moncloa.html",
+      "beforeBytes": 62137,
+      "afterBytes": 62843,
+      "beforeSha256": "ee63d2239f84320a5b84301e570bcc8b9ef0467ce33c39d196269ebd103e78c0",
+      "afterSha256": "902c2c7dc237269d3a3783643fd307f64da9a7865c975b0ac47538b38d94be43",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/moratalaz.html",
+      "beforeBytes": 58683,
+      "afterBytes": 59389,
+      "beforeSha256": "c449b1875ada8b1b61a40ac62b218370aeeb29aed5f0b8e255d1048ad69f73e3",
+      "afterSha256": "c44f6167684e5c98825f95f855d73f2e2cac60cd82725db8187630c8c14c5d71",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/puente_vallecas.html",
+      "beforeBytes": 58979,
+      "afterBytes": 59685,
+      "beforeSha256": "f9f0b2a875c1682b59b2b2a9ba8d992d06ab7554a708c425e0178bdd9048d202",
+      "afterSha256": "f1bfda9bcdfb71f226f0e376c20b88b89e45c1434008542c9391385813cc82c3",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/retiro.html",
+      "beforeBytes": 59278,
+      "afterBytes": 59984,
+      "beforeSha256": "dbabb5a4723b65d376481a59be8ee3bcc262c0b10b1952cae5a37139b5745649",
+      "afterSha256": "6f57de56553ca7d130cde20eb569087511de1aaa22c5aab0e2f32b1814be28f7",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/salamanca.html",
+      "beforeBytes": 60367,
+      "afterBytes": 61073,
+      "beforeSha256": "db7b9d2c0a0b9f672b5a5803d55aaa3128d0e8c329dad978fc4d496464945f43",
+      "afterSha256": "0fdd97a4db4a4b4dfca92e6e462bc0c2e3252b6128724397741a7b015fc3792e",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/san_blas.html",
+      "beforeBytes": 57881,
+      "afterBytes": 58587,
+      "beforeSha256": "18deede13006215509550b7896b16536d2ff9b4efd8195f7b08df6f656477ca1",
+      "afterSha256": "6b933ad9cdbeca5eeb62264e4f5402c26d413ff59be590579210b7d3344f62cf",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/tetuan.html",
+      "beforeBytes": 57314,
+      "afterBytes": 58020,
+      "beforeSha256": "dccf153f326cad360a9bca6406fb7fb71832686672d964a6450dcacc27c2e9b3",
+      "afterSha256": "173d9f712ecb261ebbbf83dc28357e478dfe85cb122b1c6f9a17af2fee783a4e",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/usera.html",
+      "beforeBytes": 59406,
+      "afterBytes": 60112,
+      "beforeSha256": "780a791eafc5d1a545575920a6595c37debfebbbe5d54fff4f1c768b1c481256",
+      "afterSha256": "b6c9ad243ad0b03d1546b9572e6b52fe432c8438724adc9a0afa8dd0e7ae02bf",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/vicalvaro.html",
+      "beforeBytes": 54906,
+      "afterBytes": 55612,
+      "beforeSha256": "f1fc95607aafadc58b55bc9fb0ee4f6d58e4df330ca8398ea03621316db07750",
+      "afterSha256": "a097e03cc567a7b7b7b4486f874f0955e03be094485396ad7c289532691dbebf",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/villa_vallecas.html",
+      "beforeBytes": 52902,
+      "afterBytes": 53608,
+      "beforeSha256": "05340fc3928bd513a41ac950c414c53f4cf5d87c50dc022d60a05567dff8e0f6",
+      "afterSha256": "6ca41f83458383004d20ed86062e10f92c86fb1f4d8917d13a5565f2fe3b0168",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    },
+    {
+      "path": "zonas/villaverde.html",
+      "beforeBytes": 54461,
+      "afterBytes": 55167,
+      "beforeSha256": "fb3fb6e885ac83efc3ff47c8d486a3b52d94257d84b534afff569a8abdd42035",
+      "afterSha256": "f00080d855ec99492c47977d733e2e0032566783104cd035bfe58cd04cb17cd6",
+      "navBefore": 1,
+      "navAfter": 1,
+      "identicalExceptNavigation": false,
+      "identicalExceptNavigationAndCssHash": true
+    }
+  ],
+  "unexpectedDifferences": [],
+  "navigationVariants": [
+    {
+      "version": "before",
+      "bytes": 2188,
+      "sha256": "f9f4c51ff5682be95721ad50aaedd9c2f56c1073b060d4172d2e060edb489b51",
+      "occurrences": 65
+    },
+    {
+      "version": "after",
+      "bytes": 2894,
+      "sha256": "c5d9d10921b117fb6aaa3f13ddbac73306ed42588d9446a7227181e3aa8c0cce",
+      "occurrences": 65
+    }
+  ],
+  "htmlCounts": {
+    "html": 65,
+    "h1": 65,
+    "title": 65,
+    "description": 65,
+    "canonical": 65,
+    "schema": 61,
+    "tracking": 65
+  },
+  "articlePaths": [
+    "blog/amaestramiento-de-llaves.html",
+    "blog/cerraduras-inteligentes-guia.html",
+    "blog/mejores-bombines.html",
+    "blog/mejores-cerrojos.html",
+    "blog/mejores-marcas-cerraduras.html",
+    "blog/porque-cerrajero-madrid-es-caro.html",
+    "blog/puerta-blindada-acorazada-seguridad.html"
+  ],
+  "devDependencyAudit": {
+    "runtimeDependenciesIdentical": true,
+    "devBefore": {
+      "@astrojs/check": "^0.9.10",
+      "typescript": "^6.0.3"
+    },
+    "devAfter": {
+      "@astrojs/check": "^0.9.10",
+      "playwright": "1.62.1",
+      "typescript": "^6.0.3"
+    },
+    "addedLockEntries": [
+      {
+        "path": "node_modules/playwright",
+        "version": "1.62.1",
+        "dev": true,
+        "optional": false
+      },
+      {
+        "path": "node_modules/playwright-core",
+        "version": "1.62.1",
+        "dev": true,
+        "optional": false
+      },
+      {
+        "path": "node_modules/playwright/node_modules/fsevents",
+        "version": "2.3.2",
+        "dev": true,
+        "optional": true
+      }
+    ],
+    "modifiedExistingLockEntries": [
+      ""
+    ],
+    "removedLockEntries": []
+  },
+  "symlinksBefore": [],
+  "symlinksAfter": [],
+  "additionalCssChange": {
+    "reason": "Tailwind scans new ordinary tokens collapse and blur, emitting unused utilities",
+    "before": "SiteFooter.BVObK5al.css",
+    "after": "SiteFooter.Dpbg8Dw-.css",
+    "byteDelta": 242,
+    "rulesAdded": [
+      ".collapse{visibility:collapse}",
+      ".blur{--tw-blur:blur(8px);filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}"
+    ],
+    "literalClassConsumersInSourceAnd65Html": 0,
+    "tokenSources": [
+      "tests/navigationViewport.test.mjs:117",
+      "tests/navigationViewport.test.mjs:198",
+      "src/scripts/navigationViewport.ts:94"
+    ]
+  },
+  "normalizedHtmlByteIdenticalCount": 65,
+  "totalUncompressedByteDelta": 46132,
+  "archiveBaselineCheck": {
+    "archiveFiles": 82,
+    "mismatches": [],
+    "archiveSHA256": "56f874adca9deb4ebe039c19be10c43e3244273f7ad6ebee6dfccbc1c45f9b9d"
+  }
+}

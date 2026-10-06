@@ -8,3 +8,4 @@ dist/
 # Local release packages and generated validation logs are not source files.
 /releases/
 /docs/visual-fixes-round1-evidence/validate-final.txt
+/docs/rc-regression-evidence/validate.txt

@@ -12,7 +12,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "validate": "node scripts/validate.mjs",
-    "test:routing-apache": "node scripts/test-routing-apache.mjs"
+    "test:routing-apache": "node scripts/test-routing-apache.mjs",
+    "test:browser": "node scripts/test-routing-apache.mjs --browser"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.2",
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "playwright": "1.62.1",
     "typescript": "^6.0.3"
   }
 }

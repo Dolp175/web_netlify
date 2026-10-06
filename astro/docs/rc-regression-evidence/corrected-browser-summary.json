@@ -1,0 +1,72 @@
+{
+  "result": "PASS",
+  "browser": "154.0.8037.98",
+  "cases": 96,
+  "passed": 96,
+  "failures": [],
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      568
+    ]
+  ],
+  "screenshots": [
+    "visible-menu-1440.png",
+    "css-hidden-menu-1440.png",
+    "fresh-1440.png",
+    "footer-1440.png",
+    "contact-1440.png",
+    "preferences-1440.png",
+    "visible-menu-1920.png",
+    "css-hidden-menu-1920.png",
+    "fresh-1920.png",
+    "footer-1920.png",
+    "contact-1920.png",
+    "preferences-1920.png",
+    "visible-menu-1024.png",
+    "css-hidden-menu-1024.png",
+    "fresh-1024.png",
+    "footer-1024.png",
+    "contact-1024.png",
+    "preferences-1024.png",
+    "visible-menu-768.png",
+    "css-hidden-menu-768.png",
+    "fresh-768.png",
+    "footer-768.png",
+    "contact-768.png",
+    "preferences-768.png",
+    "visible-menu-390.png",
+    "css-hidden-menu-390.png",
+    "fresh-390.png",
+    "footer-390.png",
+    "contact-390.png",
+    "preferences-390.png",
+    "visible-menu-320.png",
+    "css-hidden-menu-320.png",
+    "fresh-320.png",
+    "footer-320.png",
+    "contact-320.png",
+    "preferences-320.png"
+  ],
+  "externalNetwork": "All intercepted; SDK responses empty, contact handlers prevented only after observation; no form submission."
+}

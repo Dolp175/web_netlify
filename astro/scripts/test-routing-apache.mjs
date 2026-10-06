@@ -10,13 +10,21 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const dist = path.join(root, 'dist');
 const canonical = 'https://tucerrajerolocal.com';
 const hosts = ['tucerrajerolocal.com', 'www.tucerrajerolocal.com'];
 const origins = [canonical, 'http://tucerrajerolocal.com', 'https://www.tucerrajerolocal.com', 'http://www.tucerrajerolocal.com'];
 const args = process.argv.slice(2);
-assert(args.length === 0 || (args.length === 2 && args[0] === '--evidence'), 'Usage: node scripts/test-routing-apache.mjs [--evidence DIRECTORY]');
-const evidence = args.length ? path.resolve(args[1]) : await mkdtemp(path.join(os.tmpdir(), 'tcl-routing-apache-'));
+let evidenceDirectory;
+let dist = path.join(root, 'dist');
+let browserTests = false;
+for (let index = 0; index < args.length; index++) {
+  if (args[index] === '--browser') browserTests = true;
+  else if (['--evidence', '--dist'].includes(args[index]) && args[index + 1] && !args[index + 1].startsWith('--')) {
+    if (args[index] === '--evidence') evidenceDirectory = path.resolve(args[++index]);
+    else dist = path.resolve(args[++index]);
+  } else throw new Error('Usage: node scripts/test-routing-apache.mjs [--browser] [--evidence DIRECTORY] [--dist DIRECTORY]');
+}
+const evidence = evidenceDirectory ?? await mkdtemp(path.join(os.tmpdir(), 'tcl-routing-apache-'));
 await mkdir(evidence, { recursive: true });
 const run = await mkdtemp(path.join(evidence, 'run-'));
 const docroot = path.join(run, 'document-root');
@@ -227,6 +235,10 @@ DocumentRoot ${quote(docroot)}
   const errorLog = await readFile(path.join(run, 'error.log'), 'utf8');
   assert(!errorLog.includes('AH00124'), 'Internal rewrite recursion in Apache log');
   const summary = { result: 'PASS', cases: rows.length, publicPages: htmlFiles.length, resources: resources.length, httpAndTls: true, realArtifactUnmodified: true, legacyTargetPublished: targetExists, evidence: run, ...versions };
+  if (browserTests) {
+    const { runBrowserInteractions } = await import('./lib/browser-interactions.mjs');
+    summary.browser = await runBrowserInteractions({ tlsPort, cert, evidence: run });
+  }
   await writeFile(path.join(run, 'summary.json'), JSON.stringify(summary, null, 2));
   console.log(JSON.stringify(summary, null, 2));
 } catch (error) {
