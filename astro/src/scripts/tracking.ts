@@ -108,12 +108,23 @@ function initConsent() {
     }),
   });
 
-  const reserveBannerSpace = () => {
+  let bannerHeight = 0;
+  const reserveBannerSpace = (height: number) => {
     // Keep the footer reachable even when the visitor ignores the fixed banner.
-    root.style.minHeight = banner.hidden ? '' : `${banner.offsetHeight + 32}px`;
+    const reservation = !banner.hidden && height > 0 ? `${Math.round(height) + 32}px` : '';
+    if (root.style.minHeight !== reservation) root.style.minHeight = reservation;
   };
-  const render = () => { banner.hidden = saved !== null; reserveBannerSpace(); };
-  new ResizeObserver(reserveBannerSpace).observe(banner);
+  const render = () => {
+    const hidden = saved !== null;
+    if (banner.hidden !== hidden) banner.hidden = hidden;
+    reserveBannerSpace(bannerHeight);
+  };
+  // Use the size delivered after layout instead of forcing layout just after
+  // changing hidden. Border-box observation also includes responsive padding.
+  new ResizeObserver(([entry]) => {
+    bannerHeight = entry?.borderBoxSize[0]?.blockSize ?? 0;
+    reserveBannerSpace(bannerHeight);
+  }).observe(banner, { box: 'border-box' });
   const restoreFocus = (opener: HTMLElement | null) => {
     if (opener?.isConnected && !opener.closest('[hidden]') && opener.getClientRects().length) {
       opener.focus({ preventScroll: true });

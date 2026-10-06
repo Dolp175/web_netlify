@@ -86,7 +86,8 @@ class CustomEvent { constructor(type, options = {}) { this.type = type; this.det
 function sharedBrowser() {
   const state = { cookies: new Map(), local: new Map(), tabs: [], channels: new Set(), pending: [], nextTimer: 1, broadcastMessages: [] };
   const makeTab = (options = {}) => {
-    const tab = { options, reloads: 0, intervals: new Map(), timeouts: new Map(), session: new Map(), history: { state: null }, observers: 0 };
+    const tab = { options, reloads: 0, intervals: new Map(), timeouts: new Map(), session: new Map(), history: { state: null }, observers: 0,
+      resizeObservers: [], layoutReads: 0, reservationWrites: [] };
     const document = new Element('document');
     document.ownerDocument = document;
     document.referrer = options.referrer ?? '';
@@ -132,6 +133,15 @@ function sharedBrowser() {
     const opener = element('button', footer, {}, { consentAction: 'configure' });
     const root = element('div', document, { id: 'consent-manager' });
     const banner = element('div', root, {}, { consentBanner: '' });
+    banner.hidden = true; // The server-rendered banner starts hidden.
+    Object.defineProperty(banner, 'offsetHeight', { get() { tab.layoutReads++; return 170; } });
+    root.style = new Proxy({ minHeight: '' }, {
+      set(style, property, value) {
+        if (property === 'minHeight') tab.reservationWrites.push(value);
+        style[property] = value;
+        return true;
+      },
+    });
     const accept = element('button', banner, {}, { consentAction: 'accept' });
     const reject = element('button', banner, {}, { consentAction: 'reject' });
     const dialog = element('dialog', root, {}, { consentDialog: '' });
@@ -186,7 +196,13 @@ function sharedBrowser() {
       document, window, Element, HTMLFormElement: FormElement, CustomEvent, location, history: tab.history,
       localStorage, sessionStorage, URL, URLSearchParams, Date, setTimeout, clearTimeout,
       BroadcastChannel: options.broadcast === false ? undefined : BroadcastChannel,
-      ResizeObserver: class { observe() { tab.observers++; } },
+      ResizeObserver: class {
+        constructor(callback) { this.callback = callback; }
+        observe(target, options) {
+          tab.observers++;
+          tab.resizeObservers.push({ target, options, callback: this.callback });
+        }
+      },
       ...consent, ...configuration, CONSENT_BLOCK_KEY, createConsentPersistence, createConsentSync, createProviderController,
     });
     Object.assign(tab, {
@@ -212,6 +228,11 @@ function sharedBrowser() {
       google: () => Array.from(window.dataLayer ?? [], args => Array.from(args)),
       clarity: () => Array.from(window.clarity?.q ?? [], args => Array.from(args)),
       rerun: () => runInContext(trackingSource, context),
+      resizeBanner: blockSize => {
+        for (const observer of tab.resizeObservers) {
+          observer.callback([{ target: observer.target, borderBoxSize: [{ blockSize, inlineSize: 380 }] }]);
+        }
+      },
     });
     state.tabs.push(tab);
     runInContext(`${eventsSource}\n${trackingSource}`, context);
@@ -235,6 +256,107 @@ const pageViews = tab => tab.google().filter(call => call[0] === 'event' && call
 const contactEvents = tab => tab.google().filter(call => call[0] === 'event' && call[1].startsWith('contact_'));
 const providerNames = tab => tab.scripts().map(script => script.dataset.tclProvider);
 const plain = value => JSON.parse(JSON.stringify(value));
+
+test('real client: banner reservation follows observed border size without synchronous layout reads', () => {
+  const browser = sharedBrowser();
+  const tab = browser.makeTab();
+  assert.equal(tab.banner.hidden, false);
+  assert.equal(tab.layoutReads, 0, 'Showing the initial banner must not synchronously measure it');
+  assert.equal(tab.root.style.minHeight, '');
+  assert.equal(tab.resizeObservers[0].options.box, 'border-box');
+
+  tab.resizeBanner(170.4);
+  assert.equal(tab.root.style.minHeight, '202px');
+  tab.resizeBanner(170.4);
+  browser.tick();
+  tab.window.fire('focus');
+  tab.clickPhone();
+  assert.deepEqual(tab.reservationWrites, ['202px'], 'Unchanged dimensions and consent must not rewrite layout styles');
+
+  tab.resizeBanner(270.8);
+  assert.equal(tab.root.style.minHeight, '303px', 'Responsive height includes padding and borders');
+  tab.resizeBanner(0);
+  assert.equal(tab.root.style.minHeight, '', 'A CSS-hidden banner must leave no empty footer space');
+  tab.resizeBanner(88.1);
+  assert.equal(tab.root.style.minHeight, '120px');
+  assert.equal(tab.layoutReads, 0);
+  assert.deepEqual(providerNames(tab), []);
+  assert.equal(browser.readConsent(), null);
+});
+
+test('real client: every saved choice clears the reservation immediately and ignores late visible sizes', () => {
+  for (const choice of ['accept', 'reject', 'configure']) {
+    const browser = sharedBrowser();
+    const tab = browser.makeTab({ providers: {} });
+    tab.resizeBanner(170);
+    if (choice === 'configure') tab.choose(analytics);
+    else tab[choice]();
+    assert.equal(tab.banner.hidden, true);
+    assert.equal(tab.root.style.minHeight, '', 'Do not wait for the hidden resize notification to release space');
+    tab.resizeBanner(170); // A queued delivery from before the decision.
+    tab.resizeBanner(0);
+    assert.deepEqual(tab.reservationWrites, ['202px', '']);
+    assert.equal(tab.layoutReads, 0);
+  }
+});
+
+test('real client: expired or missing consent restores the observed reservation after a saved decision', () => {
+  const browser = sharedBrowser();
+  browser.setConsent(denied);
+  const tab = browser.makeTab();
+  assert.equal(tab.banner.hidden, true);
+  tab.resizeBanner(0);
+  assert.deepEqual(tab.reservationWrites, []);
+
+  browser.setConsent(denied, Date.now() - consent.CONSENT_MAX_AGE * 1000 - 1);
+  browser.tick();
+  assert.equal(tab.banner.hidden, false);
+  tab.resizeBanner(250.6);
+  assert.equal(tab.root.style.minHeight, '283px');
+
+  browser.setConsent(denied);
+  tab.window.fire('focus');
+  assert.equal(tab.banner.hidden, true);
+  assert.equal(tab.root.style.minHeight, '');
+  tab.resizeBanner(250.6);
+  assert.equal(tab.root.style.minHeight, '');
+
+  browser.state.cookies.delete(consent.CONSENT_COOKIE);
+  browser.tick();
+  assert.equal(tab.banner.hidden, false);
+  tab.resizeBanner(320);
+  assert.equal(tab.root.style.minHeight, '352px');
+  assert.equal(tab.layoutReads, 0);
+  assert.deepEqual(providerNames(tab), []);
+});
+
+test('real client: hide and show between resize deliveries restores the last measured reservation', () => {
+  const browser = sharedBrowser();
+  const tab = browser.makeTab();
+  tab.resizeBanner(170.4);
+  tab.reject();
+  assert.equal(tab.root.style.minHeight, '');
+  browser.state.cookies.delete(consent.CONSENT_COOKIE);
+  browser.tick();
+  // The observer can see the same final size and deliver no notification.
+  assert.equal(tab.banner.hidden, false);
+  assert.equal(tab.root.style.minHeight, '202px');
+  assert.deepEqual(tab.reservationWrites, ['202px', '', '202px']);
+  tab.resizeBanner(170.4);
+  assert.deepEqual(tab.reservationWrites, ['202px', '', '202px']);
+
+  tab.reject();
+  tab.resizeBanner(170.4); // A late visible size cannot reserve space while hidden.
+  assert.equal(tab.root.style.minHeight, '');
+  tab.resizeBanner(0); // Once hidden layout is delivered, showing requires a new size.
+  browser.state.cookies.delete(consent.CONSENT_COOKIE);
+  browser.tick();
+  assert.equal(tab.root.style.minHeight, '');
+  tab.resizeBanner(270.8);
+  assert.equal(tab.root.style.minHeight, '303px');
+  assert.equal(tab.layoutReads, 0);
+  assert.deepEqual(providerNames(tab), []);
+});
 
 test('real client: no decision/rejection loads no SDK and analytics/ads/all propagate to another unfocused document', () => {
   for (const choices of [denied, analytics, advertising, both]) {

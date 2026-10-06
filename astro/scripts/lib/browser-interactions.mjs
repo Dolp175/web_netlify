@@ -107,6 +107,15 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
   async function bannerVisible(page, expected) {
     assert.equal(await page.locator('[data-consent-banner]').isVisible(), expected);
   }
+  async function bannerReservation(page) {
+    // Let ResizeObserver deliver the browser's completed border-box measurement.
+    await page.waitForFunction(() => {
+      const banner = document.querySelector('[data-consent-banner]');
+      const height = banner.getBoundingClientRect().height;
+      const expected = height > 0 ? `${Math.round(height) + 32}px` : '';
+      return document.getElementById('consent-manager').style.minHeight === expected;
+    });
+  }
   async function saveScreenshot(page, name) {
     await page.screenshot({ path: path.join(evidence, name) });
     screenshots.push(name);
@@ -172,11 +181,30 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
       }
       await scenario('clean-reload-navigation', width, height, async ({ page, providers }) => {
         await bannerVisible(page, true);
+        await bannerReservation(page);
         await saveScreenshot(page, `fresh-${width}.png`);
+        // Ignoring the banner must still leave the footer usable after a resize.
+        await page.setViewportSize(width > 390 ? { width: 320, height: 568 } : { width: 1440, height: 900 });
+        await bannerReservation(page);
+        await page.setViewportSize({ width, height });
+        await bannerReservation(page);
+        await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+        await frames(page);
+        const configure = page.locator('footer [data-consent-action="configure"]');
+        assert.equal(await configure.evaluate(node => {
+          const rect = node.getBoundingClientRect();
+          const banner = document.querySelector('[data-consent-banner]').getBoundingClientRect();
+          return rect.top >= 0 && rect.bottom <= banner.top;
+        }), true, 'The ignored fixed banner must not cover the footer cookie control');
+        await physicalClick(page, configure);
+        assert.equal(await page.locator('[data-consent-dialog]').evaluate(node => node.open), true);
+        await page.keyboard.press('Escape');
         await page.reload({ waitUntil: 'load' });
         await bannerVisible(page, true);
+        await bannerReservation(page);
         await page.goto(origin + '/servicios/apertura_de_puerta', { waitUntil: 'load' });
         await bannerVisible(page, true);
+        await bannerReservation(page);
         assert.equal(providers.length, 0);
       });
       for (const choice of ['reject', 'accept', 'configure']) {
@@ -199,6 +227,7 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
             await physicalClick(page, save);
           }
           await bannerVisible(page, false);
+          await bannerReservation(page);
           const cookie = (await context.cookies()).find(cookie => cookie.name === 'tcl_consent');
           assert(cookie?.secure && cookie.expires > Date.now() / 1000, 'Persistent Secure consent cookie');
           const record = JSON.parse(decodeURIComponent(cookie.value));
