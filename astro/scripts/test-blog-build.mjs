@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateBuiltSite } from './validate-built-site.mjs';
+import { readPublishedRouteContract } from './lib/published-routes.mjs';
 
 // Reuse the XML parser already installed by @astrojs/rss; no new dependency.
 const { XMLParser, XMLValidator } = createRequire(import.meta.resolve('@astrojs/rss'))('fast-xml-parser');
@@ -123,7 +124,16 @@ for (const command of ['check', 'build']) {
 }
 
 const dist = path.join(temporaryProject, 'dist');
-await validateBuiltSite(dist);
+const productionContract = await readPublishedRouteContract();
+const fixtureContract = {
+  version: 1,
+  routes: [
+    ...productionContract.routes.filter(route => !route.startsWith('/blog/') || route === '/blog/indice'),
+    ...fixtures.slice(0, 3).map(({ slug }) => `/blog/${slug}`),
+  ],
+  redirects: productionContract.redirects.filter(({ from }) => !from.startsWith('/blog/')),
+};
+await validateBuiltSite(dist, 'https://tucerrajerolocal.com', { publishedRoutes: fixtureContract });
 const html = relative => readFile(path.join(dist, relative), 'utf8');
 const attributes = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value]));
 const tags = (contents, name) => [...contents.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'g'))].map(([tag]) => attributes(tag));

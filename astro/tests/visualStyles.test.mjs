@@ -51,7 +51,7 @@ test('V02: desktop TOC is bounded by viewport height with scroll and an unclippe
   const toc = declarations(desktop, '.article-toc');
   assert.equal(toc.position, 'sticky');
   assert.equal(toc['overflow-y'], 'auto');
-  const cap = toc['max-height'].match(/^calc\(100dvh - ([\d.]+)rem\)$/);
+  const cap = toc['max-height'].match(/^calc\(100dvh - ([\d.]+)rem - var\(--consent-banner-space, 0px\)\)$/);
   assert.ok(cap, 'Sticky TOC must retain a dynamic-viewport maximum height');
   const top = Number.parseFloat(toc.top);
   assert.ok(Number(cap[1]) > top, 'Leave room below the scrollport as well as its sticky top');

@@ -5,6 +5,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readBuiltDocuments, validateDocumentStructure } from './lib/html-document.mjs';
 import { validateBusinessSchemas } from './lib/business-schema-validation.mjs';
+import { readPublishedRouteContract, validatePublishedRoutes, isNoindexDocument } from './lib/published-routes.mjs';
+import { srcsetCandidates } from './lib/srcset.mjs';
 
 const { XMLParser, XMLValidator } = createRequire(import.meta.resolve('@astrojs/rss'))('fast-xml-parser');
 const SITE = 'https://tucerrajerolocal.com';
@@ -14,7 +16,10 @@ const LEGAL_DATES = new Map([
   ['/legal/politica_cookies', { date: '2026-10-06', label: '6 de octubre de 2026' }],
 ]);
 
-export async function validateBuiltSite(directory, site = SITE) {
+export async function validateBuiltSite(directory, site = SITE, { publishedRoutes } = {}) {
+  // Production always uses the versioned migration contract. Isolated tests must
+  // explicitly provide their own fixture inventory, never infer it from output.
+  const contract = publishedRoutes ?? await readPublishedRouteContract();
   const documents = await readBuiltDocuments(directory);
   assert.ok(documents.length, 'No hay páginas HTML: ejecuta primero el build.');
   const routes = new Map(documents.map(document => [document.route, document]));
@@ -52,7 +57,7 @@ export async function validateBuiltSite(directory, site = SITE) {
     const canonicals = find('link', 'rel', 'canonical');
     const expected = new URL(route, site).href;
     check(canonicals.length === 1 && canonicals[0].attributes.href === expected, route, `Canonical debe ser ${expected}.`);
-    const noindex = find('meta').some(element => ['robots', 'googlebot'].includes(element.attributes.name?.toLowerCase()) && /\bnoindex\b/i.test(element.attributes.content ?? ''));
+    const noindex = isNoindexDocument(document);
     if (!noindex) canonicalUrls.add(expected);
     for (const element of elements) {
       for (const name of ['aria-controls', 'aria-labelledby', 'aria-describedby', 'for']) {
@@ -73,6 +78,12 @@ export async function validateBuiltSite(directory, site = SITE) {
       if (asset) {
         const url = new URL(asset, expected);
         if (url.origin === origin) check(await assetExists(url), route, `Recurso ausente: ${asset}.`);
+      }
+      if (['img', 'source'].includes(element.name) && element.attributes.srcset) {
+        for (const candidate of srcsetCandidates(element.attributes.srcset)) {
+          const url = new URL(candidate, expected);
+          if (url.origin === origin) check(await assetExists(url), route, `Recurso srcset ausente: ${candidate}.`);
+        }
       }
       if (element.name === 'script' && element.attributes.type === 'application/ld+json') {
         try {
@@ -111,6 +122,8 @@ export async function validateBuiltSite(directory, site = SITE) {
   check(listed.length === new Set(listed).size, '/sitemap.xml', 'URLs duplicadas.');
   check(JSON.stringify([...listed].sort()) === JSON.stringify([...canonicalUrls].sort()), '/sitemap.xml', 'Debe listar exactamente las páginas públicas definitivas.');
   for (const entry of entries) if (entry.lastmod) check(Number.isFinite(Date.parse(entry.lastmod)), '/sitemap.xml', `lastmod inválido: ${entry.loc}.`);
+  const htaccess = contract.redirects?.length ? await readFile(path.join(directory, '.htaccess'), 'utf8') : '';
+  errors.push(...validatePublishedRoutes({ contract, documents, sitemapUrls: listed, site, htaccess }));
   const robots = await readFile(path.join(directory, 'robots.txt'), 'utf8');
   check(/^User-agent:\s*\*\s*$/im.test(robots) && /^Allow:\s*\/\s*$/im.test(robots), '/robots.txt', 'Debe permitir rastreo.');
   check(!/^Disallow:\s*\/(?:\*|\$)?\s*$/im.test(robots), '/robots.txt', 'No bloquear el sitio.');

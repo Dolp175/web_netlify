@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import { businessSchemaContract as contract, schemaStructure, validateBusinessSchemas } from '../scripts/lib/business-schema-validation.mjs';
 import { inspectDocument } from '../scripts/lib/html-document.mjs';
-import { validateBuiltSite } from '../scripts/validate-built-site.mjs';
+import { validateBuiltSite as validateArtifact } from '../scripts/validate-built-site.mjs';
 import siteOutput from '../integrations/site-output.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -204,6 +204,10 @@ test('schema: cobertura contextual y breadcrumbs completos se conservan sin sucu
   }
   assert.match(validateBusinessSchemas([], '/presupuesto/contacto').join('\n'), /Contrato de schema alterado/);
   assert.deepEqual(validateBusinessSchemas(schemasFor('/zonas/centro'), '/zonas/centro'), [], 'containedInPlace geográfico sigue permitido.');
+});
+
+const validateBuiltSite = directory => validateArtifact(directory, site, {
+  publishedRoutes: { version: 1, routes: ['/presupuesto/contacto'], redirects: [] },
 });
 
 async function builtFixture(t, schemas) {

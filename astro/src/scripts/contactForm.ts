@@ -2,7 +2,6 @@ import { submitContact, validateContact, type ContactField, type ContactValues }
 
 const form = document.querySelector<HTMLFormElement>('#contact-form');
 if (form && form.dataset.contactEnhanced !== 'true') {
-  form.dataset.contactEnhanced = 'true';
   const fields = {
     name: form.querySelector<HTMLInputElement>('#contact-name')!,
     phone: form.querySelector<HTMLInputElement>('#contact-phone')!,
@@ -134,4 +133,6 @@ if (form && form.dataset.contactEnhanced !== 'true') {
   // Enable only when the phone-or-email validation and confirmed-response path exist.
   fieldset.disabled = false;
   button.disabled = false;
+  form.querySelector<HTMLElement>('#contact-unavailable')!.hidden = true;
+  form.dataset.contactEnhanced = 'true';
 }

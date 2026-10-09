@@ -10,6 +10,7 @@ const commands = [
   ['Astro check y build', [process.env.npm_execpath, 'run', 'build']],
   ['Artefacto público', ['scripts/validate-built-site.mjs']],
   ['Routing Apache del artefacto', ['scripts/validate-routing.mjs']],
+  ['Regresiones de publicación SEO en builds aislados', ['scripts/test-publication-contract.mjs']],
   ['Integración aislada del blog y casos negativos', ['scripts/test-blog-build.mjs']],
   ['Apache e interacciones reales en navegador', ['scripts/test-routing-apache.mjs', '--browser']],
 ];

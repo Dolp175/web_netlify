@@ -113,6 +113,12 @@ function initConsent() {
     // Keep the footer reachable even when the visitor ignores the fixed banner.
     const reservation = !banner.hidden && height > 0 ? `${Math.round(height) + 32}px` : '';
     if (root.style.minHeight !== reservation) root.style.minHeight = reservation;
+    // Sticky article navigation shares the observed clearance; no extra layout read.
+    const pageStyle = document.documentElement.style;
+    if (pageStyle.getPropertyValue('--consent-banner-space') !== reservation) {
+      if (reservation) pageStyle.setProperty('--consent-banner-space', reservation);
+      else pageStyle.removeProperty('--consent-banner-space');
+    }
   };
   const render = () => {
     const hidden = saved !== null;

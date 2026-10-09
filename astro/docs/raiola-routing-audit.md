@@ -126,7 +126,9 @@ Headers, Expires y Deflate están protegidos con `IfModule`; las reglas esencial
 
 `tests/routing.test.mjs` añade seis pruebas, con mutaciones negativas para reproducir configuraciones incorrectas: dotfile ausente/divergente, redirect específico fuera de orden o sin condición de publicación, pérdida de `[END]`, retorno al patrón que admite slash, pérdida de guardas de archivos/directorios/HTML existente, home sin `THE_REQUEST`, pérdida de `.html`, desactivación de DirectorySlash y manipulación de queries.
 
-Estas pruebas son estáticas, deliberadamente pequeñas; no implementan un segundo motor de Apache. La semántica de HTTP se comprueba mediante `npm run test:routing-apache`, separado de la puerta de calidad para que `npm run validate` no dependa de Docker ni Apache instalado.
+Estas pruebas son estáticas, deliberadamente pequeñas; no implementan un segundo motor de Apache. En esta fase original, la semántica de HTTP se comprobaba mediante `npm run test:routing-apache`, separado de la puerta de calidad.
+
+**Estado actual (nota del 09/10/2026):** desde la investigación RC del 06/10/2026, `npm run validate` incluye `scripts/test-routing-apache.mjs --browser`, con Apache real y navegador. Requiere Apache, curl, OpenSSL y Chrome/Chromium; no depende de Docker. `npm run test:routing-apache` sigue disponible como ejecución aislada. Véase [validation.md](./validation.md). La descripción anterior queda conservada como historia de esta auditoría, no como instrucciones vigentes.
 
 ## Matriz Apache real y herramienta de pre-release
 

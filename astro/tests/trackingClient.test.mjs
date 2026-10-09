@@ -87,8 +87,14 @@ function sharedBrowser() {
   const state = { cookies: new Map(), local: new Map(), tabs: [], channels: new Set(), pending: [], nextTimer: 1, broadcastMessages: [] };
   const makeTab = (options = {}) => {
     const tab = { options, reloads: 0, intervals: new Map(), timeouts: new Map(), session: new Map(), history: { state: null }, observers: 0,
-      resizeObservers: [], layoutReads: 0, reservationWrites: [] };
+      resizeObservers: [], layoutReads: 0, reservationWrites: [], clearanceWrites: [] };
     const document = new Element('document');
+    const properties = new Map();
+    document.documentElement = { style: {
+      getPropertyValue: name => properties.get(name) ?? '',
+      setProperty: (name, value) => { properties.set(name, value); tab.clearanceWrites.push(value); },
+      removeProperty: name => { properties.delete(name); tab.clearanceWrites.push(''); },
+    } };
     document.ownerDocument = document;
     document.referrer = options.referrer ?? '';
     document.visibilityState = 'visible';
@@ -267,16 +273,19 @@ test('real client: banner reservation follows observed border size without synch
 
   tab.resizeBanner(170.4);
   assert.equal(tab.root.style.minHeight, '202px');
+  assert.equal(tab.document.documentElement.style.getPropertyValue('--consent-banner-space'), '202px');
   tab.resizeBanner(170.4);
   browser.tick();
   tab.window.fire('focus');
   tab.clickPhone();
   assert.deepEqual(tab.reservationWrites, ['202px'], 'Unchanged dimensions and consent must not rewrite layout styles');
+  assert.deepEqual(tab.clearanceWrites, ['202px'], 'Sharing TOC clearance must not add redundant style writes');
 
   tab.resizeBanner(270.8);
   assert.equal(tab.root.style.minHeight, '303px', 'Responsive height includes padding and borders');
   tab.resizeBanner(0);
   assert.equal(tab.root.style.minHeight, '', 'A CSS-hidden banner must leave no empty footer space');
+  assert.equal(tab.document.documentElement.style.getPropertyValue('--consent-banner-space'), '', 'Inline/mobile and desktop TOCs recover the full viewport');
   tab.resizeBanner(88.1);
   assert.equal(tab.root.style.minHeight, '120px');
   assert.equal(tab.layoutReads, 0);
@@ -296,6 +305,7 @@ test('real client: every saved choice clears the reservation immediately and ign
     tab.resizeBanner(170); // A queued delivery from before the decision.
     tab.resizeBanner(0);
     assert.deepEqual(tab.reservationWrites, ['202px', '']);
+    assert.deepEqual(tab.clearanceWrites, ['202px', ''], 'All saved choices clear the TOC allowance immediately');
     assert.equal(tab.layoutReads, 0);
   }
 });

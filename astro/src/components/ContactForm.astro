@@ -62,7 +62,7 @@ import { legalIdentity } from '../data/legal';
     <p>Gracias por escribirnos. Te contactaremos por el teléfono o email que has dejado. Si escribes fuera de 7:00–24:00, puede que no podamos responderte en ese momento.</p>
     <button type="button" data-new-message>Escribir otra consulta<Icon name="arrow" /></button>
   </div>
-  <noscript><p class="form-notice">Para enviar el formulario necesitas activar JavaScript. También puedes contactar por <a href={business.whatsappHref}>WhatsApp</a>, <a href={`mailto:${contact.email}`}>email</a> o llamar al <a href={business.phoneHref}>{business.phone}</a>.</p></noscript>
+  <p id="contact-unavailable" class="form-notice">Si el formulario no se activa, puedes contactar por <a href={business.whatsappHref}>WhatsApp</a>, <a href={`mailto:${contact.email}`}>email</a> o llamar al <a href={business.phoneHref}>{business.phone}</a>.</p>
 </form>
 
 <script>

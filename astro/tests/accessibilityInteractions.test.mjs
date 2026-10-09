@@ -46,6 +46,7 @@ class Element {
 
 function consentHarness({ persisted = true, reload = false } = {}) {
   const document = new Element();
+  document.documentElement = { style: { getPropertyValue: () => '', removeProperty() {} } };
   document.cookie = '';
   const root = document.querySelector('#consent-manager');
   const banner = root.querySelector('[data-consent-banner]');
@@ -116,19 +117,46 @@ test('F18: failed persistence preserves visible opener; revocation reload is not
   assert.equal(persistent.focusCount + reload.main.focusCount, 0);
 });
 
-function formHarness() {
+function formHarness({ failInitialization = false } = {}) {
   const document = new Element();
   document.createElement = () => new Element();
   const form = document.querySelector('#contact-form');
+  const fieldset = form.querySelector('fieldset');
+  const button = form.querySelector('button[type="submit"]');
+  fieldset.disabled = button.disabled = true;
+  if (failInitialization) form.querySelector('[data-new-message]').addEventListener = () => { throw new Error('Initialization interrupted'); };
   let errors = { name: 'Escribe tu nombre.', message: 'Escribe tu consulta.' };
   let submissions = 0;
-  runInNewContext(script('contactForm.ts'), {
+  const initialize = () => runInNewContext(script('contactForm.ts'), {
     document, CustomEvent: class {},
     validateContact: () => errors,
     submitContact: async () => { submissions++; },
   });
+  if (failInitialization) assert.throws(initialize, /Initialization interrupted/);
+  else initialize();
   return { form, setErrors(value) { errors = value; }, submissions: () => submissions };
 }
+
+test('contact fallback: the HTML stays protected and includes alternatives without relying on noscript', () => {
+  const source = readFileSync(new URL('../src/components/ContactForm.astro', import.meta.url), 'utf8');
+  const { elements } = inspectDocument(source.slice(source.indexOf('<form'), source.indexOf('</form>') + 7));
+  const fallback = elements.find(element => element.attributes.id === 'contact-unavailable');
+  assert.ok(fallback, 'A visible HTML fallback exists even when JS is enabled but the bundle fails');
+  assert.equal(fallback.attributes.hidden, undefined);
+  assert.equal(elements.find(element => element.name === 'fieldset')?.attributes.disabled, '');
+  assert.equal(elements.find(element => element.attributes.id === 'contact-submit')?.attributes.disabled, '');
+  assert.doesNotMatch(source, /<noscript>/);
+});
+
+test('contact fallback: only completed enhancement hides the message and enables controls', () => {
+  for (const failInitialization of [false, true]) {
+    const { form } = formHarness({ failInitialization });
+    assert.equal(form.querySelector('#contact-unavailable').hidden, !failInitialization);
+    assert.equal(form.querySelector('fieldset').disabled, failInitialization);
+    assert.equal(form.querySelector('button[type="submit"]').disabled, failInitialization);
+    assert.equal(form.dataset.contactEnhanced, failInitialization ? undefined : 'true');
+  }
+});
 
 test('F19: summary is a labelled/described focus group, not an alert rewritten on each keystroke', () => {
   const source = readFileSync(new URL('../src/components/ContactForm.astro', import.meta.url), 'utf8');

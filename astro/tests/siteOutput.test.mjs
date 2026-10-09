@@ -6,10 +6,13 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { inspectDocument, readBuiltDocuments, validateDocumentStructure } from '../scripts/lib/html-document.mjs';
 import siteOutput, { siteSitemap } from '../integrations/site-output.mjs';
-import { validateBuiltSite } from '../scripts/validate-built-site.mjs';
+import { validateBuiltSite as validateArtifact } from '../scripts/validate-built-site.mjs';
+import { isNoindexDocument } from '../scripts/lib/published-routes.mjs';
 import { businessSchemaContract as contract } from '../scripts/lib/business-schema-validation.mjs';
 
 const SITE = 'https://tucerrajerolocal.com';
+const fixtureContracts = new Map();
+const validateBuiltSite = directory => validateArtifact(directory, SITE, { publishedRoutes: fixtureContracts.get(directory) });
 const organization = { '@context': 'https://schema.org', '@type': 'Organization', '@id': contract.providerId, ...contract.identity };
 function page(route, { title = `Página ${route}`, description = true, canonical = true, head = '', body = '' } = {}) {
   return `<!doctype html><html lang="es"><head><title>${title}</title>${description ? `<meta name="description" content="Descripción específica de ${route}">` : ''}${canonical ? `<link rel="canonical" href="${SITE}${route}">` : ''}${route === '/' ? `<script type="application/ld+json">${JSON.stringify(organization)}</script>` : ''}${head}</head><body><main id="contenido"><h1>${title}</h1>${body}</main></body></html>`;
@@ -22,6 +25,7 @@ async function writePage(directory, route, contents) {
 }
 async function fixture(t, entries = [['/', page('/')]]) {
   const directory = await mkdtemp(path.join(tmpdir(), 'tcl-site-output-test-'));
+  fixtureContracts.set(directory, { version: 1, routes: entries.filter(([, html]) => !isNoindexDocument(inspectDocument(html))).map(([route]) => route), redirects: [] });
   t.after(() => rm(directory, { recursive: true, force: true }));
   for (const [route, contents] of entries) await writePage(directory, route, contents);
   const logo = path.join(directory, new URL(contract.identity.logo).pathname.slice(1));

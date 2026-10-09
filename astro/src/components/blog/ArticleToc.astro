@@ -18,7 +18,7 @@ const headings = Astro.props.headings.filter(heading => heading.depth === 2 || h
   a { display: block; padding: .55rem 0; color: #52647b; font-size: .87rem; line-height: 1.5; text-decoration: none; }
   a:hover { color: #1d58bd; text-decoration: underline; text-underline-offset: .2em; }
   @media (min-width: 1040px) {
-    .article-toc { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); max-height: calc(100dvh - 3rem); overflow-y: auto; scroll-padding-block: .5rem; }
+    .article-toc { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem - var(--consent-banner-space, 0px)); max-height: calc(100dvh - 3rem - var(--consent-banner-space, 0px)); overflow-y: auto; scroll-padding-block: .5rem; }
     /* Keep the focus ring inside the scrollport, including its inline edges. */
     a:focus-visible { outline-offset: -3px; }
   }

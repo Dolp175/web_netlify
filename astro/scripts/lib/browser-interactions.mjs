@@ -51,6 +51,10 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
       });
       await context.exposeBinding('recordContactClick', (_source, event) => clicks.push(event));
       await context.addInitScript(() => {
+        window.auditLayoutShift = 0;
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.auditLayoutShift += entry.value;
+        }).observe({ type: 'layout-shift', buffered: true });
         // Window bubble runs after the application's document tracking listeners.
         // Observe cancellation first, then suppress only the real external handler for test safety.
         window.addEventListener('click', event => {
@@ -326,7 +330,93 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
         assert.equal(await summary.evaluate(node => node === document.activeElement), true);
       });
     }
-    const result = { result: failures.length ? 'FAIL' : 'PASS', browser: browser.version(), cases: rows.length, passed: rows.length - failures.length, failures, viewports, screenshots, externalNetwork: 'All intercepted; SDK responses empty, contact handlers prevented only after observation; no form submission.' };
+    for (const height of [900, 568]) for (const choice of ['visible', 'reject', 'accept']) {
+      await scenario(`article-toc-${choice}-${height}`, 1440, height, async ({ page }) => {
+        await page.goto(origin + '/blog/amaestramiento-de-llaves', { waitUntil: 'load' });
+        await bannerReservation(page);
+        if (choice !== 'visible') {
+          await physicalClick(page, page.locator(`[data-consent-banner] [data-consent-action="${choice}"]`));
+          await bannerVisible(page, false);
+          await bannerReservation(page);
+        }
+        const toc = page.locator('.article-toc');
+        const dimensions = await toc.evaluate(node => ({
+          cap: parseFloat(getComputedStyle(node).maxHeight),
+          allowance: parseFloat(document.documentElement.style.getPropertyValue('--consent-banner-space')) || 0,
+          rem: parseFloat(getComputedStyle(document.documentElement).fontSize),
+        }));
+        assert.equal(dimensions.cap, height - 3 * dimensions.rem - dimensions.allowance, 'Only the observed banner space reduces the existing TOC viewport cap');
+        const summary = toc.locator('summary');
+        // Set the starting point, then exercise every link using native forward/reverse Tab.
+        await summary.focus();
+        await frames(page);
+        const links = toc.locator('a');
+        assert(await links.count() > 8, 'A real long article exercises internal TOC scrolling');
+        const checkFocus = async index => {
+          const geometry = await links.nth(index).evaluate(node => {
+            const rect = node.getBoundingClientRect();
+            const port = node.closest('.article-toc').getBoundingClientRect();
+            const banner = document.querySelector('[data-consent-banner]');
+            const bottom = banner.hidden ? innerHeight : banner.getBoundingClientRect().top;
+            return {
+              focused: node === document.activeElement,
+              top: rect.top, bottom: rect.bottom, visibleTop: Math.max(0, port.top), visibleBottom: Math.min(bottom, port.bottom),
+              uncovered: node.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)),
+            };
+          });
+          assert(geometry.focused && geometry.uncovered && geometry.top >= geometry.visibleTop - 1 && geometry.bottom <= geometry.visibleBottom + 1,
+            `Focused TOC link ${index} must stay inside its scrollport and above the banner: ${JSON.stringify(geometry)}`);
+        };
+        for (let index = 0; index < await links.count(); index++) {
+          await page.keyboard.press('Tab');
+          await frames(page);
+          await checkFocus(index);
+        }
+        await saveScreenshot(page, `toc-${choice}-${height}.png`);
+        for (let index = await links.count() - 2; index >= 0; index--) {
+          await page.keyboard.press('Shift+Tab');
+          await frames(page);
+          await checkFocus(index);
+        }
+        assert.equal(dimensions.allowance > 0, choice === 'visible', 'Banner dismissal restores the original available TOC height');
+        assert.equal(await page.evaluate(() => window.auditLayoutShift), 0, 'The TOC allowance must not create initial layout shifts');
+      });
+    }
+    for (const [width, height] of [[1440, 900], [390, 844], [320, 568]]) for (const blocked of [false, true]) {
+      await scenario(`contact-bundle-${blocked ? 'blocked' : 'available'}`, width, height, async ({ page, providers, clicks }) => {
+        let blockedBundles = 0;
+        if (blocked) await page.route('**/_astro/ContactForm.*.js', async route => { blockedBundles++; await route.abort(); });
+        await page.goto(origin + '/presupuesto/contacto', { waitUntil: 'load' });
+        await frames(page);
+        const form = page.locator('#contact-form');
+        const fallback = page.locator('#contact-unavailable');
+        assert.equal(await fallback.isVisible(), blocked, 'The fallback remains only if enhancement could not complete');
+        assert.equal(await form.locator('fieldset').evaluate(node => node.disabled), blocked);
+        assert.equal(await page.locator('#contact-submit').isDisabled(), blocked);
+        assert.equal(await form.getAttribute('data-contact-enhanced'), blocked ? null : 'true');
+        assert.equal(blockedBundles, blocked ? 1 : 0, 'Block only the ContactForm bundle, leaving consent and navigation functional');
+        await bannerVisible(page, true);
+        if (blocked) {
+          assert.match(await fallback.textContent(), /Si el formulario no se activa/);
+          for (const [href, protocol] of [['tel:', 'tel:+34611754389'], ['https://wa.me/', 'https://wa.me/34611754389'], ['mailto:', 'mailto:info@tucerrajerolocal.com']]) {
+            const link = fallback.locator(`a[href^="${href}"]`);
+            await position(page, link);
+            await verifyContact(page, link, clicks, protocol, false);
+          }
+          await saveScreenshot(page, `contact-fallback-${width}.png`);
+        } else {
+          assert.equal(await page.evaluate(() => window.auditLayoutShift), 0, 'Successful enhancement hides the fallback without visible layout shifts');
+          const submit = page.locator('#contact-submit');
+          await position(page, submit);
+          await physicalClick(page, submit);
+          assert.equal(await page.locator('#contact-errors').isVisible(), true, 'Existing client validation remains active');
+          assert.equal(await page.locator('#contact-errors').evaluate(node => node === document.activeElement), true);
+        }
+        assert.equal(providers.length, 0, 'No provider/form request is made in either fallback or invalid-submit flow');
+      });
+    }
+    const exercisedViewports = [...new Map(rows.map(({ width, height }) => [`${width}x${height}`, [width, height]])).values()];
+    const result = { result: failures.length ? 'FAIL' : 'PASS', browser: browser.version(), cases: rows.length, passed: rows.length - failures.length, failures, viewports: exercisedViewports, screenshots, externalNetwork: 'All intercepted; SDK responses empty, contact handlers prevented only after observation; no form submission.' };
     await writeFile(path.join(evidence, 'browser-summary.json'), JSON.stringify(result, null, 2));
     assert.equal(failures.length, 0, failures.join('\n'));
     return result;

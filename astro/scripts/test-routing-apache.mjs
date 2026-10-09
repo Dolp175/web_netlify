@@ -8,6 +8,7 @@ import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readPublishedRouteContract } from './lib/published-routes.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const canonical = 'https://tucerrajerolocal.com';
@@ -185,6 +186,16 @@ DocumentRoot ${quote(docroot)}
   }
 
   const htmlFiles = Object.keys(before).filter((file) => file.endsWith('.html'));
+  // Future removals from the protected publication inventory require a real
+  // permanent redirect, not just a documented exception or a matching rule text.
+  const publicationContract = await readPublishedRouteContract();
+  for (const redirect of publicationContract.redirects) {
+    const file = redirect.to === '/' ? 'index.html' : `${redirect.to.slice(1)}.html`;
+    assert(Object.hasOwn(before, file), `Protected redirect target missing: ${redirect.to}`);
+    for (const suffix of ['', '.html', '/']) {
+      await request('protected-publication-redirect', canonical + redirect.from + suffix, { hops: 1, url: canonical + redirect.to, file });
+    }
+  }
   // Every generated page, not just the representative matrix, must resolve without redirect.
   for (const file of htmlFiles) {
     const route = file === 'index.html' ? '/' : `/${file.slice(0, -5)}`;
