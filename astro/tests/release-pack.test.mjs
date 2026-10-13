@@ -12,7 +12,7 @@ async function fixture(t) {
   t.after(() => rm(root, { recursive: true, force: true }));
   const dist = path.join(root, 'dist');
   await mkdir(path.join(dist, '_astro'), { recursive: true });
-  for (const [file, bytes] of Object.entries({ '.htaccess': 'Options -Indexes\n', 'index.html': '<!doctype html><h1>Fixture</h1>', '_astro/site.css': 'body{color:navy}', '_astro/app.js': 'export const fixture = true;', 'robots.txt': 'User-agent: *\nAllow: /', 'sitemap.xml': '<urlset/>', 'favicon.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>' })) {
+  for (const [file, bytes] of Object.entries({ '.htaccess': 'Options -Indexes\n', 'index.html': '<!doctype html><h1>Fixture</h1>', '_astro/site.css': 'body{color:navy}', '_astro/app.js': 'export const fixture = true;', 'robots.txt': 'User-agent: *\nAllow: /', 'sitemap.xml': '<urlset/>', 'favicon.ico': await readFile(new URL('../public/favicon.ico', import.meta.url)) })) {
     await writeFile(path.join(dist, file), bytes);
   }
   return { root, dist, destination: path.join(root, 'releases', 'fixture.tar.gz'), commitEpoch: 1791282429 };
@@ -32,6 +32,7 @@ async function versionFixture(f, validateScript = 'node -e "process.exit(0)"') {
 test('release: paquete sin carpeta dist, incluye .htaccess y verifica hashes y número de archivos', async t => {
   const f = await fixture(t);
   const expected = await publicManifest(f.dist);
+  assert.ok(expected.some(entry => entry.file === 'favicon.ico' && entry.bytes > 0));
   const result = await packagePublicDirectory(f);
   const archive = await readFile(f.destination);
   assert.equal(result.files, 7);

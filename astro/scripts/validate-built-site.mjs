@@ -16,6 +16,16 @@ const LEGAL_DATES = new Map([
   ['/legal/politica_cookies', { date: '2026-10-06', label: '6 de octubre de 2026' }],
 ]);
 
+// Required deployable asset, checked separately from isolated HTML fixtures.
+export async function validateFaviconArtifact(directory) {
+  const source = await readFile(new URL('../public/favicon.ico', import.meta.url));
+  const emitted = await readFile(path.join(directory, 'favicon.ico'));
+  assert.ok(emitted.length > 6, 'favicon.ico ausente de contenido o vacío en el artefacto.');
+  assert.ok(source.length > 6 && source.readUInt16LE(0) === 0 && source.readUInt16LE(2) === 1 && source.readUInt16LE(4) > 0,
+    'public/favicon.ico debe ser un icono ICO válido.');
+  assert.ok(emitted.equals(source), 'favicon.ico del artefacto debe ser byte-idéntico a public/favicon.ico.');
+}
+
 export async function validateBuiltSite(directory, site = SITE, { publishedRoutes } = {}) {
   // Production always uses the versioned migration contract. Isolated tests must
   // explicitly provide their own fixture inventory, never infer it from output.
@@ -134,6 +144,7 @@ export async function validateBuiltSite(directory, site = SITE, { publishedRoute
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const directory = process.argv[2] ? path.resolve(process.argv[2]) : fileURLToPath(new URL('../dist', import.meta.url));
+  await validateFaviconArtifact(directory);
   const result = await validateBuiltSite(directory);
-  console.log(`PASS: ${result.pages} páginas; HTML, metadata, rutas, anclas, recursos, schema, sitemap (${result.sitemapUrls} URLs) y robots.`);
+  console.log(`PASS: ${result.pages} páginas; HTML, metadata, rutas, anclas, recursos, favicon.ico, schema, sitemap (${result.sitemapUrls} URLs) y robots.`);
 }
