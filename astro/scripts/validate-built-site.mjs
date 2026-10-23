@@ -12,8 +12,8 @@ const { XMLParser, XMLValidator } = createRequire(import.meta.resolve('@astrojs/
 const SITE = 'https://tucerrajerolocal.com';
 const LEGAL_DATES = new Map([
   ['/legal/aviso_legal', { date: '2026-10-02', label: '2 de octubre de 2026' }],
-  ['/legal/politica_privacidad', { date: '2026-10-06', label: '6 de octubre de 2026' }],
-  ['/legal/politica_cookies', { date: '2026-10-06', label: '6 de octubre de 2026' }],
+  ['/legal/politica_privacidad', { date: '2026-10-23', label: '23 de octubre de 2026' }],
+  ['/legal/politica_cookies', { date: '2026-10-23', label: '23 de octubre de 2026' }],
 ]);
 
 // Required deployable asset, checked separately from isolated HTML fixtures.

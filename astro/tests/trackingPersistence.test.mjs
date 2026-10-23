@@ -57,7 +57,10 @@ test('an undeletable old grant stays blocked after rejection, reload and same-ta
     load: (...args) => requests.push(args), disableGa4: (...args) => requests.push(args),
   }, { pageUrl: 'https://tucerrajerolocal.com/', pagePath: '/', urlsAllowed: () => true, paidLanding: () => false });
   controller.update(browser.load().read() ?? deniedChoices);
-  assert.deepEqual(requests, []);
+  assert.deepEqual(requests, [
+    ['consentv2', { analytics_Storage: 'denied', ad_Storage: 'denied' }],
+    ['clarity', 'configured-clarity'],
+  ]);
 });
 
 test('history.state protects reload if sessionStorage is unavailable and preserves other state', () => {

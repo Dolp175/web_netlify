@@ -1,0 +1,334 @@
+{
+  "date": "2026-10-23",
+  "method": "Built local site in clean Chrome contexts; real Microsoft tag/SDK/collect. Google SDK intercepted with an empty response, not an audit of Google transport. No form submissions or production visits.",
+  "sdk": "0.8.72-beta",
+  "projectId": "yreuixuypu",
+  "evidence": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "browser": "155.0.8059.85",
+      "snapshots": [
+        {
+          "state": "new-denied",
+          "cookieNames": [],
+          "consent": {
+            "source": 5,
+            "ad_Storage": "denied",
+            "analytics_Storage": "denied"
+          },
+          "firstQueuedCommand": [
+            "consentv2",
+            {
+              "analytics_Storage": "denied",
+              "ad_Storage": "denied"
+            }
+          ],
+          "clarityTagsInDocument": 1,
+          "cumulativeCollectRequests": 1,
+          "cls": 0,
+          "documentToken": "original"
+        },
+        {
+          "state": "explicit-rejection-denied",
+          "cookieNames": [
+            "tcl_consent"
+          ],
+          "consent": {
+            "source": 5,
+            "ad_Storage": "denied",
+            "analytics_Storage": "denied"
+          },
+          "firstQueuedCommand": [
+            "consentv2",
+            {
+              "analytics_Storage": "denied",
+              "ad_Storage": "denied"
+            }
+          ],
+          "clarityTagsInDocument": 1,
+          "cumulativeCollectRequests": 3,
+          "cls": 0,
+          "documentToken": "original"
+        },
+        {
+          "state": "analytics-granted",
+          "cookieNames": [
+            "tcl_consent",
+            "_clck",
+            "_clsk"
+          ],
+          "consent": {
+            "source": 5,
+            "ad_Storage": "denied",
+            "analytics_Storage": "granted"
+          },
+          "firstQueuedCommand": [
+            "consentv2",
+            {
+              "analytics_Storage": "denied",
+              "ad_Storage": "denied"
+            }
+          ],
+          "clarityTagsInDocument": 1,
+          "cumulativeCollectRequests": 4,
+          "cls": 0,
+          "documentToken": "original"
+        },
+        {
+          "state": "stored-analytics-granted",
+          "cookieNames": [
+            "tcl_consent",
+            "_clck",
+            "_clsk"
+          ],
+          "consent": {
+            "source": 5,
+            "ad_Storage": "denied",
+            "analytics_Storage": "granted"
+          },
+          "firstQueuedCommand": [
+            "consentv2",
+            {
+              "analytics_Storage": "granted",
+              "ad_Storage": "denied"
+            }
+          ],
+          "clarityTagsInDocument": 1,
+          "cumulativeCollectRequests": 6,
+          "cls": 0,
+          "documentToken": "returning-grant"
+        },
+        {
+          "state": "revoked-denied",
+          "cookieNames": [
+            "tcl_consent"
+          ],
+          "consent": {
+            "source": 5,
+            "ad_Storage": "denied",
+            "analytics_Storage": "denied"
+          },
+          "firstQueuedCommand": [
+            "consentv2",
+            {
+              "analytics_Storage": "granted",
+              "ad_Storage": "denied"
+            }
+          ],
+          "clarityTagsInDocument": 1,
+          "cumulativeCollectRequests": 10,
+          "cls": 0,
+          "documentToken": "returning-grant"
+        },
+        {
+          "state": "stored-rejection-denied",
+          "cookieNames": [
+            "tcl_consent"
+          ],
+          "consent": {
+            "source": 5,
+            "ad_Storage": "denied",
+            "analytics_Storage": "denied"
+          },
+          "firstQueuedCommand": [
+            "consentv2",
+            {
+              "analytics_Storage": "denied",
+              "ad_Storage": "denied"
+            }
+          ],
+          "clarityTagsInDocument": 1,
+          "cumulativeCollectRequests": 12,
+          "cls": 0,
+          "documentToken": null
+        }
+      ],
+      "scriptStatus": 200,
+      "collectStatuses": [
+        204
+      ],
+      "uncaughtErrors": [],
+      "consoleErrors": [],
+      "trace": {
+        "layouts": 3,
+        "layoutsWithStacks": 2,
+        "baseLayoutForced": 0
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "browser": "155.0.8059.85",
+      "snapshots": [
+        {
+          "state": "new-denied",
+          "cookieNames": [],
+          "consent": {
+            "source": 5,
+            "ad_Storage": "denied",
+            "analytics_Storage": "denied"
+          },
+          "firstQueuedCommand": [
+            "consentv2",
+            {
+              "analytics_Storage": "denied",
+              "ad_Storage": "denied"
+            }
+          ],
+          "clarityTagsInDocument": 1,
+          "cumulativeCollectRequests": 1,
+          "cls": 0,
+          "documentToken": "original"
+        },
+        {
+          "state": "explicit-rejection-denied",
+          "cookieNames": [
+            "tcl_consent"
+          ],
+          "consent": {
+            "source": 5,
+            "ad_Storage": "denied",
+            "analytics_Storage": "denied"
+          },
+          "firstQueuedCommand": [
+            "consentv2",
+            {
+              "analytics_Storage": "denied",
+              "ad_Storage": "denied"
+            }
+          ],
+          "clarityTagsInDocument": 1,
+          "cumulativeCollectRequests": 3,
+          "cls": 0,
+          "documentToken": "original"
+        },
+        {
+          "state": "analytics-granted",
+          "cookieNames": [
+            "tcl_consent",
+            "_clck",
+            "_clsk"
+          ],
+          "consent": {
+            "source": 5,
+            "ad_Storage": "denied",
+            "analytics_Storage": "granted"
+          },
+          "firstQueuedCommand": [
+            "consentv2",
+            {
+              "analytics_Storage": "denied",
+              "ad_Storage": "denied"
+            }
+          ],
+          "clarityTagsInDocument": 1,
+          "cumulativeCollectRequests": 4,
+          "cls": 0,
+          "documentToken": "original"
+        },
+        {
+          "state": "stored-analytics-granted",
+          "cookieNames": [
+            "tcl_consent",
+            "_clck",
+            "_clsk"
+          ],
+          "consent": {
+            "source": 5,
+            "ad_Storage": "denied",
+            "analytics_Storage": "granted"
+          },
+          "firstQueuedCommand": [
+            "consentv2",
+            {
+              "analytics_Storage": "granted",
+              "ad_Storage": "denied"
+            }
+          ],
+          "clarityTagsInDocument": 1,
+          "cumulativeCollectRequests": 6,
+          "cls": 0,
+          "documentToken": "returning-grant"
+        },
+        {
+          "state": "revoked-denied",
+          "cookieNames": [
+            "tcl_consent"
+          ],
+          "consent": {
+            "source": 5,
+            "ad_Storage": "denied",
+            "analytics_Storage": "denied"
+          },
+          "firstQueuedCommand": [
+            "consentv2",
+            {
+              "analytics_Storage": "granted",
+              "ad_Storage": "denied"
+            }
+          ],
+          "clarityTagsInDocument": 1,
+          "cumulativeCollectRequests": 10,
+          "cls": 0,
+          "documentToken": "returning-grant"
+        },
+        {
+          "state": "stored-rejection-denied",
+          "cookieNames": [
+            "tcl_consent"
+          ],
+          "consent": {
+            "source": 5,
+            "ad_Storage": "denied",
+            "analytics_Storage": "denied"
+          },
+          "firstQueuedCommand": [
+            "consentv2",
+            {
+              "analytics_Storage": "denied",
+              "ad_Storage": "denied"
+            }
+          ],
+          "clarityTagsInDocument": 1,
+          "cumulativeCollectRequests": 12,
+          "cls": 0,
+          "documentToken": null
+        }
+      ],
+      "scriptStatus": 200,
+      "collectStatuses": [
+        204
+      ],
+      "uncaughtErrors": [],
+      "consoleErrors": [],
+      "trace": {
+        "layouts": 3,
+        "layoutsWithStacks": 2,
+        "baseLayoutForced": 0
+      }
+    }
+  ],
+  "outputComparison": {
+    "filesBefore": 83,
+    "filesAfter": 83,
+    "htmlPages": 66,
+    "jsonLd": 62,
+    "added": [
+      "_astro/BaseLayout.astro_astro_type_script_index_0_lang.BRFvaF7I.js"
+    ],
+    "removed": [
+      "_astro/BaseLayout.astro_astro_type_script_index_0_lang.CD1Drb94.js"
+    ],
+    "modifiedHtml": 66,
+    "unchangedFiles": 16,
+    "seoDifferences": [],
+    "unexpectedMarkupDifferencesOutsideConsentAndTwoPolicies": [],
+    "cssUnchanged": true,
+    "sitemapsRssRobotsHtaccessFaviconUnchanged": true
+  }
+}

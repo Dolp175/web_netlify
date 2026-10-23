@@ -21,6 +21,7 @@ const trackingSource = clientSource('scripts/tracking.ts');
 const eventsSource = clientSource('lib/tracking/events.ts');
 const allProviders = { ga4Id: 'G-TESTCLIENT', adsId: 'AW-123456789', clarityId: 'testclient' };
 const ga4Only = { ga4Id: allProviders.ga4Id };
+const analyticsProviders = { ...ga4Only, clarityId: allProviders.clarityId };
 const analytics = { analytics: true, advertising: false };
 const advertising = { analytics: false, advertising: true };
 const both = { analytics: true, advertising: true };
@@ -162,6 +163,7 @@ function sharedBrowser() {
     const configurationElement = element('script', document, { id: 'tcl-tracking-config' });
     configurationElement.textContent = JSON.stringify({ ...(options.providers ?? allProviders), pagePath: '/presupuesto/contacto', pageUrl: 'https://tucerrajerolocal.com/presupuesto/contacto' });
     const window = new Target();
+    if (options.clarityThrows) window.clarity = () => { throw new Error('Clarity unavailable'); };
     const location = new URL(document.baseURI);
     location.reload = () => { tab.reloads++; };
     const dispatchStorage = (key, newValue) => {
@@ -260,6 +262,7 @@ function sharedBrowser() {
 const destinations = tab => tab.google().filter(call => call[0] === 'config').map(call => call[1]);
 const pageViews = tab => tab.google().filter(call => call[0] === 'event' && call[1] === 'page_view');
 const contactEvents = tab => tab.google().filter(call => call[0] === 'event' && call[1].startsWith('contact_'));
+const clarityConsents = tab => plain(tab.clarity().filter(call => call[0] === 'consentv2').map(call => call[1]));
 const providerNames = tab => tab.scripts().map(script => script.dataset.tclProvider);
 const plain = value => JSON.parse(JSON.stringify(value));
 
@@ -289,7 +292,7 @@ test('real client: banner reservation follows observed border size without synch
   tab.resizeBanner(88.1);
   assert.equal(tab.root.style.minHeight, '120px');
   assert.equal(tab.layoutReads, 0);
-  assert.deepEqual(providerNames(tab), []);
+  assert.deepEqual(providerNames(tab), ['clarity']);
   assert.equal(browser.readConsent(), null);
 });
 
@@ -337,7 +340,7 @@ test('real client: expired or missing consent restores the observed reservation 
   tab.resizeBanner(320);
   assert.equal(tab.root.style.minHeight, '352px');
   assert.equal(tab.layoutReads, 0);
-  assert.deepEqual(providerNames(tab), []);
+  assert.deepEqual(providerNames(tab), ['clarity']);
 });
 
 test('real client: hide and show between resize deliveries restores the last measured reservation', () => {
@@ -365,24 +368,29 @@ test('real client: hide and show between resize deliveries restores the last mea
   tab.resizeBanner(270.8);
   assert.equal(tab.root.style.minHeight, '303px');
   assert.equal(tab.layoutReads, 0);
-  assert.deepEqual(providerNames(tab), []);
+  assert.deepEqual(providerNames(tab), ['clarity']);
 });
 
-test('real client: no decision/rejection loads no SDK and analytics/ads/all propagate to another unfocused document', () => {
+test('real client: no decision/rejection keeps Clarity denied and all choices propagate to an unfocused document', () => {
   for (const choices of [denied, analytics, advertising, both]) {
     const browser = sharedBrowser();
     const a = browser.makeTab();
     const b = browser.makeTab();
     a.clickPhone();
-    assert.deepEqual(providerNames(a), []);
-    assert.deepEqual(providerNames(b), []);
+    assert.deepEqual(providerNames(a), ['clarity']);
+    assert.deepEqual(providerNames(b), ['clarity']);
+    assert.deepEqual(clarityConsents(a), [consent.clarityConsent(false)]);
+    assert.deepEqual(clarityConsents(b), [consent.clarityConsent(false)]);
+    assert.deepEqual(a.google(), []);
+    assert.deepEqual(b.google(), []);
     assert.deepEqual(contactEvents(a), []);
     if (choices === both) a.accept();
     else if (choices === denied) a.reject();
     else a.choose(choices);
     browser.flush();
     for (const tab of [a, b]) {
-      assert.deepEqual(providerNames(tab), [...(choices.analytics || choices.advertising ? ['google'] : []), ...(choices.analytics ? ['clarity'] : [])]);
+      assert.deepEqual(providerNames(tab), ['clarity', ...(choices.analytics || choices.advertising ? ['google'] : [])]);
+      assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(false), ...(choices.analytics ? [consent.clarityConsent(true)] : [])]);
       assert.deepEqual(destinations(tab), [choices.analytics && allProviders.ga4Id, choices.advertising && allProviders.adsId].filter(Boolean));
       assert.equal(tab.banner.hidden, true);
       assert.equal(tab.reloads, 0);
@@ -411,7 +419,8 @@ test('real client: repeated grants, polls and initialization do not duplicate sc
     a.rerun();
   }
   for (const tab of [a, b]) {
-    assert.deepEqual(providerNames(tab), ['google', 'clarity']);
+    assert.deepEqual(providerNames(tab), ['clarity', 'google']);
+    assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(false), consent.clarityConsent(true)]);
     assert.deepEqual(destinations(tab), [allProviders.ga4Id, allProviders.adsId]);
     assert.equal(pageViews(tab).length, 1);
     assert.equal(tab.intervals.size, 1);
@@ -455,7 +464,7 @@ test('real client: GA4-only withdrawal disables measurement without reloading or
   assert.equal(contactEvents(b).length, 3);
 });
 
-test('real client: editable forms permit only GA4 even with all IDs and permissions; remote withdrawal preserves idle and sending drafts', () => {
+test('real client: editable forms permit GA4 and Clarity but no Ads; remote withdrawal preserves idle and sending drafts', () => {
   for (const formState of ['idle', 'sending']) {
     const browser = sharedBrowser();
     const peer = browser.makeTab();
@@ -469,16 +478,17 @@ test('real client: editable forms permit only GA4 even with all IDs and permissi
     const documentListeners = tab.document.listenerCounts();
     peer.accept();
     browser.flush();
-    assert.deepEqual(providerNames(peer), ['google', 'clarity']);
-    assert.deepEqual(providerNames(tab), ['google']);
+    assert.deepEqual(providerNames(peer), ['clarity', 'google']);
+    assert.deepEqual(providerNames(tab), ['clarity', 'google']);
     assert.deepEqual(destinations(tab), [allProviders.ga4Id]);
-    assert.deepEqual(tab.clarity(), []);
+    assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(false), consent.clarityConsent(true)]);
     assert.ok(tab.google().filter(call => call[0] === 'consent').every(call => call[2].ad_storage === 'denied'));
     assert.equal(browser.readConsent().advertising, true, 'the saved preference is independent of this page restriction');
     peer.reject();
     browser.flush();
-    assert.equal(peer.reloads, 1, 'an ordinary page unloads its previously loaded Ads/Clarity');
+    assert.equal(peer.reloads, 1, 'an ordinary page unloads its previously loaded Ads');
     assert.equal(tab.reloads, 0);
+    assert.deepEqual(clarityConsents(tab).at(-1), consent.clarityConsent(false));
     assert.equal(tab.window[`ga-disable-${allProviders.ga4Id}`], true);
     assert.equal(tab.contactForm, originalForm);
     assert.equal(tab.contactForm.dataset.state, formState);
@@ -492,13 +502,14 @@ test('real client: editable forms permit only GA4 even with all IDs and permissi
     }
     assert.equal(tab.reloads, 0);
     assert.equal(tab.window[`ga-disable-${allProviders.ga4Id}`], false);
-    assert.deepEqual(providerNames(tab), ['google']);
+    assert.deepEqual(providerNames(tab), ['clarity', 'google']);
+    assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(false), consent.clarityConsent(true), consent.clarityConsent(false), consent.clarityConsent(true)]);
     assert.deepEqual(destinations(tab), [allProviders.ga4Id]);
     assert.equal(pageViews(tab).length, 1);
     assert.deepEqual(tab.document.listenerCounts(), documentListeners);
     assert.equal(tab.intervals.size, 1);
     assert.equal(tab.contactForm.dataset.state, formState);
-    const storedOrMeasured = JSON.stringify({ cookies: [...browser.state.cookies], local: [...browser.state.local], session: [...tab.session], events: tab.google() });
+    const storedOrMeasured = JSON.stringify({ cookies: [...browser.state.cookies], local: [...browser.state.local], session: [...tab.session], events: tab.google(), clarity: tab.clarity() });
     for (const value of Object.values(values)) assert.ok(!storedOrMeasured.includes(value), 'draft values must remain outside tracking and persistence');
   }
 });
@@ -523,8 +534,8 @@ test('real client: a sensitive query blocks SDKs but does not cancel contact lin
   }
 });
 
-test('real client: loaded Ads/Clarity withdrawal requests one reload in both documents and gates contact events', () => {
-  for (const [initial, remaining] of [[both, analytics], [both, advertising], [advertising, denied], [analytics, denied]]) {
+test('real client: loaded Ads withdrawal requests one reload in both documents and gates contact events', () => {
+  for (const [initial, remaining] of [[both, analytics], [advertising, denied], [both, denied]]) {
     const browser = sharedBrowser();
     const a = browser.makeTab();
     const b = browser.makeTab();
@@ -683,4 +694,221 @@ test('real client: absent BroadcastChannel uses storage pulses; inaccessible sto
     assert.equal(browser.state.local.size, 0);
     assert.equal(browser.state.broadcastMessages.length, 0);
   }
+});
+
+test('real client: a saved choice initializes Clarity immediately with its effective analytics permission', () => {
+  for (const choices of [denied, analytics, advertising, both]) {
+    const browser = sharedBrowser();
+    browser.setConsent(choices);
+    const tab = browser.makeTab();
+    assert.deepEqual(providerNames(tab), [...(choices.analytics || choices.advertising ? ['google'] : []), 'clarity']);
+    assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(choices.analytics)]);
+    assert.deepEqual(destinations(tab), [choices.analytics && allProviders.ga4Id, choices.advertising && allProviders.adsId].filter(Boolean));
+    assert.equal(pageViews(tab).length, choices.analytics ? 1 : 0);
+    assert.equal(tab.banner.hidden, true);
+    browser.tick();
+    tab.window.fire('pageshow', { persisted: false });
+    tab.rerun();
+    assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(choices.analytics)]);
+    assert.equal(tab.scripts().filter(script => script.dataset.tclProvider === 'clarity').length, 1);
+  }
+});
+
+test('real client: analytics withdrawal synchronizes cookieless Clarity, cleans storage and supports reacceptance without reload', () => {
+  for (const [initial, remaining] of [[analytics, denied], [both, advertising]]) {
+    const browser = sharedBrowser();
+    const a = browser.makeTab();
+    const b = browser.makeTab();
+    a.choose(initial);
+    browser.flush();
+    browser.state.cookies.set('_clck', 'synthetic-client');
+    browser.state.cookies.set('_clsk', 'synthetic-session');
+    for (const tab of [a, b]) {
+      tab.session.set('_cltk', 'synthetic-tab');
+      tab.clickPhone();
+    }
+    a.choose(remaining);
+    browser.flush();
+    for (const tab of [a, b]) {
+      assert.equal(tab.reloads, 0);
+      assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(false), consent.clarityConsent(true), consent.clarityConsent(false)]);
+      assert.equal(tab.window[`ga-disable-${allProviders.ga4Id}`], true);
+      assert.equal(tab.session.has('_cltk'), false);
+      const count = tab.clarity().length;
+      tab.clickPhone();
+      assert.equal(tab.clarity().length, count, 'own contact events stay gated in cookieless mode');
+      assert.equal(contactEvents(tab).length, 1);
+    }
+    assert.equal(browser.state.cookies.has('_clck'), false);
+    assert.equal(browser.state.cookies.has('_clsk'), false);
+    a.choose(initial);
+    browser.flush();
+    browser.tick();
+    for (const tab of [a, b]) {
+      assert.equal(tab.reloads, 0);
+      assert.deepEqual(providerNames(tab), ['clarity', 'google']);
+      assert.deepEqual(destinations(tab), [allProviders.ga4Id, ...(initial.advertising ? [allProviders.adsId] : [])]);
+      assert.equal(pageViews(tab).length, 1);
+      assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(false), consent.clarityConsent(true), consent.clarityConsent(false), consent.clarityConsent(true)]);
+      assert.equal(tab.window[`ga-disable-${allProviders.ga4Id}`], false);
+      tab.clickPhone();
+      assert.equal(contactEvents(tab).length, 2);
+    }
+  }
+});
+
+test('real client: expired, invalid, absent or unreadable consent returns Clarity to denied without reloading', () => {
+  for (const fault of ['invalid', 'missing', 'expired', 'unreadable']) {
+    const browser = sharedBrowser();
+    browser.setConsent(analytics);
+    const tab = browser.makeTab({ providers: analyticsProviders });
+    assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(true)]);
+    if (fault === 'invalid') browser.state.cookies.set(consent.CONSENT_COOKIE, 'not-json');
+    if (fault === 'missing') browser.state.cookies.delete(consent.CONSENT_COOKIE);
+    if (fault === 'expired') browser.setConsent(analytics, Date.now() - consent.CONSENT_MAX_AGE * 1000 - 1);
+    if (fault === 'unreadable') tab.options.cookieReadThrows = true;
+    browser.tick();
+    assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(true), consent.clarityConsent(false)]);
+    assert.equal(tab.window[`ga-disable-${allProviders.ga4Id}`], true);
+    assert.equal(tab.banner.hidden, false);
+    assert.equal(tab.reloads, 0);
+    tab.clickPhone();
+    assert.equal(contactEvents(tab).length, 0);
+    assert.equal(tab.clarity().filter(call => call[0] === 'event').length, 0);
+    assert.equal(tab.scripts().filter(script => script.dataset.tclProvider === 'clarity').length, 1);
+  }
+});
+
+test('real client: blocked cookie writes never grant Clarity and remote grants cannot clear the local guard', () => {
+  for (const fault of [{ cookieWritable: false }, { cookieWriteThrows: true }]) {
+    const browser = sharedBrowser();
+    const tab = browser.makeTab({ providers: analyticsProviders, ...fault });
+    const peer = browser.makeTab({ providers: analyticsProviders });
+    tab.choose(analytics);
+    browser.flush();
+    assert.deepEqual(providerNames(tab), ['clarity']);
+    assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(false)]);
+    assert.deepEqual(tab.google(), []);
+    assert.match(tab.status.textContent, /No hemos podido guardar/);
+    assert.equal(tab.session.get(CONSENT_BLOCK_KEY), '1');
+    peer.choose(analytics);
+    browser.flush();
+    browser.tick();
+    assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(false)]);
+    assert.deepEqual(tab.google(), []);
+    tab.options.cookieWritable = true;
+    tab.options.cookieWriteThrows = false;
+    tab.choose(analytics);
+    assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(false), consent.clarityConsent(true)]);
+    assert.deepEqual(providerNames(tab), ['clarity', 'google']);
+    assert.equal(tab.session.has(CONSENT_BLOCK_KEY), false);
+    assert.equal(tab.reloads, 0);
+  }
+});
+
+test('real client: Clarity synchronization survives channel fallback, blocked local storage and BFCache restoration', () => {
+  for (const options of [{}, { broadcast: false }, { broadcast: false, storageThrows: true }]) {
+    const browser = sharedBrowser();
+    const a = browser.makeTab({ providers: analyticsProviders, ...options });
+    const b = browser.makeTab({ providers: analyticsProviders, ...options });
+    a.choose(analytics);
+    browser.flush();
+    browser.tick();
+    assert.deepEqual(clarityConsents(b), [consent.clarityConsent(false), consent.clarityConsent(true)]);
+    b.window.fire('pagehide', { persisted: true });
+    assert.equal(b.intervals.size, 0);
+    a.reject();
+    browser.flush();
+    assert.deepEqual(clarityConsents(b).at(-1), consent.clarityConsent(true));
+    b.window.fire('pageshow', { persisted: true });
+    b.window.fire('pageshow', { persisted: true });
+    browser.tick();
+    assert.deepEqual(clarityConsents(b), [consent.clarityConsent(false), consent.clarityConsent(true), consent.clarityConsent(false)]);
+    assert.equal(b.window[`ga-disable-${allProviders.ga4Id}`], true);
+    assert.equal(b.reloads, 0);
+    assert.equal(b.intervals.size, 1);
+    assert.deepEqual(providerNames(b), ['clarity', 'google']);
+    assert.equal(browser.state.local.size, 0);
+  }
+});
+
+test('real client: URL safety loss reloads already loaded cookieless Clarity even without a consent change', () => {
+  for (const navigation of ['hashchange', 'popstate']) {
+    const browser = sharedBrowser();
+    const tab = browser.makeTab();
+    assert.deepEqual(providerNames(tab), ['clarity']);
+    assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(false)]);
+    if (navigation === 'hashchange') tab.location.hash = '#private@example.test';
+    else tab.location.search = '?email=private@example.test';
+    tab.window.fire(navigation);
+    assert.equal(tab.reloads, 1);
+    assert.deepEqual(tab.google(), []);
+    tab.clickPhone();
+    browser.tick();
+    tab.window.fire('focus');
+    assert.equal(tab.reloads, 1);
+    assert.equal(tab.clarity().filter(call => call[0] === 'event').length, 0);
+    assert.equal(browser.readConsent(), null);
+  }
+});
+
+test('real client: a failing Clarity API leaves consent controls, Google and unsent form values usable', () => {
+  const browser = sharedBrowser();
+  const tab = browser.makeTab({ editableForm: true, clarityThrows: true });
+  tab.draft.value = 'Consulta pendiente sin enviar';
+  assert.equal(tab.banner.hidden, false);
+  assert.deepEqual(providerNames(tab), [], 'failed denied initialization must not inject Clarity');
+  tab.choose(analytics);
+  assert.equal(browser.readConsent().analytics, true);
+  assert.deepEqual(providerNames(tab), ['google']);
+  assert.deepEqual(destinations(tab), [allProviders.ga4Id]);
+  tab.clickPhone();
+  assert.equal(contactEvents(tab).length, 1);
+  tab.reject();
+  assert.equal(browser.readConsent().analytics, false);
+  assert.equal(tab.window[`ga-disable-${allProviders.ga4Id}`], true);
+  assert.equal(tab.draft.value, 'Consulta pendiente sin enviar');
+  assert.equal(tab.contactFieldset.disabled, false);
+  assert.equal(tab.reloads, 0);
+  assert.equal(tab.banner.hidden, true);
+  browser.tick();
+  assert.deepEqual(providerNames(tab), ['google']);
+});
+
+test('real client: a transient Clarity denial failure retries on synchronization without disturbing Google or a form draft', () => {
+  const browser = sharedBrowser();
+  const tab = browser.makeTab({ editableForm: true });
+  tab.choose(analytics);
+  tab.draft.value = 'Consulta pendiente sin enviar';
+  const originalClarity = tab.window.clarity;
+  let denialAttempts = 0;
+  let sdkPermission = 'granted';
+  tab.window.clarity = Object.assign((...args) => {
+    if (args[0] === 'consentv2') {
+      if (args[1].analytics_Storage === 'denied' && ++denialAttempts === 1) throw new Error('Transient Clarity failure');
+      sdkPermission = args[1].analytics_Storage;
+    }
+    originalClarity(...args);
+  }, { q: originalClarity.q });
+  tab.reject();
+  assert.equal(browser.readConsent().analytics, false);
+  assert.equal(sdkPermission, 'granted', 'the simulated SDK rejected its first denied delivery');
+  assert.equal(denialAttempts, 1);
+  assert.equal(tab.window[`ga-disable-${allProviders.ga4Id}`], true);
+  const googleAfterWithdrawal = plain(tab.google());
+  browser.tick();
+  assert.equal(sdkPermission, 'denied');
+  assert.equal(denialAttempts, 2);
+  assert.deepEqual(clarityConsents(tab), [consent.clarityConsent(false), consent.clarityConsent(true), consent.clarityConsent(false)]);
+  assert.deepEqual(plain(tab.google()), googleAfterWithdrawal, 'retrying Clarity must not repeat Google consent, configs or pageviews');
+  browser.tick();
+  tab.clickPhone();
+  assert.equal(denialAttempts, 2, 'successful denial is not repeated');
+  assert.equal(contactEvents(tab).length, 0);
+  assert.equal(tab.clarity().filter(call => call[0] === 'event').length, 0);
+  assert.deepEqual(providerNames(tab), ['clarity', 'google']);
+  assert.equal(tab.draft.value, 'Consulta pendiente sin enviar');
+  assert.equal(tab.contactFieldset.disabled, false);
+  assert.equal(tab.reloads, 0);
+  assert.equal(tab.banner.hidden, true);
 });

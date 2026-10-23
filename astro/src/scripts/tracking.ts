@@ -21,11 +21,10 @@ function initConsent() {
   if (!root || !configElement || window.__tclConsentReady) return;
   window.__tclConsentReady = true;
   const config = JSON.parse(configElement.textContent || '{}') as TrackingConfig & { pagePath: string; pageUrl: string };
-  // Ads/Clarity do not offer a documented complete shutdown after withdrawal.
-  // Never introduce those contexts on a page with an editable form: GA4 has an
-  // official disable flag, so a remote withdrawal cannot destroy an unsent draft.
+  // Ads still requires a reload after withdrawal and remains excluded from forms.
+  // GA4 can be disabled; Clarity can return to cookieless without losing a draft.
   const hasEditableForm = Boolean(document.querySelector('form:not([data-consent-form])'));
-  const providerConfig: TrackingConfig = hasEditableForm ? { ga4Id: config.ga4Id } : config;
+  const providerConfig: TrackingConfig = hasEditableForm ? { ga4Id: config.ga4Id, clarityId: config.clarityId } : config;
   const providerChoices = (choices: ConsentChoices): ConsentChoices => ({
     analytics: choices.analytics, advertising: !hasEditableForm && choices.advertising,
   });
@@ -83,7 +82,8 @@ function initConsent() {
         const queue: unknown[] = [];
         window.clarity = Object.assign(function () { queue.push(arguments); }, { q: queue });
       }
-      window.clarity(...args);
+      try { window.clarity(...args); return true; }
+      catch { return false; } // Do not acknowledge a failed ConsentV2 call; retry on the next preference sync.
     },
     disableGa4: (id, disabled) => { (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = disabled; },
     load: (provider, id) => {
@@ -147,8 +147,8 @@ function initConsent() {
   const apply = (next: ConsentChoices) => {
     const withdrawn = { analytics: current.analytics && !next.analytics, advertising: current.advertising && !next.advertising };
     current = { ...next };
-    // Gate our events first, notify loaded SDKs, clear possible first-party state,
-    // then reload immediately: denied alone can leave third-party cookieless pings active.
+    // Notify SDKs and clear accessible state. Only Ads withdrawal or the URL
+    // privacy guard require a reload; Clarity stays available without cookies.
     const reload = controller.update(providerChoices(next));
     if (withdrawn.analytics || withdrawn.advertising) clearStorage(withdrawn);
     if (reload && !leaving) {
@@ -186,7 +186,7 @@ function initConsent() {
     if (!persisted) {
       // The necessary failure flag prevents a stale grant from returning after reload.
       saved = null;
-      status.textContent = 'No hemos podido guardar tus preferencias. No se activará la medición opcional. Comprueba que el navegador permita la cookie de preferencias.';
+      status.textContent = 'No hemos podido guardar tus preferencias. No se activarán las cookies opcionales. Clarity seguirá sin cookies. Comprueba que el navegador permita la cookie de preferencias.';
       apply(deniedChoices);
     } else {
       saved = getSaved();

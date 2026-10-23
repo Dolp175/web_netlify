@@ -1,5 +1,7 @@
 # Consentimiento, analítica y seguimiento
 
+> **Actualización 23/10/2026 — Clarity:** el comportamiento vigente es [ConsentV2 con recogida sin cookies](./clarity-cookieless-consentv2.md). Las afirmaciones históricas de este documento sobre bloqueo total antes de aceptar, retirada mediante recarga y exclusión de Clarity en contacto quedan sustituidas por esa nota. Google y la protección de URLs/sincronización conservan sus reglas.
+
 Inventario técnico de la integración de Astro. La revisión legal del 2 de octubre de 2026 se documenta en [legal-audit.md](./legal-audit.md) y en las tres páginas `/legal/`; este inventario no sustituye sus textos. Se han configurado los IDs de GA4, Google Ads y Clarity autorizados por el responsable, sin modificar las cuentas externas ni desplegar el sitio.
 
 **Estado vigente de cuentas y legales: 06/10/2026.** Véase «Configuración externa confirmada — octubre de 2026» al final de este documento y [external-tracking-final-state.md](./external-tracking-final-state.md). Las recomendaciones y resultados anteriores se conservan como historial; los ajustes de cuenta confirmados en esa sección ya no están pendientes. La matriz real Network/Application sigue sin acreditarse.

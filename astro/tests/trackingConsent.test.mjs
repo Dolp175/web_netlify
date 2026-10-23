@@ -33,14 +33,19 @@ function harness(config = configured, overrides = {}) {
 const safeUrls = (href, referrer, knownAnchors = []) => safeTrackingUrls({ href, referrer, knownAnchors, pageUrl: 'https://tucerrajerolocal.com/', pagePath: new URL(href).pathname, knownPaths: [new URL(href).pathname, '/'] });
 const callsOf = (calls, type, command) => calls.filter(call => call.type === type && (command === undefined || call.args[0] === command));
 
-test('first visit, absent/invalid consent and rejection leave every provider inactive', () => {
+test('first visit, absent/invalid consent and rejection load only Clarity with denied storage', () => {
   assert.equal(readConsent('', now), null);
   const { controller, calls } = harness();
   controller.track('contact_phone_click', contactEvent);
   assert.deepEqual(calls, []);
   assert.equal(controller.update(deniedChoices), false);
   controller.track('contact_phone_click', contactEvent);
-  assert.deepEqual(calls, []);
+  assert.deepEqual(calls, [
+    { type: 'clarity', args: ['consentv2', clarityConsent(false)] },
+    { type: 'load', args: ['clarity', configured.clarityId] },
+  ]);
+  assert.equal(controller.update(deniedChoices), false);
+  assert.equal(calls.length, 2, 'unchanged denial neither reloads nor repeats ConsentV2');
   const rejected = createConsent(deniedChoices, now);
   assert.deepEqual(readConsent(encoded(rejected), now), rejected);
   assert.deepEqual({ analytics: rejected.analytics, advertising: rejected.advertising }, deniedChoices);
@@ -102,15 +107,15 @@ test('analytics-only loads GA4 and Clarity once, with no Ads configuration', () 
   assert.deepEqual(callsOf(calls, 'clarity', 'consentv2')[0].args[1], clarityConsent(true));
 });
 
-test('advertising-only checks URL safety without activating GA4, Clarity or paid-landing tags', () => {
+test('advertising-only keeps Clarity cookieless without activating GA4 or paid-landing tags', () => {
   let inspected = 0;
   const { controller, calls } = harness(configured, { urlsAllowed: () => { inspected++; return true; }, paidLanding: () => { inspected++; return true; } });
   controller.update(advertising);
   controller.track('contact_form_success', { ...contactEvent, contact_method: 'form' });
-  assert.deepEqual(callsOf(calls, 'load').map(call => call.args), [['google', configured.adsId]]);
+  assert.deepEqual(callsOf(calls, 'load').map(call => call.args), [['google', configured.adsId], ['clarity', configured.clarityId]]);
   assert.deepEqual(callsOf(calls, 'google', 'config').map(call => call.args[1]), [configured.adsId]);
   assert.equal(callsOf(calls, 'google', 'event').length, 0);
-  assert.equal(callsOf(calls, 'clarity').length, 0);
+  assert.deepEqual(callsOf(calls, 'clarity').map(call => call.args), [['consentv2', clarityConsent(false)]]);
   assert.equal(callsOf(calls, 'disableGa4').length, 0);
   assert.equal(inspected, 1);
 });
@@ -185,16 +190,36 @@ test('full withdrawal notifies providers, disables GA4 and requests reload befor
   assert.equal(calls.length, stoppedAt);
 });
 
-test('partial withdrawal preserves consent mapping but halts tracking until controlled reload', () => {
-  for (const remaining of [analytics, advertising]) {
+test('withdrawing Ads preserves the remaining mapping and halts events until controlled reload', () => {
+  const { controller, calls } = harness();
+  controller.update(both);
+  assert.equal(controller.update(analytics), true);
+  assert.deepEqual(callsOf(calls, 'google', 'consent').at(-1).args[2], googleConsent(analytics));
+  assert.deepEqual(callsOf(calls, 'clarity', 'consentv2').map(call => call.args[1]), [clarityConsent(true)]);
+  const length = calls.length;
+  controller.track('contact_email_click', { ...contactEvent, contact_method: 'email' });
+  assert.equal(calls.length, length);
+});
+
+test('withdrawing only analytics returns Clarity to denied and disables GA4 without reloading', () => {
+  for (const [initial, remaining] of [[analytics, deniedChoices], [both, advertising]]) {
     const { controller, calls } = harness();
-    controller.update(both);
-    assert.equal(controller.update(remaining), true);
+    controller.update(initial);
+    assert.equal(controller.update(remaining), false);
     assert.deepEqual(callsOf(calls, 'google', 'consent').at(-1).args[2], googleConsent(remaining));
-    assert.deepEqual(callsOf(calls, 'clarity', 'consentv2').at(-1).args[1], clarityConsent(remaining.analytics));
+    assert.deepEqual(callsOf(calls, 'disableGa4').at(-1).args, [configured.ga4Id, true]);
+    assert.deepEqual(callsOf(calls, 'clarity', 'consentv2').map(call => call.args[1]), [clarityConsent(true), clarityConsent(false)]);
     const length = calls.length;
-    controller.track('contact_email_click', { ...contactEvent, contact_method: 'email' });
+    controller.track('contact_phone_click', contactEvent);
     assert.equal(calls.length, length);
+    assert.equal(controller.update(initial), false);
+    assert.deepEqual(callsOf(calls, 'disableGa4').at(-1).args, [configured.ga4Id, false]);
+    assert.deepEqual(callsOf(calls, 'clarity', 'consentv2').at(-1).args[1], clarityConsent(true));
+    assert.equal(callsOf(calls, 'load').filter(call => call.args[0] === 'clarity').length, 1);
+    assert.equal(callsOf(calls, 'load').filter(call => call.args[0] === 'google').length, 1);
+    assert.equal(callsOf(calls, 'google', 'event').filter(call => call.args[1] === 'page_view').length, 1);
+    controller.track('contact_phone_click', contactEvent);
+    assert.deepEqual(callsOf(calls, 'clarity', 'event').at(-1).args, ['event', 'contact_phone_click']);
   }
 });
 
@@ -324,10 +349,11 @@ test('the three authorized IDs respect separate category consent and never confi
     controller.update(choices);
     const destinations = callsOf(calls, 'google', 'config').map(call => call.args[1]);
     assert.deepEqual(destinations, [choices.analytics && config.ga4Id, choices.advertising && config.adsId].filter(Boolean));
-    assert.equal(callsOf(calls, 'load').filter(call => call.args[0] === 'clarity').length, choices.analytics ? 1 : 0);
+    assert.equal(callsOf(calls, 'load').filter(call => call.args[0] === 'clarity').length, 1);
+    assert.deepEqual(callsOf(calls, 'clarity', 'consentv2').map(call => call.args[1]), [clarityConsent(choices.analytics)]);
     assert.ok(callsOf(calls, 'google', 'consent').every(call => call.args[2].ad_personalization === 'denied'));
     assert.doesNotMatch(JSON.stringify(calls), /G-G2SV4VB9PJ|GT-/);
-    if (!choices.analytics && !choices.advertising) assert.deepEqual(calls, []);
+    if (!choices.analytics && !choices.advertising) assert.equal(callsOf(calls, 'google').length, 0);
   }
 });
 
@@ -338,7 +364,8 @@ test('an auto-tagged landing only creates a generic Clarity tag after analytics 
     paidLanding: () => isGoogleAdsLanding(landing.search),
   });
   controller.update(deniedChoices);
-  assert.deepEqual(calls, []);
+  assert.deepEqual(callsOf(calls, 'clarity').map(call => call.args), [['consentv2', clarityConsent(false)]]);
+  assert.deepEqual(callsOf(calls, 'load').map(call => call.args), [['clarity', configured.clarityId]]);
   controller.update(analytics);
   controller.track('contact_phone_click', contactEvent);
   assert.deepEqual(callsOf(calls, 'clarity', 'set').map(call => call.args), [['set', 'traffic_source', 'google_ads']]);
@@ -359,4 +386,106 @@ test('shared URL gate blocks every SDK, not just Clarity', () => {
   assert.deepEqual(callsOf(calls, 'clarity', 'set').map(call => call.args), [['set', 'traffic_source', 'google_ads']]);
   assert.equal(paidChecks, 1);
   assert.doesNotMatch(JSON.stringify(calls), /gclid|gbraid|wbraid|utm_campaign/);
+});
+
+test('Clarity consent is queued before its loader and changes only with analytics permission', () => {
+  for (const initial of [deniedChoices, analytics]) {
+    const { controller, calls } = harness({ clarityId: configured.clarityId });
+    controller.update(initial);
+    assert.deepEqual(calls, [
+      { type: 'clarity', args: ['consentv2', clarityConsent(initial.analytics)] },
+      { type: 'load', args: ['clarity', configured.clarityId] },
+    ]);
+    controller.update({ ...initial, advertising: true });
+    controller.update({ ...initial, advertising: false });
+    controller.update(initial);
+    assert.equal(calls.length, 2, 'advertising and unchanged synchronization never update Clarity consent');
+    const opposite = { analytics: !initial.analytics, advertising: false };
+    assert.equal(controller.update(opposite), false);
+    assert.equal(controller.update(initial), false);
+    assert.deepEqual(callsOf(calls, 'clarity', 'consentv2').map(call => call.args[1]), [
+      clarityConsent(initial.analytics), clarityConsent(opposite.analytics), clarityConsent(initial.analytics),
+    ]);
+    assert.equal(callsOf(calls, 'load').length, 1);
+    assert.equal(callsOf(calls, 'google').length, 0);
+  }
+});
+
+test('Clarity cookieless startup followed by analytics permission preserves a single Google pageview', () => {
+  const { controller, calls } = harness();
+  controller.update(deniedChoices);
+  controller.update(analytics);
+  controller.update(deniedChoices);
+  controller.update(analytics);
+  assert.deepEqual(callsOf(calls, 'load').map(call => call.args), [['clarity', configured.clarityId], ['google', configured.ga4Id]]);
+  assert.deepEqual(callsOf(calls, 'google', 'config').map(call => call.args[1]), [configured.ga4Id]);
+  assert.equal(callsOf(calls, 'google', 'event').filter(call => call.args[1] === 'page_view').length, 1);
+  assert.deepEqual(callsOf(calls, 'clarity', 'consentv2').map(call => call.args[1]), [
+    clarityConsent(false), clarityConsent(true), clarityConsent(false), clarityConsent(true),
+  ]);
+});
+
+test('URL safety loss tears down loaded cookieless Clarity even when both choices stay denied', () => {
+  let allowed = true;
+  const { controller, calls } = harness(configured, { urlsAllowed: () => allowed });
+  controller.update(deniedChoices);
+  assert.deepEqual(callsOf(calls, 'load').map(call => call.args), [['clarity', configured.clarityId]]);
+  allowed = false;
+  assert.equal(controller.update(deniedChoices), true);
+  assert.equal(callsOf(calls, 'google').length, 0);
+  assert.equal(callsOf(calls, 'clarity', 'event').length, 0);
+  const count = calls.length;
+  allowed = true;
+  assert.equal(controller.update(analytics), true, 'unsafe loaded SDK remains stopped until navigation');
+  controller.track('contact_phone_click', contactEvent);
+  assert.equal(calls.length, count);
+});
+
+test('initially unsafe denied context loads Clarity only after URL eligibility is restored', () => {
+  let allowed = false;
+  const { controller, calls } = harness(configured, { urlsAllowed: () => allowed });
+  assert.equal(controller.update(deniedChoices), false);
+  assert.deepEqual(calls, []);
+  allowed = true;
+  assert.equal(controller.update(deniedChoices), false);
+  assert.deepEqual(calls, [
+    { type: 'clarity', args: ['consentv2', clarityConsent(false)] },
+    { type: 'load', args: ['clarity', configured.clarityId] },
+  ]);
+});
+
+test('a failed Clarity denial is retried on the next unchanged update and acknowledged only after success', () => {
+  const calls = [];
+  let sdkPermission = 'denied';
+  let denialAttempts = 0;
+  const controller = createProviderController(configured, {
+    google: (...args) => { calls.push({ type: 'google', args }); },
+    load: (...args) => { calls.push({ type: 'load', args }); },
+    disableGa4: (...args) => { calls.push({ type: 'disableGa4', args }); },
+    clarity: (...args) => {
+      calls.push({ type: 'clarity', args });
+      if (args[0] === 'consentv2') {
+        if (args[1].analytics_Storage === 'denied' && ++denialAttempts === 1) return false;
+        sdkPermission = args[1].analytics_Storage;
+      }
+      return true;
+    },
+  }, { pagePath: '/', pageUrl: 'https://tucerrajerolocal.com/', urlsAllowed: () => true, paidLanding: () => false });
+  controller.update(analytics);
+  assert.equal(sdkPermission, 'granted');
+  assert.equal(controller.update(deniedChoices), false);
+  assert.equal(sdkPermission, 'granted');
+  const googleAfterWithdrawal = callsOf(calls, 'google');
+  const disabledAfterWithdrawal = callsOf(calls, 'disableGa4');
+  const count = calls.length;
+  controller.track('contact_phone_click', contactEvent);
+  assert.equal(calls.length, count, 'own events are gated immediately even while the denial awaits retry');
+  assert.equal(controller.update(deniedChoices), false);
+  assert.equal(sdkPermission, 'denied');
+  assert.equal(denialAttempts, 2);
+  assert.deepEqual(callsOf(calls, 'google'), googleAfterWithdrawal);
+  assert.deepEqual(callsOf(calls, 'disableGa4'), disabledAfterWithdrawal);
+  assert.equal(controller.update(deniedChoices), false);
+  assert.equal(denialAttempts, 2);
+  assert.deepEqual(callsOf(calls, 'load').map(call => call.args), [['google', configured.ga4Id], ['clarity', configured.clarityId]]);
 });

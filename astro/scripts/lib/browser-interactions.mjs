@@ -4,6 +4,8 @@ import { access, readFile, writeFile } from 'node:fs/promises';
 import https from 'node:https';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { CONSENT_MAX_AGE, createConsent } from '../../src/lib/tracking/consent.ts';
+import { assertClarityState, assertOnlyClarity, clarityFixtureScript, clarityState, googleRequests, runClarityBrowserScenarios, sdkRequests } from './clarity-browser.mjs';
 
 const origin = 'https://tucerrajerolocal.com';
 const viewports = [[1440, 900], [1920, 1080], [1024, 768], [768, 1024], [390, 844], [320, 568]];
@@ -21,19 +23,29 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
   const failures = [];
   const screenshots = [];
 
-  async function scenario(name, width, height, run, touch = false) {
+  async function scenario(name, width, height, run, touch = false, options = {}) {
     const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', hasTouch: touch });
     const providers = [];
     const clicks = [];
     const errors = [];
+    const consoleErrors = [];
     let page;
     try {
       await context.route('**/*', async route => {
         const url = new URL(route.request().url());
         // Production hostname stays in the browser for Secure cookies. Every byte comes from loopback.
         if (url.hostname !== 'tucerrajerolocal.com' || route.request().method() !== 'GET') {
-          providers.push({ url: url.href, method: route.request().method() });
-          if (url.hostname === 'www.googletagmanager.com' || url.hostname === 'www.clarity.ms') {
+          const request = { url: url.href, method: route.request().method() };
+          providers.push(request);
+          if (url.hostname === 'www.clarity.ms' && url.pathname.startsWith('/tag/')) {
+            if (options.blockClarity) return route.abort('blockedbyclient');
+            return route.fulfill({ status: 200, contentType: 'application/javascript', body: clarityFixtureScript });
+          }
+          if (url.hostname === 'www.clarity.ms' && url.pathname === '/collect') {
+            request.body = JSON.parse(route.request().postData());
+            return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': origin }, body: '' });
+          }
+          if (url.hostname === 'www.googletagmanager.com') {
             return route.fulfill({ status: 200, contentType: 'application/javascript', body: '/* Test transport: SDK intentionally not executed. */' });
           }
           return route.abort();
@@ -51,6 +63,18 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
       });
       await context.exposeBinding('recordContactClick', (_source, event) => clicks.push(event));
       await context.addInitScript(() => {
+        // Observe the queue synchronously at insertion, before an async tag can run.
+        // This catches code that appends the script before setting default consent.
+        window.__clarityInsertionQueues = [];
+        const originalAppend = Element.prototype.append;
+        Element.prototype.append = function (...nodes) {
+          for (const node of nodes) {
+            if (node instanceof HTMLScriptElement && node.dataset.tclProvider === 'clarity') {
+              window.__clarityInsertionQueues.push(Array.from(window.clarity?.q ?? [], entry => Array.from(entry)));
+            }
+          }
+          return Reflect.apply(originalAppend, this, nodes);
+        };
         window.auditLayoutShift = 0;
         new PerformanceObserver(list => {
           for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.auditLayoutShift += entry.value;
@@ -67,16 +91,25 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
       });
       page = await context.newPage();
       page.on('pageerror', error => errors.push(error.message));
+      page.on('console', message => { if (message.type() === 'error') consoleErrors.push({ text: message.text(), url: message.location().url }); });
       assert.equal((await context.cookies()).length, 0, 'Every scenario starts without cookies');
-      await page.goto(origin, { waitUntil: 'load' });
+      if (options.storedConsent) {
+        await context.addCookies([{ name: 'tcl_consent', value: encodeURIComponent(JSON.stringify(createConsent(options.storedConsent))), url: origin, secure: true, sameSite: 'Lax', expires: Date.now() / 1000 + CONSENT_MAX_AGE }]);
+      }
+      await page.goto(origin + (options.initialPath ?? ''), { waitUntil: 'load' });
       await page.waitForFunction(() => window.__tclConsentReady === true);
       await frames(page);
-      assert.deepEqual(await page.evaluate(() => ({ cookie: document.cookie, local: Object.keys(localStorage), session: Object.keys(sessionStorage) })), { cookie: '', local: [], session: [] }, 'No residual consent state');
-      assert.equal(providers.length, 0, 'No SDK or external request before consent');
-      await run({ page, context, providers, clicks, touch });
+      assert.deepEqual(await page.evaluate(() => ({ local: Object.keys(localStorage), session: Object.keys(sessionStorage) })), { local: [], session: [] }, 'No residual storage state');
+      if (!options.storedConsent) assert.equal(await page.evaluate(() => document.cookie), '', 'No cookie before a choice');
+      if (options.allowClarity !== false && !options.blockClarity) {
+        await page.waitForFunction(() => Boolean(window.__clarityFixture));
+        await assertClarityState(page, context, options.storedConsent?.analytics ?? false);
+      }
+      if (!options.storedConsent?.analytics && !options.storedConsent?.advertising) assertOnlyClarity(providers, 'Clarity loads denied; Google and other providers stay blocked');
+      await run({ page, context, providers, clicks, touch, consoleErrors });
       assert.deepEqual(errors, [], 'No uncaught browser exceptions');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'No horizontal overflow');
-      rows.push({ name, width, height, touch, result: 'PASS' });
+      rows.push({ name, width, height, touch, result: 'PASS', ...(name.startsWith('clarity-') ? { clarityFixture: await clarityState(page), providerRequests: providers, consoleErrors } : {}) });
     } catch (error) {
       const screenshot = `${name}-${width}-failure.png`.replaceAll(/[^a-zA-Z0-9.-]/g, '-');
       await page?.screenshot({ path: path.join(evidence, screenshot) }).catch(() => {});
@@ -169,7 +202,7 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
               page.waitForURL(origin + href, { waitUntil: 'load' }),
               physicalClick(page, first, false, false),
             ]);
-            assert.equal(providers.length, 0);
+            assertOnlyClarity(providers);
           });
         }
         for (const contact of ['phone', 'whatsapp']) {
@@ -209,7 +242,7 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
         await page.goto(origin + '/servicios/apertura_de_puerta', { waitUntil: 'load' });
         await bannerVisible(page, true);
         await bannerReservation(page);
-        assert.equal(providers.length, 0);
+        assertOnlyClarity(providers);
       });
       for (const choice of ['reject', 'accept', 'configure']) {
         await scenario(`consent-${choice}`, width, height, async ({ page, context, providers, clicks }) => {
@@ -237,9 +270,10 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
           const record = JSON.parse(decodeURIComponent(cookie.value));
           assert.equal(record.analytics, choice !== 'reject');
           assert.equal(record.advertising, choice === 'accept');
-          const sdkURLs = providers.map(request => request.url);
+          const sdkURLs = sdkRequests(providers).map(request => request.url);
           assert.equal(sdkURLs.some(url => url.includes('G-7Z7DRY8V01')), choice !== 'reject');
-          assert.equal(sdkURLs.some(url => url.includes('yreuixuypu')), choice !== 'reject');
+          assert.equal(sdkURLs.some(url => url.includes('yreuixuypu')), true, 'Clarity already loaded before this choice');
+          await assertClarityState(page, context, choice !== 'reject');
           const configurations = await page.evaluate(() => (window.dataLayer ?? []).map(entry => Array.from(entry)).filter(entry => entry[0] === 'config').map(entry => entry[1]));
           assert.equal(configurations.includes('AW-11297998145'), choice === 'accept', 'Ads shares the Google SDK; assert its config, not a second loader');
           assert.equal(new Set(sdkURLs).size, sdkURLs.length, 'SDK loads once per document');
@@ -292,7 +326,8 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
       await physicalClick(page, page.locator('[data-consent-banner] [data-consent-action="configure"]'));
       await page.locator('#consent-advertising').check();
       await physicalClick(page, page.locator('[data-consent-action="save"]'));
-      assert.deepEqual(providers.map(item => item.url), ['https://www.googletagmanager.com/gtag/js?id=AW-11297998145']);
+      assert.deepEqual(googleRequests(providers).map(item => item.url), ['https://www.googletagmanager.com/gtag/js?id=AW-11297998145']);
+      await assertClarityState(page, context, false);
       const reopen = page.locator('footer [data-consent-action="configure"]');
       await position(page, reopen);
       await physicalClick(page, reopen);
@@ -304,7 +339,9 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
       const saved = JSON.parse(decodeURIComponent((await context.cookies()).find(cookie => cookie.name === 'tcl_consent').value));
       assert.equal(saved.advertising, false);
       assert.equal(saved.analytics, false);
-      assert.equal(await page.locator('script[data-tcl-provider]').count(), 0, 'Withdrawal must not reload providers');
+      assert.equal(await page.locator('script[data-tcl-provider="google"]').count(), 0, 'Ads withdrawal must not reload Google');
+      assert.equal(await page.locator('script[data-tcl-provider="clarity"]').count(), 1, 'Clarity restarts cookieless after the Ads-required reload');
+      await assertClarityState(page, context, false);
     });
     for (const [width, height] of [[1440, 900], [390, 844], [320, 568]]) {
       await scenario('keyboard', width, height, async ({ page }) => {
@@ -412,11 +449,13 @@ export async function runBrowserInteractions({ tlsPort, cert, evidence }) {
           assert.equal(await page.locator('#contact-errors').isVisible(), true, 'Existing client validation remains active');
           assert.equal(await page.locator('#contact-errors').evaluate(node => node === document.activeElement), true);
         }
-        assert.equal(providers.length, 0, 'No provider/form request is made in either fallback or invalid-submit flow');
+        assertOnlyClarity(providers, 'Only cookieless Clarity runs; no Google or form request in fallback or invalid-submit flow');
       });
     }
+    assert.equal(rows.length, 108, 'Preserve the existing navigation/contact/consent browser matrix');
+    await runClarityBrowserScenarios({ scenario, physicalClick, position, frames, bannerVisible });
     const exercisedViewports = [...new Map(rows.map(({ width, height }) => [`${width}x${height}`, [width, height]])).values()];
-    const result = { result: failures.length ? 'FAIL' : 'PASS', browser: browser.version(), cases: rows.length, passed: rows.length - failures.length, failures, viewports: exercisedViewports, screenshots, externalNetwork: 'All intercepted; SDK responses empty, contact handlers prevented only after observation; no form submission.' };
+    const result = { result: failures.length ? 'FAIL' : 'PASS', browser: browser.version(), cases: rows.length, passed: rows.length - failures.length, failures, viewports: exercisedViewports, screenshots, externalNetwork: 'All intercepted. Clarity uses a local contract fixture (not the Microsoft SDK); Google SDK responses are empty. Mock /collect payloads are local evidence only. Contact handlers prevented only after observation; no form submission.', clarityEvidence: 'Local API-contract simulation only; does not verify Microsoft project settings, remote SDK execution, or ingestion.' };
     await writeFile(path.join(evidence, 'browser-summary.json'), JSON.stringify(result, null, 2));
     assert.equal(failures.length, 0, failures.join('\n'));
     return result;

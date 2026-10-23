@@ -151,15 +151,15 @@ test('quality gate: reconoce noindex con nombre de meta en mayúsculas igual que
 test('quality gate: verifica fechas propias de las tres páginas legales en el HTML renderizado', async t => {
   const directory = await fixture(t, [
     ['/legal/aviso_legal', page('/legal/aviso_legal', { body: '<time datetime="2026-10-02">2 de octubre de 2026</time>' })],
-    ['/legal/politica_privacidad', page('/legal/politica_privacidad', { body: '<time datetime="2026-10-06">6 de octubre de 2026</time>' })],
-    ['/legal/politica_cookies', page('/legal/politica_cookies', { body: '<time datetime="2026-10-06">6 de octubre de 2026</time>' })],
+    ['/legal/politica_privacidad', page('/legal/politica_privacidad', { body: '<time datetime="2026-10-23">23 de octubre de 2026</time>' })],
+    ['/legal/politica_cookies', page('/legal/politica_cookies', { body: '<time datetime="2026-10-23">23 de octubre de 2026</time>' })],
   ]);
   assert.deepEqual(await validateBuiltSite(directory), { pages: 3, sitemapUrls: 3 });
 });
 
 test('quality gate: rechaza volver a compartir la fecha antigua o cambiar la del Aviso Legal', async t => {
   const directory = await fixture(t, [
-    ['/legal/aviso_legal', page('/legal/aviso_legal', { body: '<time datetime="2026-10-06">6 de octubre de 2026</time>' })],
+    ['/legal/aviso_legal', page('/legal/aviso_legal', { body: '<time datetime="2026-10-23">23 de octubre de 2026</time>' })],
     ['/legal/politica_privacidad', page('/legal/politica_privacidad', { body: '<time datetime="2026-10-02">2 de octubre de 2026</time>' })],
     ['/legal/politica_cookies', page('/legal/politica_cookies', { body: '<time datetime="2026-10-02">2 de octubre de 2026</time>' })],
   ]);
@@ -173,12 +173,12 @@ test('quality gate: rechaza volver a compartir la fecha antigua o cambiar la del
 
 test('quality gate: rechaza fecha legal ausente, duplicada o incoherente entre texto y datetime', async t => {
   const route = '/legal/politica_privacidad';
-  const valid = '<time datetime="2026-10-06">6 de octubre de 2026</time>';
+  const valid = '<time datetime="2026-10-23">23 de octubre de 2026</time>';
   const directory = await fixture(t, [[route, page(route, { body: valid })]]);
   for (const body of [
     '', valid + valid,
-    '<time datetime="2026-10-02">6 de octubre de 2026</time>',
-    '<time datetime="2026-10-06">2 de octubre de 2026</time>',
+    '<time datetime="2026-10-02">23 de octubre de 2026</time>',
+    '<time datetime="2026-10-23">2 de octubre de 2026</time>',
   ]) {
     await writePage(directory, route, page(route, { body }));
     await assert.rejects(validateBuiltSite(directory), /Fecha legal incorrecta/);

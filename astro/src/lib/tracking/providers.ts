@@ -4,7 +4,7 @@ import type { ContactEventName, ContactEventPayload } from './events.ts';
 
 export interface ProviderPort {
   google: (...args: unknown[]) => void;
-  clarity: (...args: unknown[]) => void;
+  clarity: (...args: unknown[]) => boolean | void;
   load: (provider: 'google' | 'clarity', id: string) => void;
   disableGa4: (id: string, disabled: boolean) => void;
 }
@@ -15,21 +15,43 @@ export function createProviderController(config: TrackingConfig, port: ProviderP
   let current: ConsentChoices = { ...deniedChoices };
   let googleLoaded = false;
   let clarityLoaded = false;
+  let clarityAnalytics: boolean | undefined;
+  let clarityPaidTagged = false;
   let ga4Configured = false;
   let adsConfigured = false;
   let stopped = false;
 
   const google = (...args: unknown[]) => port.google(...args);
+  const updateClarity = (choices: ConsentChoices) => {
+    if (!config.clarityId) return;
+    if (clarityAnalytics !== choices.analytics) {
+      if (port.clarity('consentv2', clarityConsent(choices.analytics)) === false) return;
+      clarityAnalytics = choices.analytics;
+    }
+    // Existing custom attribution/events still require analytics permission.
+    if (choices.analytics && !clarityPaidTagged && context.paidLanding()) {
+      port.clarity('set', 'traffic_source', 'google_ads');
+      clarityPaidTagged = true;
+    }
+    if (!clarityLoaded) {
+      clarityLoaded = true;
+      port.load('clarity', config.clarityId);
+    }
+  };
   const update = (requested: ConsentChoices): boolean => {
     // A saved grant never bypasses the URL gate. No native SDK gets a chance to
     // capture unknown parameters from either the landing or its referrer.
-    const choices = context.urlsAllowed() ? requested : deniedChoices;
+    const urlsAllowed = context.urlsAllowed();
+    const choices = urlsAllowed ? requested : deniedChoices;
     if (stopped) return true;
-    if (sameChoices(current, choices)) return false;
-    // GA4 has a documented disable flag. Ads and Clarity can keep sending without
-    // cookies after denied, so their loaded contexts still require navigation.
-    const withdrawing = (current.analytics && !choices.analytics && clarityLoaded) ||
+    // Clarity may stay cookieless after withdrawal, but must never keep collecting
+    // an unsafe URL. Check this even when both choices were already denied.
+    const withdrawing = (!urlsAllowed && clarityLoaded) ||
       (current.advertising && !choices.advertising && adsConfigured);
+    if (!withdrawing && sameChoices(current, choices)) {
+      if (urlsAllowed) updateClarity(choices);
+      return false;
+    }
     if (ga4Configured && config.ga4Id && current.analytics !== choices.analytics) {
       port.disableGa4(config.ga4Id, !choices.analytics);
     }
@@ -38,7 +60,11 @@ export function createProviderController(config: TrackingConfig, port: ProviderP
       stopped = true;
       if (config.ga4Id) port.disableGa4(config.ga4Id, true);
       if (googleLoaded) google('consent', 'update', googleConsent(choices));
-      if (clarityLoaded) port.clarity('consentv2', clarityConsent(choices.analytics));
+      if (clarityLoaded && clarityAnalytics !== choices.analytics) {
+        if (port.clarity('consentv2', clarityConsent(choices.analytics)) !== false) {
+          clarityAnalytics = choices.analytics;
+        }
+      }
       return true;
     }
 
@@ -74,12 +100,7 @@ export function createProviderController(config: TrackingConfig, port: ProviderP
       google('config', ads, privacy);
       // No labels, monetary values, remarketing audiences or invented conversions.
     }
-    if (choices.analytics && config.clarityId && !clarityLoaded) {
-      clarityLoaded = true;
-      port.clarity('consentv2', clarityConsent(true));
-      if (context.paidLanding()) port.clarity('set', 'traffic_source', 'google_ads');
-      port.load('clarity', config.clarityId);
-    }
+    if (urlsAllowed) updateClarity(choices);
     return false;
   };
 

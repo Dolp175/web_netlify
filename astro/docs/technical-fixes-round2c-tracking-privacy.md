@@ -1,5 +1,7 @@
 # Segunda ronda técnica C — F06 y F07
 
+> **Actualización 23/10/2026 — Clarity:** el comportamiento vigente es [ConsentV2 con recogida sin cookies](./clarity-cookieless-consentv2.md). Las afirmaciones históricas de este documento sobre bloqueo total antes de aceptar, retirada mediante recarga y exclusión de Clarity en contacto quedan sustituidas por esa nota. Google y la protección de URLs/sincronización conservan sus reglas.
+
 Fecha de investigación: **04/10/2026**. Alcance: privacidad del contexto URL y sincronización del consentimiento. Sin despliegue, dependencias nuevas ni cambios de cuentas externas. F01, F02, F16 y F21 quedan fuera.
 
 ## Auditoría previa y baseline

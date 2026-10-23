@@ -1,5 +1,7 @@
 # Estado final de cuentas externas, privacidad y legales
 
+> **Actualización 23/10/2026 — Clarity:** el comportamiento vigente es [ConsentV2 con recogida sin cookies](./clarity-cookieless-consentv2.md). Las afirmaciones históricas de este documento sobre bloqueo total antes de aceptar, retirada mediante recarga y exclusión de Clarity en contacto quedan sustituidas por esa nota. Google y la protección de URLs/sincronización conservan sus reglas.
+
 Fecha: **6 de octubre de 2026**. Alcance: incorporar las confirmaciones del titular, contrastar fuentes oficiales y actualizar únicamente políticas/documentación. No se realiza deploy, commit, tag ni preparación de un nuevo release candidate.
 
 Se leyeron `AGENTS.md`, checklist pre-release, inventario de tracking, auditoría legal, ronda F06/F07, las tres páginas legales y la implementación de consentimiento, proveedores, sincronización, eventos y contacto. Antes de editar se guardaron hashes de **340 archivos no derivados**, Git y una copia de los **82 archivos públicos**.

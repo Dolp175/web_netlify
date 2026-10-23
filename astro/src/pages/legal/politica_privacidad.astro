@@ -15,7 +15,7 @@ const sections = [
 ---
 <LegalLayout title="Política de privacidad Tu Cerrajero Local" description="Política de privacidad de Tu Cerrajero Local en Madrid."
   heading="Política de privacidad" path="/legal/politica_privacidad"
-  lastUpdated={{ date: '2026-10-06', label: '6 de octubre de 2026' }}
+  lastUpdated={{ date: '2026-10-23', label: '23 de octubre de 2026' }}
   intro="Cómo utilizamos los datos cuando contactas con nosotros, solicitas un servicio o autorizas la medición de la web." {sections}>
   <section id="responsable">
     <h2>Responsable del tratamiento</h2>
@@ -27,7 +27,7 @@ const sections = [
     <p>Al utilizar el <a href="/presupuesto/contacto#contact-form">formulario</a> recibimos tu nombre, el mensaje y el teléfono o email que facilites. Necesitamos el nombre, la consulta y al menos una forma de responderte. Sin esa información no podemos tramitarla mediante el formulario. No admite archivos adjuntos.</p>
     <p>Por teléfono, email o WhatsApp podemos recibir, además, la dirección del servicio, fotografías de la puerta o cerradura y la información que nos comuniques para atenderte. Facilita solo lo necesario y evita incluir documentos de identidad, datos sensibles o imágenes de personas que no hagan falta.</p>
     <p>Si una administración de fincas nos facilita un contacto para coordinar un trabajo, recibimos su nombre, teléfono o email y los datos de la incidencia. Al contactar con esa persona le indicamos de dónde procede la solicitud y para qué necesitamos sus datos.</p>
-    <p>Los servicios de alojamiento y comunicación pueden recibir datos técnicos de conexión, como la IP, fecha, navegador y solicitudes necesarias para entregar la página o el mensaje. La medición opcional se trata por separado y depende de tu elección de cookies.</p>
+    <p>Los servicios de alojamiento y comunicación pueden recibir datos técnicos de conexión, como la IP, fecha, navegador y solicitudes necesarias para entregar la página o el mensaje. La medición se explica por separado, distinguiendo el modo sin cookies de Clarity y los usos sujetos a tu elección.</p>
   </section>
   <section id="finalidades">
     <h2>Para qué utilizamos los datos y con qué base jurídica</h2>
@@ -45,7 +45,7 @@ const sections = [
       <dt>Gestionar reclamaciones y responsabilidades</dt>
       <dd>Conservamos la información necesaria para atender reclamaciones y defender nuestros derechos, por interés legítimo (artículo 6.1.f), y la que deba mantenerse por obligación legal (artículo 6.1.c). No supone seguir utilizándola para otras finalidades.</dd>
       <dt>Medir el uso de la web y la publicidad</dt>
-      <dd>Solo con tu consentimiento para la categoría correspondiente (artículo 6.1.a y artículo 22.2 de la LSSI-CE), como se explica a continuación. Puedes retirarlo sin que afecte a la atención de tu consulta o servicio.</dd>
+      <dd>Google Analytics, Google Ads y las cookies analíticas de Clarity se activan solo con tu consentimiento para la categoría correspondiente (artículo 6.1.a y artículo 22.2 de la LSSI-CE). Clarity también recoge datos limitados sin cookies, como se explica a continuación. Retirar el consentimiento no afecta a la atención de tu consulta o servicio.</dd>
     </dl>
     <p>Utilizamos los datos de la consulta para responderte o preparar un presupuesto, sin marketing, creación de perfiles ni reutilización comercial para otras finalidades. Tampoco tomamos decisiones exclusivamente automatizadas que produzcan efectos jurídicos o similares sobre ti.</p>
   </section>
@@ -54,13 +54,13 @@ const sections = [
     <h3>Google Analytics 4 y Microsoft Clarity: Analítica</h3>
     <p>Si aceptas Analítica, Google Analytics 4 mide visitas, desplazamientos por la página, clics en enlaces externos y acciones de contacto. Microsoft Clarity permite revisar grabaciones de interacción con la página y mapas de clics y desplazamientos para detectar dificultades de uso. Estas grabaciones no son grabaciones de tu cámara ni de tus llamadas.</p>
     <p>Registramos clics en teléfono, WhatsApp y email, así como el inicio, envío confirmado o error técnico del formulario. Los eventos propios indican la página, posición del enlace, canal y contexto del servicio; no incluyen el nombre, teléfono, email o mensaje que escribas. No medimos una llamada atendida o un trabajo contratado por el mero hecho de pulsar un enlace.</p>
-    <p>Clarity utiliza el enmascaramiento Equilibrado, que oculta contenido considerado sensible, como números y direcciones de email; no oculta todo el texto. Los campos del formulario tienen además protección explícita, aunque Clarity no se carga en la página de contacto. No utilizamos <code>clarity.identify</code>, User-ID ni Google Signals.</p>
+    <p>Clarity utiliza el enmascaramiento Equilibrado, que oculta contenido considerado sensible, como números y direcciones de email; no oculta todo el texto. Los campos del formulario tienen además protección explícita, también en la página de contacto. No utilizamos <code>clarity.identify</code>, User-ID ni Google Signals.</p>
     <p>La recogida de datos proporcionados por usuarios está desactivada tanto en Analytics como en la etiqueta de Google, incluida la detección automática de email, teléfono, nombre y dirección. Tampoco enviamos esos datos transformados mediante hash. Está activada la ocultación de emails y parámetros sensibles de URL en GA4 como protección adicional, no como garantía de anonimato.</p>
     <p>Estos proveedores pueden tratar identificadores seudónimos y datos del navegador, dispositivo, conexión y navegación. La configuración de Analytics permite recoger información de ubicación y dispositivo, pero no solicita geolocalización precisa por GPS. La medición se limita a este dominio: no enlazamos la sesión con otros proyectos.</p>
     <h3>Google Ads: Medición publicitaria</h3>
     <p>Si aceptas Medición publicitaria, se activa la etiqueta de Google Ads para atribuir visitas a la publicidad y permitir su medición. La personalización de anuncios permanece denegada y no hemos implementado remarketing, conversiones mejoradas ni envío de datos del formulario a Google Ads. La integración actual no envía eventos de conversión específicos de Ads.</p>
-    <p>La URL de llegada puede contener identificadores publicitarios, como <code>gclid</code>. Nuestra aplicación no copia su valor bruto a eventos, etiquetas, cookies o almacenamiento propios. Los proveedores autorizados pueden recoger el contexto nativo de la URL para atribuir la visita, según la configuración y el consentimiento. Un identificador en la URL no es una cookie.</p>
-    <p>Ninguno de estos tres proveedores se carga antes de aceptar su categoría. Rechazar o no decidir mantiene bloqueada su carga; navegar o hacer scroll no concede permiso. En las páginas con formulario no cargamos Google Ads ni Clarity, incluso con consentimiento, para poder detener la medición sin recargar ni perder el texto sin enviar. Puedes cambiar tu elección desde «Configurar cookies», al pie de cualquier página. Consulta el inventario y la retirada en la <a href="/legal/politica_cookies">política de cookies</a>.</p>
+    <p>La URL de llegada puede contener identificadores publicitarios, como <code>gclid</code>. Nuestra aplicación no copia su valor bruto a eventos, etiquetas, cookies o almacenamiento propios. Google puede recoger el contexto nativo de la URL tras el consentimiento correspondiente. Clarity puede recogerlo también en modo sin cookies. Un identificador en la URL no es una cookie.</p>
+    <p>Google Analytics y Google Ads no se cargan antes de aceptar su categoría. Clarity se carga desde el inicio: sin permiso analítico recoge datos limitados sin cookies, con un identificador por página que no mantiene una sesión entre páginas. Al aceptar Analítica puede utilizar cookies; al revocar vuelve al modo sin cookies. Su almacenamiento publicitario permanece denegado. Navegar o hacer scroll no concede permiso. En las páginas con formulario no cargamos Google Ads y conservamos el texto sin enviar al cambiar las preferencias. Puedes cambiar tu elección desde «Configurar cookies», al pie de cualquier página. Consulta el inventario y la retirada en la <a href="/legal/politica_cookies">política de cookies</a>.</p>
   </section>
   <section id="proveedores">
     <h2>Proveedores, destinatarios y transferencias</h2>

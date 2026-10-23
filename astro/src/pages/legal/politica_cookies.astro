@@ -14,8 +14,8 @@ const sections = [
 ---
 <LegalLayout title="Política de cookies Tu Cerrajero Local" description="Política de cookies de Tu Cerrajero Local en Madrid."
   heading="Política de cookies" path="/legal/politica_cookies"
-  lastUpdated={{ date: '2026-10-06', label: '6 de octubre de 2026' }}
-  intro="Tú eliges si permites la analítica y la medición publicitaria. Rechazarlas no impide consultar la web ni contactar con nosotros." {sections}>
+  lastUpdated={{ date: '2026-10-23', label: '23 de octubre de 2026' }}
+  intro="Tú eliges si permites cookies de analítica y medición publicitaria. Clarity también recoge datos limitados sin cookies. Rechazarlas no impide contactar." {sections}>
   <section id="tecnologias">
     <h2>Qué son las cookies y tecnologías similares</h2>
     <p>Las cookies son pequeños datos que un sitio guarda en el navegador y puede leer en visitas posteriores. El almacenamiento local conserva información en el dispositivo; el de sesión se limita normalmente a una pestaña. Pueden servir para recordar una preferencia o asociar visitas e interacciones.</p>
@@ -24,7 +24,7 @@ const sections = [
   <section id="eleccion">
     <h2>Elige qué permites</h2>
     <p>En la primera visita, el aviso ofrece <strong>Aceptar todas</strong>, <strong>Rechazar no necesarias</strong> y <strong>Configurar</strong>. Aceptar y rechazar tienen el mismo nivel de visibilidad. Las categorías opcionales están desactivadas por defecto y puedes elegirlas por separado.</p>
-    <p>Antes de tu elección, y si rechazas las categorías opcionales, no cargamos Google Analytics 4, Microsoft Clarity ni Google Ads. Tampoco enviamos mediciones sin cookies a esos proveedores. Cerrar el panel sin guardar, continuar navegando o hacer scroll no equivale a consentir.</p>
+    <p>Antes de tu elección, y si rechazas las categorías opcionales, no cargamos Google Analytics 4 ni Google Ads. Microsoft Clarity se carga en modo sin cookies y recoge datos limitados de uso de la página. Cerrar el panel sin guardar, continuar navegando o hacer scroll no equivale a consentir.</p>
     <button class="legal-preferences" type="button" data-consent-action="configure" aria-haspopup="dialog" aria-controls="consent-preferences">Configurar cookies</button>
     <noscript><p>Con JavaScript desactivado no se cargan los proveedores de medición. Para utilizar el panel de preferencias necesitas activarlo.</p></noscript>
   </section>
@@ -32,10 +32,10 @@ const sections = [
     <h2>Las tres categorías de esta web</h2>
     <h3>Necesarias · Siempre activas</h3>
     <p>Permiten recordar tu decisión, comunicar sus cambios entre pestañas y evitar que se reactive una autorización antigua si falla el guardado. Se utilizan para estas funciones solicitadas, sin finalidad analítica o publicitaria, y no requieren consentimiento de cookies. No incluyen un permiso general para cualquier tercero.</p>
-    <h3>Analítica · Solo si la aceptas</h3>
-    <p><strong>Google Analytics 4</strong> mide visitas, desplazamientos, clics en enlaces externos y acciones de contacto. <strong>Microsoft Clarity</strong> analiza el uso de la página mediante grabaciones de interacción y mapas de clics y desplazamientos, con enmascaramiento Equilibrado. Los valores del formulario no se incluyen en nuestros eventos y Clarity no se carga en contacto. No usamos Google Signals, User-ID ni <code>clarity.identify</code>.</p>
+    <h3>Cookies analíticas · Solo si las aceptas</h3>
+    <p><strong>Google Analytics 4</strong> mide visitas, desplazamientos, clics en enlaces externos y acciones de contacto. <strong>Microsoft Clarity</strong> analiza el uso de la página mediante grabaciones de interacción y mapas de clics y desplazamientos, con enmascaramiento Equilibrado. Sin aceptar Analítica, Clarity funciona sin cookies y no mantiene una sesión entre páginas. Los campos del formulario se enmascaran y sus valores no se incluyen en nuestros eventos. No usamos Google Signals, User-ID ni <code>clarity.identify</code>.</p>
     <h3>Medición publicitaria · Solo si la aceptas</h3>
-    <p><strong>Google Ads</strong> utiliza señales de atribución para la medición de publicidad. La personalización permanece denegada; no hemos implementado remarketing ni conversiones mejoradas. Aceptar esta categoría no activa Analytics ni Clarity si has rechazado Analítica.</p>
+    <p><strong>Google Ads</strong> utiliza señales de atribución para la medición de publicidad. La personalización permanece denegada; no hemos implementado remarketing ni conversiones mejoradas. Aceptar esta categoría no activa Analytics ni las cookies de Clarity si has rechazado Analítica.</p>
   </section>
   <section id="inventario">
     <h2>Cookies y almacenamiento de esta integración</h2>
@@ -80,21 +80,21 @@ const sections = [
         <dd><strong>Medición publicitaria · Google Ads · Almacenamiento local del proveedor.</strong> Google documenta esta clave para información de clics. A diferencia de una cookie, <code>localStorage</code> no tiene una caducidad automática del navegador; su gestión corresponde al proveedor. No hemos verificado un plazo efectivo para esta instalación.</dd>
       </div>
     </dl>
-    <p>El proyecto Clarity tiene las cookies desactivadas por defecto. Solo cargamos su script tras aceptar Analítica y entonces comunicamos ese permiso mediante su API de consentimiento; por ello pueden utilizarse cookies analíticas tras tu elección. El almacenamiento publicitario de Clarity permanece denegado.</p>
+    <p>Clarity se carga desde el inicio con el estado de cookies guardado o, si no existe una elección válida, con ambos permisos denegados mediante ConsentV2. Sin permiso analítico recoge datos limitados sin cookies; al aceptar Analítica puede utilizar sus cookies. El almacenamiento publicitario de Clarity permanece denegado.</p>
     <p>No instalamos indiscriminadamente el catálogo de cookies de terceros de estos proveedores. Las cookies de otros dominios que ya tengas por usar otros servicios no deben confundirse con las creadas por esta web.</p>
     <p>Para comprobar el almacenamiento concreto puedes consultar las opciones de privacidad o datos del sitio de tu navegador. La duración de una cookie no indica cuánto tiempo conserva el proveedor la información ya recibida; consulta los <a href="/legal/politica_privacidad#conservacion">criterios de conservación de datos</a>.</p>
   </section>
   <section id="retirada">
     <h2>Cambiar o retirar tu consentimiento</h2>
-    <p>Pulsa «Configurar cookies» en esta página o en el footer, cambia las categorías y guarda las preferencias. La elección se comunica a las otras pestañas de esta web. Al retirar un permiso que ya estaba activo, la página puede recargarse para detener el proveedor. En las páginas con formulario no cargamos Google Ads ni Clarity: Google Analytics puede detenerse sin recargar y el texto sin enviar permanece en el formulario, sin guardarlo en almacenamiento propio.</p>
+    <p>Pulsa «Configurar cookies» en esta página o en el footer, cambia las categorías y guarda las preferencias. La elección se comunica a las otras pestañas de esta web. Al retirar Analítica, Clarity elimina sus cookies del sitio y continúa en modo sin cookies; Google Analytics se desactiva. Al retirar Medición publicitaria, la página puede recargarse para detener Google Ads. En las páginas con formulario no cargamos Google Ads y el texto sin enviar permanece en el formulario, sin guardarlo en almacenamiento propio.</p>
     <p>Intentamos eliminar las cookies y el almacenamiento accesibles de la categoría retirada. No podemos borrar desde esta web cookies de otros dominios, datos que el navegador no permita modificar ni información que ya haya recibido un proveedor mientras existía consentimiento. La cookie necesaria permanece para recordar el rechazo.</p>
     <p>También puedes borrar o bloquear datos del sitio desde tu navegador. Si borras la decisión, volverá a aparecer el aviso. Si caduca o deja de ser válida, las categorías opcionales vuelven a estar bloqueadas hasta una nueva elección.</p>
-    <p>Si el navegador impide guardar la preferencia, mostramos un aviso y bloqueamos la medición opcional. Si tampoco permite los mecanismos de respaldo, no podemos asegurar que la decisión se recuerde al navegar o recargar; revisa entonces su configuración.</p>
+    <p>Si el navegador impide guardar la preferencia, mostramos un aviso, bloqueamos Google Analytics y Google Ads y mantenemos Clarity sin cookies. Si tampoco permite los mecanismos de respaldo, no podemos asegurar que la decisión se recuerde al navegar o recargar; revisa entonces su configuración.</p>
   </section>
   <section id="atribucion">
     <h2>Identificadores de publicidad en la URL</h2>
     <p>El etiquetado automático de Google Ads puede añadir <code>gclid</code>, <code>gbraid</code> o <code>wbraid</code> a una URL. Son parámetros de atribución, no cookies. Nuestra aplicación no guarda ni reenvía su valor bruto mediante eventos, etiquetas o almacenamiento propios.</p>
-    <p>Con el consentimiento correspondiente, los proveedores pueden tratar la URL de llegada y sus señales de atribución de forma nativa. No eliminamos esos parámetros ni afirmamos que sean invisibles para ellos. Los eventos de contacto creados por nosotros utilizan la ruta de la página sin parámetros ni contenido del formulario.</p>
+    <p>Los proveedores pueden tratar la URL de llegada de forma nativa: Google solo tras el consentimiento correspondiente y Clarity también en su modo sin cookies. No eliminamos esos parámetros ni afirmamos que sean invisibles para ellos. Los eventos de contacto creados por nosotros utilizan la ruta de la página sin parámetros ni contenido del formulario.</p>
   </section>
   <section id="contacto">
     <h2>El formulario y los canales de contacto</h2>
