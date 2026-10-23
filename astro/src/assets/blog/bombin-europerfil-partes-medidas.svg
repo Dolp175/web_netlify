@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Partes de un bombín de europerfil y medidas A y B</title>
+  <desc id="descripcion">Esquema sin escala. La vista frontal distingue el cuerpo exterior, el rotor y la entrada de la llave. La vista lateral identifica la leva central y el centro del tornillo de fijación, situado debajo del eje del rotor. Las medidas A y B van desde ese centro hasta cada extremo del bombín.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#2368df"/>
+    </marker>
+  </defs>
+  <rect width="720" height="960" rx="24" fill="#f8fafc"/>
+  <g fill="#10243e" font-family="Arial, Helvetica, sans-serif">
+    <text x="48" y="64" font-size="36" font-weight="700">Vista frontal</text>
+    <text x="48" y="474" font-size="36" font-weight="700">Vista lateral · medidas</text>
+  </g>
+  <path d="M48 414H672" fill="none" stroke="#cedbee" stroke-width="2"/>
+  <!-- Frente exterior: cuerpo de europerfil, rotor y boca de llave. -->
+  <path d="M142 247A82 82 0 1 1 238 247V319A48 48 0 0 1 142 319Z" fill="#edf4ff" stroke="#10243e" stroke-width="5"/>
+  <circle cx="190" cy="180" r="49" fill="#fff" stroke="#10243e" stroke-width="5"/>
+  <path d="M184 155H197V170H190V184H199V198H191V207H181V187H187V174H181V164H184Z" fill="#10243e"/>
+  <g fill="none" stroke="#2368df" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M260 137H342"/>
+    <path d="M239 190 290 222H342"/>
+    <path d="M195 202 294 310H342"/>
+  </g>
+  <g fill="#2368df">
+    <circle cx="260" cy="137" r="5"/>
+    <circle cx="239" cy="190" r="5"/>
+    <circle cx="195" cy="202" r="5"/>
+  </g>
+  <g fill="#10243e" font-family="Arial, Helvetica, sans-serif" font-size="32">
+    <text x="366" y="145">Cuerpo exterior</text>
+    <text x="366" y="232">Rotor</text>
+    <text x="366" y="312">Entrada de</text>
+    <text x="366" y="350">la llave</text>
+  </g>
+  <!-- Vista lateral simplificada: la leva y la fijación comparten centro longitudinal. -->
+  <rect x="78" y="594" width="564" height="146" rx="9" fill="#edf4ff" stroke="#10243e" stroke-width="5"/>
+  <path d="M79 666H641" stroke="#b7cbe6" stroke-width="3"/>
+  <path d="M340 666V579L363 560 380 579V666Z" fill="#2368df" stroke="#10243e" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="360" cy="710" r="13" fill="#fff" stroke="#10243e" stroke-width="4"/>
+  <path d="M354 710H366M360 704V716" stroke="#10243e" stroke-width="2"/>
+  <path d="M276 532H313L355 573" fill="none" stroke="#2368df" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="355" cy="573" r="5" fill="#2368df"/>
+  <text x="48" y="541" fill="#10243e" font-family="Arial, Helvetica, sans-serif" font-size="32">Leva central</text>
+  <!-- Cotas desde el centro de fijación hasta las caras de los extremos. -->
+  <g fill="none" stroke="#2368df" stroke-width="2.5">
+    <path d="M78 750V827M642 750V827"/>
+    <path d="M360 729V850" stroke-dasharray="8 7"/>
+    <path d="M83 807H355" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+    <path d="M365 807H637" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  </g>
+  <g fill="#2368df" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle">
+    <text x="219" y="788">A</text>
+    <text x="501" y="788">B</text>
+  </g>
+  <g fill="#10243e" font-family="Arial, Helvetica, sans-serif" font-size="32" text-anchor="middle">
+    <text x="360" y="882">Centro del tornillo de fijación</text>
+    <text x="360" y="932">A y B: del centro a cada extremo</text>
+  </g>
+</svg>
