@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="520" viewBox="0 0 560 520" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Cerradura de embutir vista de lado</title>
+  <desc id="descripcion">La placa frontal recorre el canto de la puerta. De ella sobresalen el resbalón biselado y, más abajo, el cerrojo rectangular. En la caja, el hueco cuadrado de la manilla queda encima del alojamiento del bombín.</desc>
+  <rect width="560" height="520" rx="20" fill="#f8fafc"/>
+  <g stroke="#10243e" stroke-width="3" stroke-linejoin="round">
+    <!-- Caja y placa del canto, dibujadas de perfil. -->
+    <rect x="108" y="130" width="172" height="268" rx="10" fill="#edf4ff"/>
+    <rect x="94" y="92" width="14" height="350" rx="3" fill="#bccce0"/>
+    <path d="M94 172H75L52 197V205H94Z" fill="#c6d9f6"/>
+    <rect x="49" y="285" width="45" height="41" rx="2" fill="#c6d9f6"/>
+    <circle cx="187" cy="214" r="22" fill="#bccce0"/>
+    <rect x="177" y="204" width="20" height="20" fill="#fff"/>
+    <path d="M177 340a19 19 0 1 1 20 0v23a10 10 0 0 1-20 0Z" fill="#fff"/>
+  </g>
+  <g stroke="#2368df" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M101 103V65h33"/>
+    <path d="M254 158l32-32h18"/>
+    <path d="M187 214h117"/>
+    <path d="M187 337h117"/>
+    <path d="M59 199H22V49h10"/>
+    <path d="M62 310H26v157h22"/>
+  </g>
+  <g fill="#2368df">
+    <circle cx="101" cy="103" r="4"/><circle cx="254" cy="158" r="4"/>
+    <circle cx="187" cy="214" r="4"/><circle cx="187" cy="337" r="4"/>
+    <circle cx="59" cy="199" r="4"/><circle cx="62" cy="310" r="4"/>
+  </g>
+  <g fill="#10243e" font-family="Arial, Helvetica, sans-serif" font-size="25">
+    <text x="146" y="73">Frente o placa frontal</text>
+    <text x="316" y="120">Caja de la<tspan x="316" dy="30">cerradura</tspan></text>
+    <text x="316" y="211">Nueca<tspan x="316" dy="30">(para el cuadradillo)</tspan></text>
+    <text x="316" y="331">Alojamiento<tspan x="316" dy="30">del bombín</tspan></text>
+    <text x="36" y="42">Resbalón</text>
+    <text x="60" y="476">Cerrojo o palanca de cierre</text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="660" viewBox="0 0 520 660" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Tipos de cerraduras según su instalación</title>
+  <desc id="descripcion">Tres cortes horizontales con el canto a la izquierda. La caja azul queda dentro de la hoja en la cerradura de embutir y sobre su cara interior en la de sobreponer. La tercera caja, de menor profundidad, va embutida en un perfil metálico hueco.</desc>
+  <defs>
+    <pattern id="seccion" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#edf4ff"/>
+      <path d="M-1 1l2-2m-2 14L13-1m-2 14 2-2" stroke="#bccce0" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="520" height="660" rx="20" fill="#f8fafc"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#10243e">
+    <g font-size="29" font-weight="700">
+      <text x="28" y="46">Cerradura de embutir</text>
+      <text x="28" y="255">Cerradura de sobreponer</text>
+      <text x="28" y="476">Cerradura de perfil estrecho</text>
+    </g>
+    <g stroke="#10243e" stroke-width="3" stroke-linejoin="round">
+      <rect x="50" y="78" width="392" height="68" fill="url(#seccion)"/>
+      <rect x="52" y="98" width="144" height="28" rx="3" fill="#c6d9f6"/>
+      <rect x="46" y="87" width="8" height="50" fill="#bccce0"/>
+      <rect x="50" y="282" width="392" height="68" fill="url(#seccion)"/>
+      <rect x="50" y="350" width="146" height="36" rx="3" fill="#c6d9f6"/>
+      <rect x="50" y="537" width="118" height="76" fill="#bccce0"/>
+      <rect x="57" y="544" width="104" height="62" fill="#fff"/>
+      <rect x="51" y="561" width="66" height="28" rx="3" fill="#c6d9f6"/>
+      <rect x="46" y="550" width="8" height="50" fill="#bccce0"/>
+    </g>
+    <g stroke="#2368df" stroke-width="2.5" fill="none">
+      <path d="M50 132v33l13 12m95-65h60l15 53M172 371h57m-130 216 27 38h62"/>
+    </g>
+    <g font-size="24">
+      <text x="66" y="193">Frente</text><text x="238" y="182">Caja en la hoja</text>
+      <text x="236" y="380">Caja en la cara interior</text>
+      <text x="28" y="509">Variante de embutir</text>
+      <text x="194" y="633">Caja en el perfil hueco</text>
+    </g>
+  </g>
+  <path d="M28 211h464M28 429h464" stroke="#cedbee" stroke-width="2"/>
+</svg>
