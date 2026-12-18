@@ -58,14 +58,30 @@ export function verifyArchive(artifact, manifestPath, dist) {
 }
 
 /** Low-level fixture-testable packaging; the public CLI always validates first. */
-export async function packagePublicDirectory({ dist, destination, commitEpoch, beforePublish = async () => {} }) {
+export async function packagePublicDirectory({ dist, destination, commitEpoch, releaseCommit, beforePublish = async () => {} }) {
   dist = path.resolve(dist);
   destination = path.resolve(destination);
   const relativeOutput = path.relative(dist, destination);
   assert(relativeOutput.startsWith(`..${path.sep}`) || relativeOutput === '..' || path.isAbsolute(relativeOutput), 'El artefacto no puede guardarse dentro de dist');
   assert(Number.isSafeInteger(commitEpoch) && commitEpoch >= 0, 'Fecha del commit inválida');
   await requireMissing(destination);
-  const expected = await publicManifest(dist);
+  let expected = await publicManifest(dist);
+  if (releaseCommit) {
+    const release = path.basename(destination);
+    const pages = expected.filter(entry => entry.file.endsWith('.html'));
+    const metadata = {
+      version: release.slice(0, -'.tar.gz'.length).replace(/^tucerrajerolocal-rc\d*-/, ''),
+      release,
+      commit: releaseCommit,
+      buildDate: new Date().toISOString(),
+      pages: pages.length,
+      articles: pages.filter(({ file }) => file.startsWith('blog/') && file !== 'blog/indice.html').length,
+    };
+    const file = path.join(dist, 'version.json');
+    await writeFile(file, JSON.stringify(metadata, null, 2) + '\n', { flag: 'wx' });
+    expected = await publicManifest(dist);
+    assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), metadata);
+  }
   await mkdir(path.dirname(destination), { recursive: true });
   assert((await lstat(path.dirname(destination))).isDirectory(), 'El directorio de destino no puede ser un enlace simbólico');
   const temporary = await mkdtemp(path.join(path.dirname(destination), '.pack-'));
@@ -110,7 +126,7 @@ export async function packRelease({ root = project, name }) {
   assert.equal(validation.status, 0, `Validación fallida (código ${validation.status}); no se genera el artefacto`);
   assert.deepEqual(cleanCommit(root), identity, 'El commit o las fuentes cambiaron durante la validación');
   const result = await packagePublicDirectory({
-    dist: path.join(root, 'dist'), destination, commitEpoch: identity.commitEpoch,
+    dist: path.join(root, 'dist'), destination, commitEpoch: identity.commitEpoch, releaseCommit: identity.commit,
     beforePublish: async () => assert.deepEqual(cleanCommit(root), identity, 'El commit o las fuentes cambiaron durante el empaquetado'),
   });
   return { commit: identity.commit, node: process.version, validation: 'PASS', ...result };

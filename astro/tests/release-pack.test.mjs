@@ -134,11 +134,28 @@ test('release: detecta fuentes modificadas durante validate', async t => {
 test('release: integración aislada registra commit y Node después de validate', async t => {
   const f = await fixture(t);
   const commit = await versionFixture(f, 'node -e "require(\'fs\').writeFileSync(\'dist/validation.txt\', \'validated\')"');
-  const result = await packRelease({ root: f.root, name: 'fixture.tar.gz' });
+  await mkdir(path.join(f.dist, 'blog'));
+  await writeFile(path.join(f.dist, 'blog/indice.html'), 'Índice');
+  await writeFile(path.join(f.dist, 'blog/guia.html'), 'Guía');
+  const name = 'tucerrajerolocal-rc-2026-12-18-r2.tar.gz';
+  const start = Date.now();
+  const result = await packRelease({ root: f.root, name });
+  const raw = await readFile(path.join(f.dist, 'version.json'), 'utf8');
+  const metadata = JSON.parse(raw);
+  assert.deepEqual(metadata, {
+    version: '2026-12-18-r2', release: name, commit,
+    buildDate: metadata.buildDate, pages: 3, articles: 1,
+  });
+  const date = Date.parse(metadata.buildDate);
+  assert.ok(date >= start && date <= Date.now());
+  assert.equal(new Date(date).toISOString(), metadata.buildDate);
+  assert.equal(execFileSync('tar', ['-xOzf', result.artifact, 'version.json'], { encoding: 'utf8' }), raw);
+  assert.doesNotMatch(await readFile(path.join(f.dist, 'sitemap.xml'), 'utf8'), /version[.]json/);
+  await assert.rejects(packRelease({ root: f.root, name }), /No se sobrescribe/);
   assert.equal(result.commit, commit);
   assert.equal(result.node, process.version);
   assert.equal(result.validation, 'PASS');
-  assert.equal(result.files, 8);
+  assert.equal(result.files, 11);
   assert.equal(result.byteIdentical, true);
 });
 
